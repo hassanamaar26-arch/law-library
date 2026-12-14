@@ -42,15 +42,17 @@ export function pickSections(html: string, keep: number[]): string {
 
 const ARABIC_RANGE = 'U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC';
 
-export function printCss(fonts: PrintOptions['fonts'] = {}): string {
+export function printCss(fonts: PrintOptions['fonts'] = {}, withPageRule = true): string {
   // The embedded file is Amiri's Arabic subset: limit it to Arabic letters, as on screen, so brackets,
   // Latin digits and punctuation come from the fallback font and mirror correctly in RTL («(الدرس 27)»).
   const face = (url: string | undefined, weight: number) =>
     url ? `@font-face { font-family: 'Amiri'; font-weight: ${weight}; src: url('${url}') format('woff2'); unicode-range: ${ARABIC_RANGE}; }\n` : '';
+  const page = withPageRule
+    ? `@page { size: A4; margin: 18mm 16mm 20mm;
+  @bottom-center { content: "صفحة " counter(page) " من " counter(pages); font: 10pt 'Amiri', Roboto, Arial, sans-serif; color: #555; } }\n`
+    : '';
   return `${face(fonts.amiri400, 400)}${face(fonts.amiri700, 700)}
-@page { size: A4; margin: 18mm 16mm 20mm;
-  @bottom-center { content: "صفحة " counter(page) " من " counter(pages); font: 10pt 'Amiri', Roboto, Arial, sans-serif; color: #555; } }
-.pl-doc { font-family: 'Amiri', Roboto, 'Segoe UI', Arial, sans-serif; font-size: 12pt; line-height: 1.85; color: #111; background: #fff; direction: rtl; }
+${page}.pl-doc { font-family: 'Amiri', Roboto, 'Segoe UI', Arial, sans-serif; font-size: 12pt; line-height: 1.85; color: #111; background: #fff; direction: rtl; }
 .pl-doc * { box-sizing: border-box; }
 .pl-head { display: flex; justify-content: space-between; border-bottom: 1.5pt solid #1E1B4B; padding-bottom: 4pt; margin-bottom: 10pt; font-size: 10pt; color: #333; }
 .pl-lesson + .pl-lesson { break-before: page; }

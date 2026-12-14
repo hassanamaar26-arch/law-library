@@ -58,6 +58,7 @@ Search: first tap loads the 12 per-subject indexes in the background, merges res
 | M7 | Subject tools (mawarith solver, takyeef, which-contract, daily case) | reuse of existing code |
 | M8 | Progress page + backup export/import | user data safety |
 | M9 | Print (all scopes) + APK release pipeline | deliverables |
+| M11 | Print screen: parts from any subject, real A4 pages chosen from–to, one numbered file | done (Hasan's request, Dec 2026) |
 | M10 | Break-it tests, security pass, pre-launch audit | release readiness — done: 25 findings fixed (5 blockers), 366 unit tests + e2e |
 
 ## Top 5 production risks

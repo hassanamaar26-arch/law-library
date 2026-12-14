@@ -1,0 +1,52 @@
+import type { Card, Lesson, Question } from '../../data/content';
+import { clampPages, flowHtml, itemChunks, itemTitle, subjectPictures, type SubjectData } from './content';
+
+const L = (n: number, html: string): Lesson => ({ id: `s:${n}`, n, num: `الدرس ${n}`, title: `عنوان ${n}`, meta: n === 1 ? 'ص 2–3' : '', bab: 'ب', fasl: '', pages: null, minutes: 3, sections: [], html });
+const Q = (n: number | null, i: number): Question => ({ id: `s:${n}-${i}`, lesson: n, prompt: `سؤال ${n}-${i}`, options: ['صح', 'خطأ'], answer: 0, explain: 'لأن' });
+const C = (n: number, i: number): Card => ({ id: `s:c${n}-${i}`, lesson: n, kind: 'trap', front: `فخ ${n}-${i}`, back: 'الجواب' });
+const d: SubjectData = {
+  lessons: [L(1, '<p>نص 1</p>'), L(2, '<p>نص 2</p><p><img class="sum" src="img/s/sum/01.webp"></p>'), L(3, '<p>نص 3</p>')],
+  questions: [Q(1, 0), Q(1, 1), Q(3, 0), Q(null, 9)],
+  cards: [C(2, 0), C(3, 0)],
+  extras: { pages: [{ img: 'img/s/sum/02.webp' }] },
+};
+
+describe('print list content', () => {
+  it('text: one chunk per lesson in the range, with its title and meta', () => {
+    const c = itemChunks('text', d, 3, 1); // a reversed range is fine
+    expect(c).toHaveLength(3);
+    expect(c[0]).toContain('الدرس 1: عنوان 1');
+    expect(c[0]).toContain('ص 2–3');
+    expect(c[2]).toContain('نص 3');
+    expect(itemChunks('text', d, 2, 2)).toHaveLength(1);
+  });
+
+  it('questions: lessons with questions only, exam-pool questions left out; answers marked only when asked', () => {
+    const [q] = itemChunks('questions', d, 1, 3);
+    expect(q).toContain('أسئلة الدرس 1');
+    expect(q).toContain('أسئلة الدرس 3');
+    expect(q).not.toContain('أسئلة الدرس 2');
+    expect(q).not.toContain('سؤال null');
+    expect(q).not.toContain('class="ok"');
+    expect(itemChunks('answers', d, 1, 1)[0]).toContain('class="ok"');
+    expect(itemChunks('questions', d, 2, 2)).toEqual([]);
+  });
+
+  it('cards and pictures', () => {
+    expect(itemChunks('cards', d, 1, 3)[0]).toMatch(/بطاقات الدرس 2[\s\S]*بطاقات الدرس 3/);
+    expect(subjectPictures(d)).toEqual(['img/s/sum/01.webp', 'img/s/sum/02.webp']);
+    const p = itemChunks('pictures', d, 2, 2);
+    expect(p).toHaveLength(1);
+    expect(p[0]).toContain('img/s/sum/02.webp');
+  });
+
+  it('every chunk starts a new page; titles and page ranges', () => {
+    expect(flowHtml(['<p>a</p>', '<p>b</p>']).match(/pg-break/g)).toHaveLength(2);
+    expect(itemTitle({ kind: 'text', from: 5, to: 1 })).toBe('نص الدروس — الدروس 1–5');
+    expect(itemTitle({ kind: 'answers', from: 2, to: 2 })).toBe('الأسئلة مع الأجوبة — الدرس 2');
+    expect(itemTitle({ kind: 'pictures', from: 1, to: 24 })).toBe('ملخصات الصور 1–24');
+    expect(clampPages(0, 99, 12)).toEqual([1, 12]);
+    expect(clampPages(9, 3, 12)).toEqual([3, 9]);
+    expect(clampPages(NaN, 2, 0)).toEqual([1, 1]);
+  });
+});

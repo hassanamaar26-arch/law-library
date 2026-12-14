@@ -4,6 +4,7 @@ import amiri400 from '@fontsource/amiri/files/amiri-arabic-400-normal.woff2?url'
 import amiri700 from '@fontsource/amiri/files/amiri-arabic-700-normal.woff2?url';
 import { buildPrintDocument, inlineImages, type PrintOptions } from './printDoc';
 import { masalaPrintHtml } from './masalaPrint';
+import { bookHtml, type BookPart } from './book';
 
 export const isNative = () => Capacitor.isNativePlatform();
 
@@ -29,8 +30,22 @@ export async function printStandalone(opts: Omit<PrintOptions, 'fonts'>, name: s
   // mawarith problems become solved tables; images are embedded so the print view can show them
   const lessons = await Promise.all(opts.lessons.map(async (l) => ({ ...l, html: await inlineImages(masalaPrintHtml(l.html), (src) => toDataUrl(new URL(src, document.baseURI).href)) })));
   const doc = buildPrintDocument({ ...opts, lessons, fonts });
+  await printHtmlDocument(doc.html, name);
+}
+
+/** Prints pages that were split in advance (the print screen): one file, numbered across all parts. */
+export async function printBook(parts: BookPart[], name: string): Promise<void> {
+  const fonts = { amiri400: await toDataUrl(amiri400), amiri700: await toDataUrl(amiri700) };
+  const html = await inlineImages(bookHtml(parts, fonts, name), (src) => toDataUrl(new URL(src, document.baseURI).href));
+  // test seam: e2e/print-studio.mjs captures the file instead of opening the print dialog
+  const sink = (window as unknown as { __printSink?: (html: string) => void }).__printSink;
+  if (sink) return sink(html);
+  await printHtmlDocument(html, name);
+}
+
+async function printHtmlDocument(html: string, name: string): Promise<void> {
   if (isNative()) {
-    await Printer.printHtml({ html: doc.html, name });
+    await Printer.printHtml({ html, name });
     return;
   }
   document.querySelectorAll('iframe[data-print-frame]').forEach((f) => f.remove()); // a frame left from an earlier print
@@ -42,7 +57,7 @@ export async function printStandalone(opts: Omit<PrintOptions, 'fonts'>, name: s
   const w = frame.contentWindow;
   if (!w) throw new Error('print frame unavailable');
   w.document.open();
-  w.document.write(doc.html);
+  w.document.write(html);
   w.document.close();
   await w.document.fonts.ready;
   // Some browsers return from print() before the dialog closes: remove the frame only after printing

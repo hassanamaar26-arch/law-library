@@ -9,3 +9,7 @@
 - M10: the home review counter ignores review rows whose lesson no longer exists; a card removed inside a still-existing lesson is skipped by the review screen but may count until then.
 - M10: a backup file without an `activity` table rebuilds the streak from its answers (reviews/reading time of those days are not in the file).
 - M10: the offline download (web only) caches pictures and the search index; the APK already has everything inside.
+- M11: «الصفحات» in the print screen are real A4 pages as split by the app (Hasan chose this over lessons or booklet pages). Page numbers run across the whole printed file.
+- M11: the question parts print lesson questions only; exam-pool questions (lesson null, uqubat) are not offered there.
+- M11: a part's pages are worked out again at print time; if content changed since it was added, the chosen range is clamped to the new page count.
+- M11: APK printing of the pre-split pages uses the same printHtml path as before; checked in Chrome (PDF), not yet on a phone.

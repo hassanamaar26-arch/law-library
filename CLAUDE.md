@@ -11,6 +11,7 @@ Rules:
 - Ask before new dependencies.
 - Router is HashRouter (GitHub Pages sub-path + APK).
 - Printing: web = window.print() / hidden iframe; APK = @capgo/capacitor-printer (printWebView / printHtml with embedded Amiri).
+- Print screen (#/print, M11): a list of parts (subject · kind · lessons · chosen pages) in settings key `printBasket`. Pages are split *before* printing by `src/print/paginate.ts` (measured in a hidden shadow root, `src/print/layout.ts`) inside fixed A4 boxes (`src/print/book.ts`, @page margin 0), so preview = paper. paginate tests run in real Chrome (TypeScript transpile + Playwright, no jsdom). `window.__printSink` is the e2e seam; e2e/print-studio.mjs checks PDF pages = chosen pages and no page overflows.
 - Content: `npm run import` rebuilds content/ (committed) and public/img/ (generated, ignored) from sources/ + src/vendor/. Never hand-edit content/; CI fails if content/ differs from a fresh import. `tools/import/verify.test.ts` recounts everything from the sources.
 - Source fixes made by the importer: empty or label-only trap/mnem cards (qada, murafaat, usul: 50) are refilled from the text after their box in the same lesson.
 - uqubat: 6 tables in 3 lessons were raw «| a | b |» text in the source; `tools/import/fixups.ts` turns them into tables (layout only).
@@ -22,4 +23,4 @@ Rules:
 - Security: lesson/extras HTML is shown with innerHTML, so `tools/import/guard.ts` makes the import fail on script-like markup; index.html has a strict CSP (no inline scripts). Keep it that way.
 - Stemmer (`src/lib/arabic.ts`) repeats prefix removal until stable; the search screen splits the already-tokenized query only once. Changing it means `npm run import`.
 - Exam submit, guided locks (`useGuided`, enforced in reader + quiz, not only the list), restore (confirm + undo) — see M10 tests in src/breakit/ and e2e/m10-fixes.mjs.
-- e2e/breakit.mjs (bad routes, hostile search, offline) and e2e/m10-fixes.mjs must pass before a release.
+- e2e/breakit.mjs (bad routes, hostile search, offline), e2e/m10-fixes.mjs and e2e/print-studio.mjs must pass before a release.

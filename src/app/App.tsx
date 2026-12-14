@@ -12,6 +12,7 @@ import { ExamRun, ExamSetup } from '../features/exam/ExamScreens';
 import { LessonQuiz, MistakesPage, MistakesPractice, SubjectPractice } from '../features/quiz/pages';
 import { BottomNav } from '../ui/BottomNav';
 import { PrivacyPage } from '../features/settings/PrivacyPage';
+import { PrintPartEditor, PrintStudio } from '../features/printStudio/PrintStudio';
 import { ErrorBoundary, NotFound } from '../ui/ErrorBoundary';
 
 function ScrollTop() {
@@ -55,6 +56,9 @@ function Screens() {
         <Route path="/progress" element={<ProgressPage />} />
         <Route path="/settings" element={<SettingsPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/print" element={<PrintStudio />} />
+        <Route path="/print/new" element={<PrintPartEditor />} />
+        <Route path="/print/edit/:key" element={<PrintPartEditor />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </ErrorBoundary>

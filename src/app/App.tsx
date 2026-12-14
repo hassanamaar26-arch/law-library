@@ -2,6 +2,7 @@ import { HashRouter, Routes, Route, useLocation } from 'react-router';
 import { useEffect } from 'react';
 import { Home } from './Home';
 import { SubjectPage } from './SubjectPage';
+import { LessonReader } from '../features/reader/LessonReader';
 import { BottomNav } from '../ui/BottomNav';
 import { Stub } from '../ui/Stub';
 import { PrintSpike } from '../spike/PrintSpike';
@@ -23,7 +24,8 @@ export function App() {
         <Route path="/" element={<Home />} />
         <Route path="/subjects" element={<Home />} />
         <Route path="/s/:id" element={<SubjectPage />} />
-        <Route path="/s/:id/l/:n" element={<Stub title="قارئ الدرس" milestone="M3" />} />
+        <Route path="/s/:id/l/:n" element={<LessonReader />} />
+        <Route path="/s/:id/l/:n/quiz" element={<Stub title="اختبار الدرس" milestone="M4" />} />
         <Route path="/s/:id/questions" element={<Stub title="اختبار الدروس" milestone="M4" />} />
         <Route path="/s/:id/tools" element={<Stub title="أدوات المادة" milestone="M7" />} />
         <Route path="/review" element={<Stub title="المراجعة الذكية" milestone="M5" />} />

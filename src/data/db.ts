@@ -56,3 +56,20 @@ export async function subjectProgress(d: LawDB, subject: string, total: number) 
   const done = await d.progress.where('subject').equals(subject).filter((p) => p.completedAt !== undefined).count();
   return { done, total, pct: total ? Math.round((100 * done) / total) : 0 };
 }
+
+/** Saves reading progress; at COMPLETE_AT (95%) the lesson counts as read. Never goes backwards. */
+export async function recordReading(d: LawDB, lessonId: string, readPct: number): Promise<void> {
+  if (!(readPct >= 0 && readPct <= 100)) throw new RangeError(`readPct ${readPct}`);
+  await d.transaction('rw', d.progress, async () => {
+    const old = await d.progress.get(lessonId);
+    const pct = Math.max(old?.readPct ?? 0, Math.round(readPct));
+    await d.progress.put({
+      lessonId,
+      subject: subjectOf(lessonId),
+      readPct: pct,
+      completedAt: old?.completedAt ?? (pct >= 95 ? Date.now() : undefined),
+      quizBest: old?.quizBest ?? 0,
+      openedAt: Date.now(),
+    });
+  });
+}

@@ -1,0 +1,89 @@
+/* Lesson body on the dark «المكتب العصري» theme. Covers every class the 12 sources use. */
+.lesson {
+  --fs: 19px;
+  --tx: #E2E8F0;
+  --strong: #FFFFFF;
+  --line: rgba(255, 255, 255, 0.1);
+  font-family: var(--font-serif);
+  font-size: var(--fs);
+  line-height: 1.95;
+  color: var(--tx);
+  overflow-wrap: anywhere;
+}
+.lesson.fs-0 { --fs: 17px; }
+.lesson.fs-2 { --fs: 21.5px; }
+.lesson.fs-3 { --fs: 24px; }
+.lesson p { margin: 0.55em 0; }
+.lesson strong, .lesson b { color: var(--strong); font-weight: 700; }
+.lesson em { color: #C7D2FE; }
+.lesson h2, .lesson h3, .lesson h4 { font-family: var(--font-sans); color: #F8FAFC; line-height: 1.6; scroll-margin-top: 120px; }
+.lesson h2 { font-size: 1.02em; font-weight: 700; margin: 1.6em 0 0.5em; padding-top: 0.6em; border-top: 1px solid var(--line); }
+.lesson h2:first-child { border-top: 0; margin-top: 0.4em; }
+.lesson h3 { font-size: 0.9em; font-weight: 700; margin: 1.2em 0 0.3em; color: #C7D2FE; }
+.lesson h4 { font-size: 0.85em; font-weight: 600; margin: 1em 0 0.2em; color: #CBD5E1; }
+.lesson ul, .lesson ol { margin: 0.4em 0; padding-inline-start: 1.3em; }
+.lesson li { margin: 0.25em 0; }
+.lesson li::marker { color: #818CF8; }
+.lesson hr { border: 0; border-top: 1px dashed var(--line); margin: 1.4em 0; }
+.lesson code, .lesson pre { font-family: ui-monospace, monospace; font-size: 0.8em; direction: ltr; unicode-bidi: isolate; }
+.lesson pre { background: rgba(255, 255, 255, 0.05); padding: 10px 12px; border-radius: 12px; overflow-x: auto; }
+.lesson img { max-width: 100%; height: auto; border-radius: 14px; display: block; margin: 0.8em auto; background: #fff; }
+
+/* tables */
+.lesson .tw { overflow-x: auto; margin: 0.9em 0; border: 1px solid var(--line); border-radius: 16px; -webkit-overflow-scrolling: touch; }
+.lesson table { border-collapse: collapse; width: 100%; font-family: var(--font-sans); font-size: 0.74em; line-height: 1.7; text-align: right; }
+.lesson th { background: rgba(255, 255, 255, 0.07); color: #E2E8F0; font-weight: 700; white-space: nowrap; }
+.lesson th, .lesson td { padding: 8px 12px; border-top: 1px solid rgba(255, 255, 255, 0.07); vertical-align: top; min-width: 7em; }
+.lesson thead th { border-top: 0; }
+.lesson td { background: rgba(255, 255, 255, 0.025); color: #CBD5E1; }
+
+/* importance stars */
+.lesson .hy { display: inline-block; width: 0.8em; height: 0.8em; margin: 0 2px; vertical-align: -0.05em; background: #F59E0B;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z'/%3E%3C/svg%3E") center/contain no-repeat; }
+.lesson .hy.hy2 { width: 1.6em; -webkit-mask-repeat: space; mask-repeat: space; -webkit-mask-size: 0.8em; mask-size: 0.8em; }
+.lesson .extra { font-family: var(--font-sans); font-size: 0.62em; font-weight: 600; color: #7DD3FC; background: rgba(125, 211, 252, 0.12); border-radius: 6px; padding: 1px 6px; margin: 0 4px; vertical-align: middle; }
+
+/* callout boxes: a tinted glass card with a coloured icon chip */
+.lesson .box, .lesson blockquote {
+  --c: #CBD5E1;
+  position: relative; margin: 1em 0; padding: 12px 16px; padding-inline-start: 54px;
+  border-radius: 18px; border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
+  background: color-mix(in srgb, var(--c) 9%, transparent);
+  font-size: 0.95em; line-height: 1.9;
+}
+.lesson .box > :first-child, .lesson blockquote > :first-child { margin-top: 0; }
+.lesson .box > :last-child, .lesson blockquote > :last-child { margin-bottom: 0; }
+.lesson .box::before, .lesson blockquote::before { content: ''; position: absolute; inset-inline-start: 12px; top: 12px; width: 30px; height: 30px; border-radius: 10px; background: var(--c); opacity: 0.16; }
+.lesson .box::after, .lesson blockquote::after { content: ''; position: absolute; inset-inline-start: 17px; top: 17px; width: 20px; height: 20px; background: var(--c); -webkit-mask: var(--ico) center/contain no-repeat; mask: var(--ico) center/contain no-repeat; }
+.lesson .box > p:first-child > strong:first-child, .lesson .box .box-t strong, .lesson .box .sk { color: var(--c); }
+.lesson .box .sk { display: block; font-family: var(--font-sans); font-weight: 700; font-size: 0.9em; margin-bottom: 4px; }
+.lesson .box .tw { background: rgba(10, 15, 29, 0.4); }
+.lesson .box, .lesson blockquote { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 17v5M8 3h8l-1 6 3 4H6l3-4-1-6z'/%3E%3C/svg%3E"); }
+.lesson .box.ex, .lesson blockquote.ex, .lesson blockquote.pharm { --c: #6EE7B7; --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4h6v3a2 2 0 1 0 4 0h1v5h-3a2 2 0 1 0 0 4h3v4H4V4z'/%3E%3C/svg%3E"); }
+.lesson .box.trap, .lesson blockquote.warn { --c: #FCD34D; --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 2 20h20L12 3z'/%3E%3Cpath d='M12 10v4M12 17.5v.5'/%3E%3C/svg%3E"); }
+.lesson .box.mnem, .lesson blockquote.mem { --c: #C4B5FD; --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 2V5a2 2 0 0 0-3-2zM15 3a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 2'/%3E%3C/svg%3E"); }
+.lesson .box.anal, .lesson blockquote.idea { --c: #7DD3FC; --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z'/%3E%3C/svg%3E"); }
+.lesson .box.link, .lesson blockquote.link { --c: #A5B4FC; --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1'/%3E%3C/svg%3E"); }
+.lesson .box.note, .lesson .box.map, .lesson blockquote.note, .lesson blockquote.pin { --c: #CBD5E1; }
+.lesson .box.why { --c: #F9A8B4; --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01'/%3E%3C/svg%3E"); }
+.lesson .box.big, .lesson blockquote.star { --c: #FCD34D; --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3C/svg%3E"); }
+.lesson .box.verdict { --c: #93C5FD; --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4l6 6M11 7l6 6M12.5 5.5l-6 6 4 4 6-6M8.5 13.5 3 19M4 21h9'/%3E%3C/svg%3E"); }
+.lesson .box.story {
+  --c: #A5B4FC; padding-top: 14px;
+  background: linear-gradient(150deg, rgba(99, 102, 241, 0.2), rgba(255, 255, 255, 0.04));
+  --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 5c3-1.5 6-1.5 10 1 4-2.5 7-2.5 10-1v14c-3-1.5-6-1.5-10 1-4-2.5-7-2.5-10-1z'/%3E%3Cpath d='M12 6v14'/%3E%3C/svg%3E");
+}
+.lesson .box.map ul { list-style: none; padding-inline-start: 14px; margin: 0.2em 0; border-inline-start: 2px solid var(--line); }
+.lesson .box.map > ul { border: 0; padding-inline-start: 0; }
+
+/* qada infographic pages */
+.lesson img.sum { width: 100%; }
+
+/* masala (mawarith) */
+.frac { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.05; vertical-align: middle; font-family: var(--font-sans); font-weight: 700; }
+.frac > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 3px; }
+
+/* focus mode: bigger margins, nothing else on screen */
+.reader-focus .reader-chrome { opacity: 0; pointer-events: none; }
+.lesson img { cursor: zoom-in; }

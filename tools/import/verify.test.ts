@@ -122,6 +122,7 @@ describe('content import', () => {
       expect(l.title.trim(), l.id).not.toBe('');
       const text = l.html.replace(/<[^>]+>/g, ' ').trim();
       if (!/class="sum"/.test(l.html)) expect(text.length, `${l.id} text`).toBeGreaterThan(200);
+      expect(/\|\s*-{3}/.test(l.html), `${l.id} has a raw markdown table`).toBe(false);
       expect(l.sections.length, `${l.id} sections`).toBe(l.html.match(/<h2[\s>]/g)?.length ?? 0);
       for (const m of l.html.matchAll(/src="([^"]+)"/g)) expect(existsSync(join(ROOT, 'public', m[1]!)), m[1]).toBe(true);
     });

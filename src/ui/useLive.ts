@@ -12,17 +12,17 @@ export function useLive<T>(query: () => Promise<T>, deps: unknown[]): T | undefi
   return v;
 }
 
-/** Resolves a promise into state. */
+/** Resolves a promise into state. Data from earlier deps is never returned (no stale render on a route change). */
 export function useAsync<T>(fn: () => Promise<T>, deps: unknown[]): { data?: T; error?: unknown } {
-  const [s, set] = useState<{ data?: T; error?: unknown }>({});
+  const key = JSON.stringify(deps);
+  const [s, set] = useState<{ key: string; data?: T; error?: unknown }>({ key: '' });
   useEffect(() => {
     let alive = true;
-    set({});
-    fn().then((data) => alive && set({ data }), (error) => alive && set({ error }));
+    fn().then((data) => alive && set({ key, data }), (error) => alive && set({ key, error }));
     return () => {
       alive = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, deps);
-  return s;
+  }, [key]);
+  return s.key === key ? { data: s.data, error: s.error } : {};
 }

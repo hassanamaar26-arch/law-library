@@ -4,7 +4,7 @@ import { SUBJECTS, loadExtras, loadIndex, subjectById } from '../data/content';
 import { db, lastOpened } from '../data/db';
 import { completedBySubject } from '../data/stats';
 import { reviewCounts } from '../features/review/review';
-import { dayIndex } from '../lib/day';
+import { storyOfDay } from '../features/tools/tools';
 import { Glow } from '../ui/Glow';
 import { Icon } from '../ui/Icon';
 import { useAsync, useLive } from '../ui/useLive';
@@ -21,7 +21,7 @@ function DailyCase() {
   const { data } = useAsync(() => loadExtras('mahkama'), []);
   const stories = (data?.stories ?? []) as { lesson: number; title: string; text: string }[];
   if (!stories.length) return <div className="col-span-2 h-[164px] animate-pulse rounded-[26px] bg-white/5" />;
-  const s = stories[dayIndex() % stories.length]!;
+  const s = storyOfDay(stories);
   return (
     <Link to={`/s/mahkama/l/${s.lesson}`} className="col-span-2 flex flex-col gap-2.5 overflow-hidden rounded-[26px] border border-[rgba(129,140,248,0.35)] p-[18px]"
       style={{ background: 'linear-gradient(140deg, rgba(99,102,241,0.38), rgba(15,23,42,0.85) 55%, rgba(245,158,11,0.18))' }}>

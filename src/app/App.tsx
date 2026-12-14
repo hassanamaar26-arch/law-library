@@ -4,6 +4,7 @@ import { Home } from './Home';
 import { SubjectPage } from './SubjectPage';
 import { LessonReader } from '../features/reader/LessonReader';
 import { SearchScreen } from '../features/search/SearchScreen';
+import { CourtPage, ToolsPage } from '../features/tools/ToolsPage';
 import { ReviewScreen } from '../features/review/ReviewScreen';
 import { ExamRun, ExamSetup } from '../features/exam/ExamScreens';
 import { LessonQuiz, MistakesPage, MistakesPractice, SubjectPractice } from '../features/quiz/pages';
@@ -33,11 +34,11 @@ export function App() {
         <Route path="/s/:id/questions" element={<SubjectPractice />} />
         <Route path="/mistakes" element={<MistakesPage />} />
         <Route path="/mistakes/practice" element={<MistakesPractice />} />
-        <Route path="/s/:id/tools" element={<Stub title="أدوات المادة" milestone="M7" />} />
+        <Route path="/s/:id/tools" element={<ToolsPage />} />
         <Route path="/review" element={<ReviewScreen />} />
         <Route path="/exam" element={<ExamSetup />} />
         <Route path="/exam/run/:sid" element={<ExamRun />} />
-        <Route path="/court" element={<Stub title="المحكمة الافتراضية" milestone="M7" />} />
+        <Route path="/court" element={<CourtPage />} />
         <Route path="/search" element={<SearchScreen />} />
         <Route path="/progress" element={<Stub title="تقدّمي" milestone="M8" />} />
         <Route path="/settings" element={<Stub title="الإعدادات" milestone="M8" />} />

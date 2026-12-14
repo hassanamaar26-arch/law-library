@@ -51,5 +51,8 @@ describe('buildPrintDocument', () => {
   it('embeds fonts when given, so a separate print WebView can shape Arabic', () => {
     const doc = buildPrintDocument({ subject: 'س', lessons: [lesson(1)], fonts: { amiri400: 'data:font/woff2;base64,AAA' } });
     expect(doc.css).toContain("src: url('data:font/woff2;base64,AAA')");
+    // limited to Arabic letters so brackets mirror in RTL (they came out «)الدرس 27(» before)
+    expect(doc.css).toMatch(/unicode-range: U\+0600-06FF/);
+    expect(doc.css).not.toMatch(/unicode-range:[^;]*U\+0000/);
   });
 });

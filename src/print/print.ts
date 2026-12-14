@@ -2,7 +2,8 @@ import { Capacitor } from '@capacitor/core';
 import { Printer } from '@capgo/capacitor-printer';
 import amiri400 from '@fontsource/amiri/files/amiri-arabic-400-normal.woff2?url';
 import amiri700 from '@fontsource/amiri/files/amiri-arabic-700-normal.woff2?url';
-import { buildPrintDocument, type PrintOptions } from './printDoc';
+import { buildPrintDocument, inlineImages, type PrintOptions } from './printDoc';
+import { masalaPrintHtml } from './masalaPrint';
 
 export const isNative = () => Capacitor.isNativePlatform();
 
@@ -25,7 +26,9 @@ export async function printCurrentPage(name: string): Promise<void> {
 /** Mode B: print a standalone HTML document with embedded fonts. */
 export async function printStandalone(opts: Omit<PrintOptions, 'fonts'>, name: string): Promise<void> {
   const fonts = { amiri400: await toDataUrl(amiri400), amiri700: await toDataUrl(amiri700) };
-  const doc = buildPrintDocument({ ...opts, fonts });
+  // mawarith problems become solved tables; images are embedded so the print view can show them
+  const lessons = await Promise.all(opts.lessons.map(async (l) => ({ ...l, html: await inlineImages(masalaPrintHtml(l.html), (src) => toDataUrl(new URL(src, document.baseURI).href)) })));
+  const doc = buildPrintDocument({ ...opts, lessons, fonts });
   if (isNative()) {
     await Printer.printHtml({ html: doc.html, name });
     return;

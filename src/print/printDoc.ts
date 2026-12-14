@@ -17,6 +17,8 @@ export interface PrintOptions {
   /** data: URLs of fonts to embed (needed when printing from a separate WebView). */
   fonts?: { amiri400?: string; amiri700?: string };
   credit?: string;
+  /** A non-lesson section (questions, cards) printed after the lessons. */
+  extra?: { title: string; html: string };
 }
 
 export interface PrintDocument {
@@ -38,13 +40,17 @@ export function pickSections(html: string, keep: number[]): string {
   return (set.has(0) ? intro : '') + kept.join('');
 }
 
+const ARABIC_RANGE = 'U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC';
+
 export function printCss(fonts: PrintOptions['fonts'] = {}): string {
+  // The embedded file is Amiri's Arabic subset: limit it to Arabic letters, as on screen, so brackets,
+  // Latin digits and punctuation come from the fallback font and mirror correctly in RTL («(الدرس 27)»).
   const face = (url: string | undefined, weight: number) =>
-    url ? `@font-face { font-family: 'Amiri'; font-weight: ${weight}; src: url('${url}') format('woff2'); }\n` : '';
+    url ? `@font-face { font-family: 'Amiri'; font-weight: ${weight}; src: url('${url}') format('woff2'); unicode-range: ${ARABIC_RANGE}; }\n` : '';
   return `${face(fonts.amiri400, 400)}${face(fonts.amiri700, 700)}
 @page { size: A4; margin: 18mm 16mm 20mm;
   @bottom-center { content: "صفحة " counter(page) " من " counter(pages); font: 10pt 'Amiri', serif; color: #555; } }
-.pl-doc { font-family: 'Amiri', 'Noto Naskh Arabic', serif; font-size: 12pt; line-height: 1.85; color: #111; background: #fff; direction: rtl; }
+.pl-doc { font-family: 'Amiri', 'Noto Naskh Arabic', 'Times New Roman', serif; font-size: 12pt; line-height: 1.85; color: #111; background: #fff; direction: rtl; }
 .pl-doc * { box-sizing: border-box; }
 .pl-head { display: flex; justify-content: space-between; border-bottom: 1.5pt solid #1E1B4B; padding-bottom: 4pt; margin-bottom: 10pt; font-size: 10pt; color: #333; }
 .pl-lesson + .pl-lesson { break-before: page; }
@@ -64,11 +70,20 @@ export function printCss(fonts: PrintOptions['fonts'] = {}): string {
 .pl-doc .box.ex { border-right-color: #047857; background: #F0FAF5; }
 .pl-doc .hy::before { content: '★'; color: #B45309; }
 .pl-doc img { max-width: 100%; break-inside: avoid; }
+.pl-doc .pq { break-inside: avoid; margin: 0 0 10pt; }
+.pl-doc .pq p { margin: 0 0 3pt; font-weight: 700; }
+.pl-doc .pq ol { margin: 0; padding-inline-start: 22pt; list-style: arabic-indic; }
+.pl-doc .pq li.ok { font-weight: 700; text-decoration: underline; }
+.pl-doc .pq .ans { font-size: 10.5pt; color: #333; margin-top: 2pt; }
+.pl-doc .pc { break-inside: avoid; border: 0.75pt solid #999; border-radius: 4pt; padding: 6pt 9pt; margin: 0 0 8pt; }
+.pl-doc .pc b { display: block; margin-bottom: 2pt; }
+.pl-doc .masala-print table { width: auto; min-width: 60%; }
+.pl-doc .masala-print figcaption { font-weight: 700; margin-bottom: 4pt; }
 `;
 }
 
 export function buildPrintDocument(opts: PrintOptions): PrintDocument {
-  if (opts.lessons.length === 0) throw new Error('nothing selected to print');
+  if (opts.lessons.length === 0 && !opts.extra) throw new Error('nothing selected to print');
   const credit = opts.credit ?? 'إعداد: محمد الزمو';
   const css = printCss(opts.fonts);
   const lessons = opts.lessons
@@ -83,9 +98,35 @@ ${html}
 </section>`;
     })
     .join('\n');
-  const body = `<div class="pl-doc">${lessons}</div>`;
+  const extra = opts.extra
+    ? `<section class="pl-lesson"><div class="pl-head"><span>${esc(opts.subject)}</span><span>${esc(credit)}</span></div><h1 class="pl-title">${esc(opts.extra.title)}</h1>${opts.extra.html}</section>`
+    : '';
+  const body = `<div class="pl-doc">${lessons}${extra}</div>`;
   const html = `<!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${esc(opts.subject)}</title>
 <style>body{margin:0}${css}</style></head><body>${body}</body></html>`;
   return { css, body, html };
+}
+
+/** Lesson questions as a numbered list; with answers the right option is marked and explained. */
+export function questionsHtml(qs: { prompt: string; options: string[]; answer: number; explain: string }[], withAnswers: boolean): string {
+  return qs
+    .map((q, i) => {
+      const opts = q.options.map((o, k) => `<li${withAnswers && k === q.answer ? ' class="ok"' : ''}>${esc(o)}</li>`).join('');
+      const ans = withAnswers ? `<div class="ans">الجواب: ${esc(q.options[q.answer] ?? '')}${q.explain ? ` — ${esc(q.explain)}` : ''}</div>` : '';
+      return `<div class="pq"><p>${i + 1}. ${esc(q.prompt)}</p><ol>${opts}</ol>${ans}</div>`;
+    })
+    .join('\n');
+}
+
+export function cardsHtml<T extends { front: string; back: string }>(cards: T[]): string {
+  return cards.map((c) => `<div class="pc"><b>${esc(c.front)}</b>${esc(c.back).replace(/\n/g, '<br>')}</div>`).join('\n');
+}
+
+/** Replaces <img src> with data URLs (so a separate print WebView can show them). Each file is read once. */
+export async function inlineImages(html: string, toDataUrl: (src: string) => Promise<string>): Promise<string> {
+  const srcs = [...new Set([...html.matchAll(/<img\b[^>]*\ssrc="([^"]+)"/g)].map((m) => m[1]!))].filter((s) => !s.startsWith('data:'));
+  const map = new Map<string, string>();
+  for (const src of srcs) map.set(src, await toDataUrl(src));
+  return html.replace(/(<img\b[^>]*\ssrc=")([^"]+)(")/g, (_m, a: string, src: string, b: string) => a + (map.get(src) ?? src) + b);
 }

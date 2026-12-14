@@ -6,6 +6,7 @@ import { Icon } from '../../ui/Icon';
 import { useAsync, useLive } from '../../ui/useLive';
 import { bump } from '../progress/progress';
 import { Masala } from './Masala';
+import { PrintSheet } from '../print/PrintSheet';
 import { readPercent, resumeTarget, splitLessonHtml } from './reader';
 import '../../styles/lesson.css';
 import linksJson from '../../../content/links.json';
@@ -37,6 +38,7 @@ export function LessonReader() {
   const [resumed, setResumed] = useState<number | null>(null);
   const [zoom, setZoom] = useState<{ src: string; alt: string; big: boolean } | null>(null);
   const [link, setLink] = useState<{ id: string; title: string; why: string } | null>(null);
+  const [printing, setPrinting] = useState(false);
   const related = useMemo(
     () => [
       ...LINKS.filter((l) => l.from === lessonId).map((l) => ({ id: l.to, title: l.toTitle, why: l.why })),
@@ -54,6 +56,7 @@ export function LessonReader() {
     setFocus(false);
     setResumed(null);
     setLink(null);
+    setPrinting(false);
   }, [lessonId]);
 
   // Escape closes whatever overlay is open
@@ -172,6 +175,9 @@ export function LessonReader() {
             <button onClick={() => setOutline(true)} aria-label="فهرس الدرس" className="flex h-11 w-11 items-center justify-center rounded-[15px] border border-white/10 bg-white/5">
               <Icon name="doc" size={19} color="#E2E8F0" />
             </button>
+            <button onClick={() => setPrinting(true)} aria-label="طباعة" className="flex h-11 w-11 items-center justify-center rounded-[15px] border border-white/10 bg-white/5">
+              <Icon name="print" size={19} color="#E2E8F0" />
+            </button>
             <button onClick={() => setFont((fs + 1) % FONT_SIZES)} aria-label="تغيير حجم الخط" className="flex h-11 w-11 items-center justify-center rounded-[15px] border border-white/10 bg-white/5 font-serif text-lg font-bold">
               أ<span className="text-[10px] text-muted">{fs + 1}</span>
             </button>
@@ -262,6 +268,8 @@ export function LessonReader() {
           </div>
         </div>
       )}
+
+      {printing && <PrintSheet subject={id} lessonN={n} onClose={() => setPrinting(false)} />}
 
       {link && (
         <div className="fixed inset-0 z-30 flex items-end bg-[rgba(2,4,10,0.65)]" onClick={() => setLink(null)}>

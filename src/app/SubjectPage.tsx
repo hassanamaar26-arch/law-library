@@ -7,6 +7,8 @@ import { lessonStates } from '../data/stats';
 import { Glow } from '../ui/Glow';
 import { Icon } from '../ui/Icon';
 import { useAsync, useLive } from '../ui/useLive';
+import { useState } from 'react';
+import { PrintSheet } from '../features/print/PrintSheet';
 
 const fmt = (n: number) => n.toLocaleString('en-US');
 
@@ -29,6 +31,7 @@ export function SubjectPage() {
   const guided = useLive(async () => (await db.settings.get(`guided:${id}`))?.value === true, [id]) ?? false;
   const locked = idx ? lockedLessons(idx, quizBest, guided) : new Set<string>();
   const navigate = useNavigate();
+  const [printing, setPrinting] = useState(false);
 
   if (!s) return <main className="p-10 text-center">المادة غير موجودة. <Link className="text-indigo-soft underline" to="/">الرئيسية</Link></main>;
   const pct = prog?.pct ?? 0;
@@ -43,8 +46,11 @@ export function SubjectPage() {
             <Icon name="back" size={20} color="#E2E8F0" width={2} />
           </Link>
           <span className="text-xs text-muted">{s.law ?? ''}</span>
-          <span className="h-11 w-11" />
+          <button onClick={() => setPrinting(true)} aria-label="طباعة" className="flex h-11 w-11 items-center justify-center rounded-[15px] border border-white/10 bg-white/5">
+            <Icon name="print" size={19} color="#E2E8F0" />
+          </button>
         </header>
+        {printing && <PrintSheet subject={id} onClose={() => setPrinting(false)} />}
 
         <div className="flex flex-col gap-1 px-0.5 pt-1.5">
           <span className="text-xs font-semibold" style={{ color: s.accent }}>{s.branch} · {s.credit}</span>

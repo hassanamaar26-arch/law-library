@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { Capacitor } from '@capacitor/core';
+import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
+import { Share } from '@capacitor/share';
 import { SUBJECTS } from '../../data/content';
 import { db } from '../../data/db';
 import { Icon } from '../../ui/Icon';
@@ -23,13 +25,25 @@ export function SettingsPage() {
   async function doExport() {
     const data = JSON.stringify(await exportBackup(db));
     const name = `law-library-backup-${new Date().toISOString().slice(0, 10)}.json`;
-    const url = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = name;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 2000);
-    setMsg({ ok: true, text: `تم حفظ الملف ${name}` });
+    try {
+      if (native) {
+        // APK: write the file, then let the student send it anywhere (Telegram, Drive, …)
+        const { uri } = await Filesystem.writeFile({ path: name, data, directory: Directory.Cache, encoding: Encoding.UTF8 });
+        await Share.share({ title: 'نسخة احتياطية — المكتبة القانونية', files: [uri] });
+        setMsg({ ok: true, text: `تم تجهيز الملف ${name}` });
+        return;
+      }
+      const url = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      setMsg({ ok: true, text: `تم حفظ الملف ${name}` });
+    } catch (e) {
+      // closing the share sheet is not an error
+      if (!/cancel/i.test(String(e))) setMsg({ ok: false, text: 'تعذّر حفظ النسخة الاحتياطية.' });
+    }
   }
   async function doImport(f: File) {
     try {
@@ -65,11 +79,7 @@ export function SettingsPage() {
         <section className="glass flex flex-col gap-3 rounded-[22px] p-4" aria-label="النسخة الاحتياطية">
           <h2 className="text-sm font-bold">النسخة الاحتياطية</h2>
           <p className="text-[13px] leading-relaxed text-text-2">تقدّمك محفوظ على هذا الجهاز فقط. احفظ نسخة قبل ما تبدّل الموبايل أو تمسح بيانات المتصفح، وارجعها بالجهاز الجديد.</p>
-          {native ? (
-            <p className="rounded-xl bg-[rgba(245,158,11,0.10)] p-3 text-[13px] leading-relaxed text-[#FDE68A]">حفظ الملف من تطبيق الأندرويد يحتاج إضافة صغيرة (قيد الموافقة). الاسترجاع من ملف يشتغل من هسه.</p>
-          ) : (
-            <button className="btn-primary" onClick={doExport}>احفظ نسخة احتياطية</button>
-          )}
+          <button className="btn-primary" onClick={doExport}>احفظ نسخة احتياطية</button>
           <button className="btn-glass" onClick={() => file.current?.click()}>استرجع من ملف</button>
           <input ref={file} type="file" accept="application/json,.json" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) void doImport(f); e.target.value = ''; }} />
           {persisted === false && <p className="text-xs text-muted">ملاحظة: المتصفح ممكن يمسح البيانات إذا امتلأت الذاكرة. ثبّت الموقع كتطبيق حتى يحفظها بثبات.</p>}

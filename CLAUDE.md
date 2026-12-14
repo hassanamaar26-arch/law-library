@@ -11,3 +11,5 @@ Rules:
 - Ask before new dependencies.
 - Router is HashRouter (GitHub Pages sub-path + APK).
 - Printing: web = window.print() / hidden iframe; APK = @capgo/capacitor-printer (printWebView / printHtml with embedded Amiri).
+- Content: `npm run import` rebuilds content/ (committed) and public/img/ (generated, ignored) from sources/ + src/vendor/. Never hand-edit content/; CI fails if content/ differs from a fresh import. `tools/import/verify.test.ts` recounts everything from the sources.
+- Source fixes made by the importer: empty or label-only trap/mnem cards (qada, murafaat, usul: 50) are refilled from the text after their box in the same lesson.

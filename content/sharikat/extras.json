@@ -1,0 +1,94 @@
+{
+ "summaryPages": [
+  {
+   "n": 1,
+   "title": "التمهيد: تطور الشركات وقوانينها",
+   "img": "img/sharikat/sum/01.webp",
+   "thumb": "img/sharikat/sum/01t.webp"
+  },
+  {
+   "n": 2,
+   "title": "الشركة عقد",
+   "img": "img/sharikat/sum/02.webp",
+   "thumb": "img/sharikat/sum/02t.webp"
+  },
+  {
+   "n": 3,
+   "title": "الشركاء والحصص والأرباح",
+   "img": "img/sharikat/sum/03.webp",
+   "thumb": "img/sharikat/sum/03t.webp"
+  },
+  {
+   "n": 4,
+   "title": "الشخصية المعنوية",
+   "img": "img/sharikat/sum/04.webp",
+   "thumb": "img/sharikat/sum/04t.webp"
+  },
+  {
+   "n": 5,
+   "title": "أنواع الشركات وتأسيسها",
+   "img": "img/sharikat/sum/05.webp",
+   "thumb": "img/sharikat/sum/05t.webp"
+  },
+  {
+   "n": 6,
+   "title": "الشركة التضامنية",
+   "img": "img/sharikat/sum/06.webp",
+   "thumb": "img/sharikat/sum/06t.webp"
+  },
+  {
+   "n": 7,
+   "title": "المشروع الفردي",
+   "img": "img/sharikat/sum/07.webp",
+   "thumb": "img/sharikat/sum/07t.webp"
+  },
+  {
+   "n": 8,
+   "title": "الشركة البسيطة",
+   "img": "img/sharikat/sum/08.webp",
+   "thumb": "img/sharikat/sum/08t.webp"
+  },
+  {
+   "n": 9,
+   "title": "الشركة المساهمة (١)",
+   "img": "img/sharikat/sum/09.webp",
+   "thumb": "img/sharikat/sum/09t.webp"
+  },
+  {
+   "n": 10,
+   "title": "الشركة المساهمة (٢)",
+   "img": "img/sharikat/sum/10.webp",
+   "thumb": "img/sharikat/sum/10t.webp"
+  },
+  {
+   "n": 11,
+   "title": "الشركة المساهمة (٣)",
+   "img": "img/sharikat/sum/11.webp",
+   "thumb": "img/sharikat/sum/11t.webp"
+  },
+  {
+   "n": 12,
+   "title": "الشركة المساهمة (٤)",
+   "img": "img/sharikat/sum/12.webp",
+   "thumb": "img/sharikat/sum/12t.webp"
+  },
+  {
+   "n": 13,
+   "title": "الشركة المحدودة",
+   "img": "img/sharikat/sum/13.webp",
+   "thumb": "img/sharikat/sum/13t.webp"
+  },
+  {
+   "n": 14,
+   "title": "الانقضاء والتصفية",
+   "img": "img/sharikat/sum/14.webp",
+   "thumb": "img/sharikat/sum/14t.webp"
+  },
+  {
+   "n": 15,
+   "title": "الشركات العامة",
+   "img": "img/sharikat/sum/15.webp",
+   "thumb": "img/sharikat/sum/15t.webp"
+  }
+ ]
+}

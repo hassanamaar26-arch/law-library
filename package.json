@@ -11,7 +11,8 @@
     "build": "tsc --noEmit && vite build",
     "build:app": "tsc --noEmit && APP=1 vite build --outDir dist-app",
     "preview": "vite preview",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "import": "vitest run --config tools/import/vitest.config.ts"
   },
   "dependencies": {
     "@capacitor/android": "8.7.1",

@@ -24,6 +24,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Import content (images) and check content/ is up to date
+        run: |
+          npm run import
+          git diff --exit-code -- content
       - run: npm test
       - run: npm run typecheck
       - run: npm run build

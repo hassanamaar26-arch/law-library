@@ -1,0 +1,188 @@
+[
+ {
+  "id": "ithbat",
+  "name": "قانون الإثبات",
+  "short": "الإثبات",
+  "branch": "الإجراءات",
+  "law": "القانون رقم 107 لسنة 1979",
+  "accent": "#6EE7B7",
+  "icon": "scales",
+  "credit": "إعداد: محمد الزمو",
+  "source": "ithbat @ 48ac0ea",
+  "counts": {
+   "lessons": 29,
+   "questions": 319,
+   "cards": 63
+  }
+ },
+ {
+  "id": "murafaat",
+  "name": "قانون المرافعات المدنية",
+  "short": "المرافعات",
+  "branch": "الإجراءات",
+  "law": "القانون رقم 83 لسنة 1969",
+  "accent": "#F9A8B4",
+  "icon": "doc",
+  "credit": "إعداد: محمد الزمو",
+  "source": "murafaat @ 5697830",
+  "counts": {
+   "lessons": 42,
+   "questions": 455,
+   "cards": 463
+  }
+ },
+ {
+  "id": "usul",
+  "name": "أصول المحاكمات الجزائية",
+  "short": "الأصول الجزائية",
+  "branch": "الإجراءات",
+  "law": "القانون رقم 23 لسنة 1971",
+  "accent": "#93C5FD",
+  "icon": "search",
+  "credit": "إعداد: محمد الزمو",
+  "source": "usul-jazaiya @ 662355d",
+  "counts": {
+   "lessons": 40,
+   "questions": 414,
+   "cards": 161
+  }
+ },
+ {
+  "id": "qada",
+  "name": "القضاء الإداري",
+  "short": "القضاء الإداري",
+  "branch": "القانون العام",
+  "accent": "#5EEAD4",
+  "icon": "columns",
+  "credit": "إعداد: محمد الزمو",
+  "source": "qada-idari @ 6802590",
+  "counts": {
+   "lessons": 41,
+   "questions": 326,
+   "cards": 309
+  }
+ },
+ {
+  "id": "sharikat",
+  "name": "قانون الشركات التجارية",
+  "short": "الشركات",
+  "branch": "القانون الخاص",
+  "law": "القانون رقم 21 لسنة 1997",
+  "accent": "#FCD34D",
+  "icon": "brief",
+  "credit": "إعداد: محمد الزمو",
+  "source": "sharikat @ 715f36a",
+  "counts": {
+   "lessons": 26,
+   "questions": 286,
+   "cards": 84
+  }
+ },
+ {
+  "id": "muhamat",
+  "name": "قانون المحاماة العراقي",
+  "short": "المحاماة",
+  "branch": "المهنة",
+  "law": "القانون رقم 173 لسنة 1965",
+  "accent": "#7DD3FC",
+  "icon": "shield",
+  "credit": "إعداد: محمد الزمو",
+  "source": "muhamat @ 8de8b38",
+  "counts": {
+   "lessons": 28,
+   "questions": 257,
+   "cards": 120
+  }
+ },
+ {
+  "id": "dawli",
+  "name": "القانون الدولي العام",
+  "short": "الدولي العام",
+  "branch": "القانون العام",
+  "accent": "#A5B4FC",
+  "icon": "globe",
+  "credit": "إعداد: محمد الزمو",
+  "source": "international-law- @ 3b3c11b",
+  "counts": {
+   "lessons": 36,
+   "questions": 359,
+   "cards": 141
+  }
+ },
+ {
+  "id": "mahkama",
+  "name": "المحكمة الافتراضية",
+  "short": "المحكمة الافتراضية",
+  "branch": "الإجراءات",
+  "accent": "#C4B5FD",
+  "icon": "gavel",
+  "credit": "إعداد: محمد الزمو",
+  "source": "mahkama @ 32fb227",
+  "counts": {
+   "lessons": 22,
+   "questions": 198,
+   "cards": 215
+  }
+ },
+ {
+  "id": "bahth",
+  "name": "أصول البحث القانوني",
+  "short": "أصول البحث",
+  "branch": "المهنة",
+  "accent": "#BEF264",
+  "icon": "book",
+  "credit": "إعداد: محمد الزمو",
+  "source": "legal-research @ 9fbcb00",
+  "counts": {
+   "lessons": 23,
+   "questions": 251,
+   "cards": 155
+  }
+ },
+ {
+  "id": "uqubat",
+  "name": "قانون العقوبات — القسم الخاص",
+  "short": "العقوبات الخاص",
+  "branch": "القانون العام",
+  "law": "القانون رقم 111 لسنة 1969",
+  "accent": "#FCA5A5",
+  "icon": "lock",
+  "credit": "إعداد: محمد الزمو",
+  "source": "penal-special @ 7c17574",
+  "counts": {
+   "lessons": 22,
+   "questions": 196,
+   "cards": 136
+  }
+ },
+ {
+  "id": "uqud",
+  "name": "العقود المسماة",
+  "short": "العقود المسماة",
+  "branch": "القانون الخاص",
+  "accent": "#E2E8F0",
+  "icon": "pen",
+  "credit": "إعداد: محمد الزمو",
+  "source": "uqud-study @ a8cf617",
+  "counts": {
+   "lessons": 49,
+   "questions": 678,
+   "cards": 764
+  }
+ },
+ {
+  "id": "mawarith",
+  "name": "المواريث",
+  "short": "المواريث",
+  "branch": "القانون الخاص",
+  "accent": "#FDBA74",
+  "icon": "tree",
+  "credit": "إعداد: محمد الزمو",
+  "source": "mawarith-study @ 33fb220",
+  "counts": {
+   "lessons": 20,
+   "questions": 572,
+   "cards": 625
+  }
+ }
+]

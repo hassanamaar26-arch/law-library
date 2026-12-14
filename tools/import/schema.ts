@@ -1,0 +1,60 @@
+// Normalized content schema shared by the importer and the app.
+export type Branch = 'الإجراءات' | 'القانون العام' | 'القانون الخاص' | 'المهنة';
+
+export interface SubjectMeta {
+  id: string;
+  name: string;
+  short: string;
+  branch: Branch;
+  law?: string;
+  accent: string; // colour on the dark UI
+  icon: string; // key of the icon set
+  credit: string;
+  source: string; // repo @ commit
+  counts: { lessons: number; questions: number; cards: number };
+}
+
+export interface Lesson {
+  id: string; // `${subject}:${n}`
+  n: number;
+  num: string; // «الدرس 5»
+  title: string;
+  meta: string;
+  bab: string;
+  fasl: string;
+  pages: [number, number] | null;
+  minutes: number;
+  sections: string[];
+  html: string;
+}
+
+export interface Question {
+  id: string; // unique across the app
+  lesson: number | null; // null = exam pool only
+  chapter?: string;
+  prompt: string;
+  options: string[];
+  answer: number; // index into options (app shuffles)
+  explain: string;
+}
+
+export type CardKind = 'trap' | 'mnem' | 'why' | 'table' | 'remember' | 'important' | 'example' | 'essay' | 'masala' | 'note';
+
+export interface Card {
+  id: string;
+  lesson: number;
+  kind: CardKind;
+  front: string;
+  back: string;
+  /** mawarith: the problem is solved by the engine when shown (back is empty). */
+  masala?: { school: string; case: Record<string, number>; opts?: unknown; title: string };
+}
+
+export interface SubjectContent {
+  meta: SubjectMeta;
+  lessons: Lesson[];
+  questions: Question[];
+  cards: Card[];
+  extras: Record<string, unknown>;
+  images: { from: string; to: string }[]; // absolute source path → path under public/
+}

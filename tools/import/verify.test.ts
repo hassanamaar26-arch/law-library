@@ -99,6 +99,13 @@ describe('content import', () => {
     expect(srcMasala).toBeGreaterThan(0);
   });
 
+  it('index.json is lessons.json without the text', () => {
+    for (const s of subjects) {
+      const idx = read<Omit<Lesson, 'html'>[]>(`content/${s.id}/index.json`);
+      expect(idx).toEqual(data[s.id]!.lessons.map(({ html: _h, ...rest }) => rest));
+    }
+  });
+
   it('ids are unique across the whole app', () => {
     for (const kind of ['lessons', 'questions', 'cards'] as const) {
       const ids = Object.values(data).flatMap((d) => d[kind].map((x) => x.id));

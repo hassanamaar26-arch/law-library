@@ -8,6 +8,7 @@ const isApp = !!process.env.APP;
 
 export default defineConfig({
   base: './',
+  build: { chunkSizeWarningLimit: 2000 }, // per-subject content chunks are big by design (lazy)
   plugins: [
     react(),
     tailwindcss(),
@@ -32,7 +33,18 @@ export default defineConfig({
             { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
           ],
         },
-        workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff2,json}'] },
+        workbox: {
+          // app shell + all lesson text/questions/cards are precached; infographic images are cached on first view
+          globPatterns: ['**/*.{js,css,html,svg,png,woff2,json}'],
+          maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
+          runtimeCaching: [
+            {
+              urlPattern: ({ url }) => url.pathname.includes('/img/'),
+              handler: 'CacheFirst',
+              options: { cacheName: 'images', expiration: { maxEntries: 400 } },
+            },
+          ],
+        },
       }),
   ],
   test: { globals: true, environment: 'node', include: ['src/**/*.test.ts', 'tools/**/*.test.ts'] },

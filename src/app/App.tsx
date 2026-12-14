@@ -1,15 +1,40 @@
-import { HashRouter, Routes, Route } from 'react-router';
+import { HashRouter, Routes, Route, useLocation } from 'react-router';
+import { useEffect } from 'react';
 import { Home } from './Home';
+import { SubjectPage } from './SubjectPage';
+import { BottomNav } from '../ui/BottomNav';
+import { Stub } from '../ui/Stub';
 import { PrintSpike } from '../spike/PrintSpike';
+
+function ScrollTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
 
 // HashRouter: works on GitHub Pages sub-paths and inside the APK without server rewrites.
 export function App() {
   return (
     <HashRouter>
+      <ScrollTop />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/subjects" element={<Home />} />
+        <Route path="/s/:id" element={<SubjectPage />} />
+        <Route path="/s/:id/l/:n" element={<Stub title="قارئ الدرس" milestone="M3" />} />
+        <Route path="/s/:id/questions" element={<Stub title="اختبار الدروس" milestone="M4" />} />
+        <Route path="/s/:id/tools" element={<Stub title="أدوات المادة" milestone="M7" />} />
+        <Route path="/review" element={<Stub title="المراجعة الذكية" milestone="M5" />} />
+        <Route path="/exam" element={<Stub title="الامتحان الشامل" milestone="M5" />} />
+        <Route path="/court" element={<Stub title="المحكمة الافتراضية" milestone="M7" />} />
+        <Route path="/search" element={<Stub title="البحث الشامل" milestone="M6" />} />
+        <Route path="/progress" element={<Stub title="تقدّمي" milestone="M8" />} />
+        <Route path="/settings" element={<Stub title="الإعدادات" milestone="M8" />} />
         <Route path="/spike/print" element={<PrintSpike />} />
       </Routes>
+      <BottomNav />
     </HashRouter>
   );
 }

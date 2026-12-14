@@ -1,4 +1,6 @@
-import { Link, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
+import { lockedLessons } from '../features/quiz/guided';
+import { PASS } from '../features/quiz/quiz';
 import { groupLessons, loadIndex, subjectById } from '../data/content';
 import { db, subjectProgress } from '../data/db';
 import { lessonStates } from '../data/stats';
@@ -23,6 +25,10 @@ export function SubjectPage() {
   const { data: idx, error } = useAsync(() => loadIndex(id), [id]);
   const prog = useLive(() => subjectProgress(db, id, s?.counts.lessons ?? 0), [id]);
   const states = useLive(() => lessonStates(db, id), [id]) ?? {};
+  const quizBest = useLive(async () => Object.fromEntries((await db.progress.where('subject').equals(id).toArray()).map((p) => [p.lessonId, p.quizBest])), [id]) ?? {};
+  const guided = useLive(async () => (await db.settings.get(`guided:${id}`))?.value === true, [id]) ?? false;
+  const locked = idx ? lockedLessons(idx, quizBest, guided) : new Set<string>();
+  const navigate = useNavigate();
 
   if (!s) return <main className="p-10 text-center">المادة غير موجودة. <Link className="text-indigo-soft underline" to="/">الرئيسية</Link></main>;
   const pct = prog?.pct ?? 0;
@@ -80,6 +86,16 @@ export function SubjectPage() {
           )}
         </section>
 
+        <label className="glass flex min-h-14 cursor-pointer items-center gap-3 rounded-[18px] px-3.5 py-3">
+          <span className="flex flex-1 flex-col">
+            <span className="text-sm font-semibold">المسار الموجّه</span>
+            <span className="text-xs leading-relaxed text-muted">يفتح الدرس بعد ما تنجح باختبار الدرس اللي قبله بـ{PASS}٪</span>
+          </span>
+          <input type="checkbox" role="switch" checked={guided} onChange={(e) => db.settings.put({ key: `guided:${id}`, value: e.target.checked })}
+            className="peer sr-only" />
+          <span aria-hidden="true" className="relative h-7 w-12 rounded-full bg-white/15 transition-colors peer-checked:bg-indigo peer-focus-visible:outline-2 peer-focus-visible:outline-indigo-soft after:absolute after:top-1 after:right-1 after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-transform peer-checked:after:-translate-x-5" />
+        </label>
+
         {error ? (
           <div role="alert" className="glass rounded-2xl p-4 text-sm text-text-2">تعذّر تحميل الدروس. تأكد من الاتصال وأعد المحاولة.</div>
         ) : !idx ? (
@@ -95,6 +111,20 @@ export function SubjectPage() {
                     const st = states[l.id];
                     const done = st === 'done';
                     const reading = typeof st === 'number' && st > 0;
+                    const best = quizBest[l.id] ?? 0;
+                    if (locked.has(l.id)) {
+                      return (
+                        <button key={l.id} onClick={() => navigate(`/s/${id}/l/${l.n - 1}/quiz`)} aria-label={`${l.title} — مقفول`}
+                          className="flex items-center gap-3 rounded-[18px] border border-white/5 bg-white/[0.02] px-3.5 py-3 text-start opacity-70">
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/5 text-sm font-bold text-muted">{l.n}</span>
+                          <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                            <span className="text-sm font-semibold leading-relaxed text-text-2">{l.title}</span>
+                            <span className="text-xs text-muted">يُفتح بعد اجتياز اختبار الدرس السابق بـ{PASS}٪</span>
+                          </span>
+                          <Icon name="lock" size={18} color="#8A93A1" />
+                        </button>
+                      );
+                    }
                     return (
                       <Link key={l.id} to={`/s/${id}/l/${l.n}`}
                         className={`flex items-center gap-3 rounded-[18px] border px-3.5 py-3 ${reading ? 'border-[rgba(129,140,248,0.55)] bg-[rgba(99,102,241,0.16)]' : 'border-white/10 bg-white/[0.045]'}`}>
@@ -104,7 +134,7 @@ export function SubjectPage() {
                         </span>
                         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                           <span className="text-sm font-semibold leading-relaxed">{l.title}</span>
-                          <span className="text-xs text-muted">{l.num} · {l.minutes} دقائق{reading ? ` · قرأت ${st}٪` : ''}</span>
+                          <span className="text-xs text-muted">{l.num} · {l.minutes} دقائق{reading ? ` · قرأت ${st}٪` : ''}{best ? ` · اختبار ${best}٪` : ''}</span>
                         </span>
                       </Link>
                     );

@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { Home } from './Home';
 import { SubjectPage } from './SubjectPage';
 import { LessonReader } from '../features/reader/LessonReader';
+import { LessonQuiz, MistakesPage, MistakesPractice, SubjectPractice } from '../features/quiz/pages';
 import { BottomNav } from '../ui/BottomNav';
 import { Stub } from '../ui/Stub';
 import { PrintSpike } from '../spike/PrintSpike';
@@ -25,8 +26,10 @@ export function App() {
         <Route path="/subjects" element={<Home />} />
         <Route path="/s/:id" element={<SubjectPage />} />
         <Route path="/s/:id/l/:n" element={<LessonReader />} />
-        <Route path="/s/:id/l/:n/quiz" element={<Stub title="اختبار الدرس" milestone="M4" />} />
-        <Route path="/s/:id/questions" element={<Stub title="اختبار الدروس" milestone="M4" />} />
+        <Route path="/s/:id/l/:n/quiz" element={<LessonQuiz />} />
+        <Route path="/s/:id/questions" element={<SubjectPractice />} />
+        <Route path="/mistakes" element={<MistakesPage />} />
+        <Route path="/mistakes/practice" element={<MistakesPractice />} />
         <Route path="/s/:id/tools" element={<Stub title="أدوات المادة" milestone="M7" />} />
         <Route path="/review" element={<Stub title="المراجعة الذكية" milestone="M5" />} />
         <Route path="/exam" element={<Stub title="الامتحان الشامل" milestone="M5" />} />

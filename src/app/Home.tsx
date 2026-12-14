@@ -79,6 +79,19 @@ function Review() {
   );
 }
 
+function Mistakes() {
+  const n = useLive(() => db.mistakes.where('cleared').equals(0).count(), []);
+  if (!n) return null;
+  return (
+    <Link to="/mistakes" className="glass col-span-2 flex items-center gap-3 rounded-[18px] p-3.5">
+      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[rgba(248,113,113,0.15)]"><Icon name="question" size={20} color="#FCA5A5" /></span>
+      <span className="flex-1 text-sm font-semibold">بنك الأخطاء</span>
+      <span className="text-sm font-bold text-[#FCA5A5]">{fmt(n)} سؤالاً</span>
+      <Icon name="next" size={18} color="#94A3B8" />
+    </Link>
+  );
+}
+
 export function Home() {
   const [branch, setBranch] = useState<(typeof BRANCHES)[number]>('الكل');
   const done = useLive(() => completedBySubject(db), []) ?? {};
@@ -112,6 +125,7 @@ export function Home() {
           <DailyCase />
           <Continue />
           <Review />
+          <Mistakes />
         </section>
 
         <div id="subjects" role="tablist" aria-label="الفروع" className="no-scrollbar -mx-[18px] flex gap-2 overflow-x-auto px-[18px]">

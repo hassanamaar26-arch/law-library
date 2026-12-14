@@ -63,6 +63,21 @@
   }
  },
  {
+  "id": "umada",
+  "name": "القضاء الإداري — منهج لجنة العمداء",
+  "short": "الإداري — العمداء",
+  "branch": "القانون العام",
+  "accent": "#E9C46A",
+  "icon": "columns",
+  "credit": "إعداد: محمد الزمو",
+  "source": "qada-idari-umada @ 24ce022",
+  "counts": {
+   "lessons": 26,
+   "questions": 242,
+   "cards": 196
+  }
+ },
+ {
   "id": "sharikat",
   "name": "قانون الشركات التجارية",
   "short": "الشركات",

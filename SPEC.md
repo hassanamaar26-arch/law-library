@@ -66,7 +66,7 @@ Same stack as `uqud-study` and `mawarith-study`, so their code (FSRS, Dexie, maw
 - streak derived from attempts/progress dates (Asia/Baghdad day boundary)
 
 ## MVP features and acceptance criteria
-1. **Home** — matches canvas: search, daily case, continue card, review count, branch filter, 12 subjects.
+1. **Home** — matches canvas: search, daily case, continue card, review count, branch filter, 13 subjects.
    AC: filter chips change the list; continue card opens the last opened lesson; counts are real.
 2. **Subject page** — progress ring, questions/cards/exam tiles, lessons grouped by باب/فصل.
    AC: all lessons are open by default. A visible «المسار الموجّه» switch on the subject page
@@ -80,7 +80,7 @@ Same stack as `uqud-study` and `mawarith-study`, so their code (FSRS, Dexie, maw
    AC: a card's next due date follows FSRS ratings; cards unlock after reading their lesson.
 6. **Comprehensive exam** — choose subjects/chapters, count, timer; result per chapter.
    AC: closing the app mid-exam keeps the attempt; result page lists wrong questions.
-7. **Global search** — across lesson titles, text, questions and cards of all 12 subjects.
+7. **Global search** — across lesson titles, text, questions and cards of all 13 subjects.
    AC: Arabic normalised (أ/إ/آ→ا، ة/ه، ى/ي، tashkeel ignored); results < 150 ms on a mid phone.
 8. **Cross-subject links** — link chips inside lessons open a bottom sheet with the linked lesson.
    AC: every link target exists (build test).
@@ -133,6 +133,6 @@ app update with new content ids must keep progress (ids are stable) · double ta
 - NEVER: edit legal content silently, push to the old 12 repos, commit secrets/signing keys.
 
 ## Definition of done (v1)
-All 12 subjects imported with counts matching the sources; all 12 MVP features pass their AC;
+All 13 subjects imported with counts matching the sources; all 12 MVP features pass their AC;
 tests + typecheck + build green in CI; screenshots at 360 px and 1280 px reviewed;
 APK installs and works offline; GitHub Pages site live.

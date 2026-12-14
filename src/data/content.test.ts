@@ -1,8 +1,8 @@
 import { SUBJECTS, subjectById, loadIndex, loadExtras, branchOf, groupLessons } from './content';
 
 describe('content loader', () => {
-  it('knows the 12 subjects without loading any lesson', () => {
-    expect(SUBJECTS).toHaveLength(12);
+  it('knows the 13 subjects without loading any lesson', () => {
+    expect(SUBJECTS).toHaveLength(13);
     expect(subjectById('ithbat')?.name).toBe('قانون الإثبات');
     expect(subjectById('nope')).toBeUndefined();
   });

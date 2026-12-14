@@ -1,5 +1,5 @@
 # law-library — notes for Claude
-Unified study app «المكتبة القانونية — محمد الزمو»: 12 Iraqi law subjects. Read SPEC.md and PLAN.md first.
+Unified study app «المكتبة القانونية — محمد الزمو»: 13 Iraqi law subjects (umada = القضاء الإداري منهج لجنة العمداء, added Dec 2026; old qada kept). Read SPEC.md and PLAN.md first.
 
 Commands: `npm test` · `npm run typecheck` · `npm run build` (web/PWA → dist) · `npm run build:app` (APK web bundle → dist-app, no service worker) · `node e2e/shots.mjs <url> shots` (screenshots + print PDF; uses /usr/bin/google-chrome).
 

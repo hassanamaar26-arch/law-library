@@ -23,12 +23,18 @@ const globalsOf = (dir: string) => {
   }
   return window;
 };
-const SHARED = ['ithbat', 'murafaat', 'usul', 'qada', 'sharikat', 'muhamat', 'dawli', 'mahkama', 'bahth'];
+const SHARED = ['ithbat', 'murafaat', 'usul', 'qada', 'umada', 'sharikat', 'muhamat', 'dawli', 'mahkama', 'bahth'];
 
 describe('content import', () => {
-  it('has the 12 subjects, in home-screen order', () => {
+  it('has the 13 subjects, in home-screen order', () => {
     expect(subjects.map((s) => s.id)).toEqual([...SHARED, 'uqubat', 'uqud', 'mawarith']);
-    expect(subjects).toHaveLength(12);
+    expect(subjects).toHaveLength(13);
+  });
+
+  it('umada (منهج لجنة العمداء, added Dec 2026): 26 lessons, 242 questions, 196 cards, 24 summary pictures', () => {
+    expect(subjects.find((s) => s.id === 'umada')!.counts).toEqual({ lessons: 26, questions: 242, cards: 196 });
+    const pics = data.umada!.lessons.flatMap((l) => [...l.html.matchAll(/src="(img\/umada\/[^"]+)"/g)].map((m) => m[1]));
+    expect(new Set(pics).size).toBe(24);
   });
 
   it('subjects.json counts match the files', () => {
@@ -111,7 +117,7 @@ describe('content import', () => {
 
   it('lessons without questions are known (guided mode passes them by reading)', () => {
     const none = subjects.flatMap((s) => read<{ id: string; questions: number }[]>(`content/${s.id}/index.json`).filter((l) => !l.questions).map((l) => l.id));
-    expect(none).toEqual(['qada:36', 'qada:37', 'qada:38', 'qada:39', 'qada:40', 'qada:41']);
+    expect(none).toEqual(['qada:36', 'qada:37', 'qada:38', 'qada:39', 'qada:40', 'qada:41', 'umada:25', 'umada:26']);
   });
 
   it('ids are unique across the whole app', () => {

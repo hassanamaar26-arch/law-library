@@ -33,7 +33,9 @@ export function runImport(): SubjectMeta[] {
     const write = (f: string, v: unknown) => writeFileSync(join(dir, f), JSON.stringify(v, null, 1) + '\n');
     write('lessons.json', r.lessons);
     // light index for the subject page (no lesson text)
-    write('index.json', r.lessons.map(({ html: _html, ...rest }) => rest));
+    const cardsPer = new Map<number, number>();
+    for (const c of r.cards) cardsPer.set(c.lesson, (cardsPer.get(c.lesson) ?? 0) + 1);
+    write('index.json', r.lessons.map(({ html: _html, ...rest }) => ({ ...rest, cards: cardsPer.get(rest.n) ?? 0 })));
     write('questions.json', r.questions);
     write('cards.json', r.cards);
     write('extras.json', r.extras);

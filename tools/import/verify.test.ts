@@ -99,10 +99,12 @@ describe('content import', () => {
     expect(srcMasala).toBeGreaterThan(0);
   });
 
-  it('index.json is lessons.json without the text', () => {
+  it('index.json is lessons.json without the text, plus each lesson\'s card count', () => {
     for (const s of subjects) {
-      const idx = read<Omit<Lesson, 'html'>[]>(`content/${s.id}/index.json`);
-      expect(idx).toEqual(data[s.id]!.lessons.map(({ html: _h, ...rest }) => rest));
+      const idx = read<(Omit<Lesson, 'html'> & { cards: number })[]>(`content/${s.id}/index.json`);
+      const cards = data[s.id]!.cards;
+      expect(idx).toEqual(data[s.id]!.lessons.map(({ html: _h, ...rest }) => ({ ...rest, cards: cards.filter((c) => c.lesson === rest.n).length })));
+      expect(idx.reduce((n, l) => n + l.cards, 0)).toBe(cards.length);
     }
   });
 

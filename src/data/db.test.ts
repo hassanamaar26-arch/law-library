@@ -35,3 +35,18 @@ describe('db', () => {
     await expect(markLessonOpened(db, 'ithbat:1', -1)).rejects.toThrow();
   });
 });
+
+describe('db upgrade', () => {
+  it('opens a v1 database made by the previous release and keeps its progress', async () => {
+    const name = `upgrade-${Math.random()}`;
+    const { default: Dexie } = await import('dexie');
+    const v1 = new Dexie(name);
+    v1.version(1).stores({ progress: 'lessonId, subject, completedAt, openedAt', attempts: '++id, &[sessionId+questionId], questionId, subject, at', mistakes: 'questionId, subject, cleared', fsrs: 'cardId, subject, due', exams: 'sessionId, status, startedAt', settings: 'key' });
+    await v1.table('progress').put({ lessonId: 'ithbat:1', subject: 'ithbat', readPct: 100, completedAt: 1, quizBest: 90, openedAt: 1 });
+    v1.close();
+    const v2 = new LawDB(name);
+    expect((await v2.progress.get('ithbat:1'))?.quizBest).toBe(90);
+    expect(v2.verno).toBe(2);
+    await v2.fsrs.where('lessonId').equals('ithbat:1').count();
+  });
+});

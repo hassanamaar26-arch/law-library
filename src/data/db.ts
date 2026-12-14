@@ -3,8 +3,8 @@ import Dexie, { type Table } from 'dexie';
 export interface Progress { lessonId: string; subject: string; readPct: number; completedAt?: number; quizBest: number; openedAt: number }
 export interface Attempt { id?: number; sessionId: string; questionId: string; subject: string; chosen: number; correct: boolean; at: number; mode: 'lesson' | 'exam' | 'daily' | 'mistakes' }
 export interface Mistake { questionId: string; subject: string; lastWrongAt: number; timesWrong: number; rightStreak: number; cleared: 0 | 1 }
-export interface FsrsRow { cardId: string; subject: string; due: number; state: unknown }
-export interface ExamRow { sessionId: string; status: 'running' | 'done'; startedAt: number; questionIds: string[]; answers: Record<string, number>; config: unknown }
+export interface FsrsRow { cardId: string; subject: string; lessonId: string; due: number; introduced: string; state: unknown }
+export interface ExamRow { sessionId: string; status: 'running' | 'done'; startedAt: number; finishedAt?: number; questionIds: string[]; answers: Record<string, number>; config: { subjects: string[]; count: number; minutes: number; babs?: string[] } }
 export interface Setting { key: string; value: unknown }
 
 export class LawDB extends Dexie {
@@ -24,6 +24,8 @@ export class LawDB extends Dexie {
       exams: 'sessionId, status, startedAt',
       settings: 'key',
     });
+    // v2 (M5): review rows know their lesson and the Baghdad day they were introduced
+    this.version(2).stores({ fsrs: 'cardId, subject, lessonId, due, introduced' });
   }
 }
 

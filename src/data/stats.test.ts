@@ -10,8 +10,8 @@ beforeAll(async () => {
     { lessonId: 'uqud:4', subject: 'uqud', readPct: 100, completedAt: 5, quizBest: 80, openedAt: 5 },
   ]);
   await db.fsrs.bulkPut([
-    { cardId: 'a', subject: 'ithbat', due: 100, state: {} },
-    { cardId: 'b', subject: 'ithbat', due: 999, state: {} },
+    { cardId: 'a', subject: 'ithbat', lessonId: 'ithbat:1', due: 100, introduced: '2026-12-01', state: {} },
+    { cardId: 'b', subject: 'ithbat', lessonId: 'ithbat:1', due: 999, introduced: '2026-12-01', state: {} },
   ]);
 });
 

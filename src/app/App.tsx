@@ -3,6 +3,8 @@ import { useEffect } from 'react';
 import { Home } from './Home';
 import { SubjectPage } from './SubjectPage';
 import { LessonReader } from '../features/reader/LessonReader';
+import { ReviewScreen } from '../features/review/ReviewScreen';
+import { ExamRun, ExamSetup } from '../features/exam/ExamScreens';
 import { LessonQuiz, MistakesPage, MistakesPractice, SubjectPractice } from '../features/quiz/pages';
 import { BottomNav } from '../ui/BottomNav';
 import { Stub } from '../ui/Stub';
@@ -31,8 +33,9 @@ export function App() {
         <Route path="/mistakes" element={<MistakesPage />} />
         <Route path="/mistakes/practice" element={<MistakesPractice />} />
         <Route path="/s/:id/tools" element={<Stub title="أدوات المادة" milestone="M7" />} />
-        <Route path="/review" element={<Stub title="المراجعة الذكية" milestone="M5" />} />
-        <Route path="/exam" element={<Stub title="الامتحان الشامل" milestone="M5" />} />
+        <Route path="/review" element={<ReviewScreen />} />
+        <Route path="/exam" element={<ExamSetup />} />
+        <Route path="/exam/run/:sid" element={<ExamRun />} />
         <Route path="/court" element={<Stub title="المحكمة الافتراضية" milestone="M7" />} />
         <Route path="/search" element={<Stub title="البحث الشامل" milestone="M6" />} />
         <Route path="/progress" element={<Stub title="تقدّمي" milestone="M8" />} />

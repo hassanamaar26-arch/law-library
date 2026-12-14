@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { SUBJECTS, loadExtras, loadIndex, subjectById } from '../data/content';
 import { db, lastOpened } from '../data/db';
-import { completedBySubject, dueCount } from '../data/stats';
+import { completedBySubject } from '../data/stats';
+import { reviewCounts } from '../features/review/review';
 import { dayIndex } from '../lib/day';
 import { Glow } from '../ui/Glow';
 import { Icon } from '../ui/Icon';
@@ -69,7 +70,13 @@ function Continue() {
 }
 
 function Review() {
-  const due = useLive(() => dueCount(db), []);
+  const due = useLive(async () => {
+    const read = await db.progress.filter((p) => p.completedAt !== undefined).toArray();
+    const per: Record<string, number> = {};
+    for (const s of new Set(read.map((p) => p.subject))) for (const l of await loadIndex(s)) per[l.id] = l.cards;
+    const c = await reviewCounts(db, per);
+    return c.due + c.newToday;
+  }, []);
   return (
     <Link to="/review" className="flex flex-col gap-1.5 rounded-[22px] border border-[rgba(245,158,11,0.28)] bg-[rgba(245,158,11,0.10)] p-4">
       <span className="text-xs font-semibold text-amber-soft">المراجعة الذكية</span>

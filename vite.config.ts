@@ -36,8 +36,14 @@ export default defineConfig({
         workbox: {
           // app shell + all lesson text/questions/cards are precached; infographic images are cached on first view
           globPatterns: ['**/*.{js,css,html,svg,png,woff2,json}'],
+          globIgnores: ['**/search-*.json'], // search indexes (8 MB) are cached on first search instead
           maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
           runtimeCaching: [
+            {
+              urlPattern: ({ url }) => /\/assets\/search-[^/]+\.json$/.test(url.pathname),
+              handler: 'CacheFirst',
+              options: { cacheName: 'search', expiration: { maxEntries: 30 } },
+            },
             {
               urlPattern: ({ url }) => url.pathname.includes('/img/'),
               handler: 'CacheFirst',

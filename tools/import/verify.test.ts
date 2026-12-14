@@ -145,6 +145,19 @@ describe('content import', () => {
     }
   });
 
+  it('every reviewed cross-subject link joins two existing lessons of different subjects, once', () => {
+    const links = read<{ from: string; to: string; why: string }[]>('content/links.json');
+    expect(links.length).toBeGreaterThan(0);
+    const ids = new Set(Object.values(data).flatMap((d) => d.lessons.map((l) => l.id)));
+    for (const l of links) {
+      expect(ids.has(l.from), l.from).toBe(true);
+      expect(ids.has(l.to), l.to).toBe(true);
+      expect(l.from.split(':')[0]).not.toBe(l.to.split(':')[0]);
+      expect(l.why.trim()).not.toBe('');
+    }
+    expect(new Set(links.map((l) => `${l.from}>${l.to}`)).size).toBe(links.length);
+  });
+
   it('infographic pages exist on disk', () => {
     const pages = data.sharikat!.extras.summaryPages as { img: string; thumb: string }[];
     expect(pages).toHaveLength(15);

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useParams, useSearchParams } from 'react-router';
 import { loadIndex, loadLessons, subjectById } from '../../data/content';
 import { db, recordReading } from '../../data/db';
 import { Icon } from '../../ui/Icon';
@@ -7,6 +7,10 @@ import { useAsync, useLive } from '../../ui/useLive';
 import { Masala } from './Masala';
 import { readPercent, resumeTarget, splitLessonHtml } from './reader';
 import '../../styles/lesson.css';
+import linksJson from '../../../content/links.json';
+
+interface LawLink { from: string; to: string; why: string; fromTitle: string; toTitle: string }
+const LINKS = linksJson as LawLink[];
 
 const FONT_SIZES = 4; // fs-0 … fs-3, default 1
 
@@ -14,6 +18,8 @@ export function LessonReader() {
   const { id = '', n: nStr = '' } = useParams();
   const n = Number(nStr);
   const lessonId = `${id}:${n}`;
+  const [params] = useSearchParams();
+  const sec = params.get('sec');
   const s = subjectById(id);
   const { data: lessons, error } = useAsync(() => loadLessons(id), [id]);
   const { data: index } = useAsync(() => loadIndex(id), [id]);
@@ -29,6 +35,14 @@ export function LessonReader() {
   const [outline, setOutline] = useState(false);
   const [resumed, setResumed] = useState<number | null>(null);
   const [zoom, setZoom] = useState<{ src: string; alt: string; big: boolean } | null>(null);
+  const [link, setLink] = useState<{ id: string; title: string; why: string } | null>(null);
+  const related = useMemo(
+    () => [
+      ...LINKS.filter((l) => l.from === lessonId).map((l) => ({ id: l.to, title: l.toTitle, why: l.why })),
+      ...LINKS.filter((l) => l.to === lessonId).map((l) => ({ id: l.from, title: l.fromTitle, why: l.why })),
+    ],
+    [lessonId],
+  );
   const pctRef = useRef(0);
   const savedRef = useRef(-1);
 
@@ -38,6 +52,7 @@ export function LessonReader() {
     setOutline(false);
     setFocus(false);
     setResumed(null);
+    setLink(null);
   }, [lessonId]);
 
   // Escape closes whatever overlay is open
@@ -47,6 +62,7 @@ export function LessonReader() {
       setZoom(null);
       setOutline(false);
       setFocus(false);
+      setLink(null);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -67,8 +83,14 @@ export function LessonReader() {
     void (async () => {
       const old = await db.progress.get(lessonId);
       await recordReading(db, lessonId, 0);
+      if (cancelled) return;
+      if (sec !== null) {
+        // opened from search or a link: go straight to that section
+        requestAnimationFrame(() => document.getElementById(`s${sec}`)?.scrollIntoView({ block: 'start' }));
+        return;
+      }
       const target = resumeTarget(old?.readPct ?? 0);
-      if (cancelled || target === null) return;
+      if (target === null) return;
       requestAnimationFrame(() => {
         const max = document.documentElement.scrollHeight - window.innerHeight;
         window.scrollTo({ top: (max * target) / 100 });
@@ -78,7 +100,7 @@ export function LessonReader() {
     return () => {
       cancelled = true;
     };
-  }, [lesson, lessonId]);
+  }, [lesson, lessonId, sec]);
 
   // track reading position; save every 2 s and when leaving
   useEffect(() => {
@@ -170,6 +192,23 @@ export function LessonReader() {
                 seg.kind === 'html' ? <div key={i} dangerouslySetInnerHTML={{ __html: seg.html }} /> : <Masala key={i} title={seg.title} data={seg.data} />,
               )}
             </div>
+            {related.length > 0 && (
+              <section aria-label="روابط بمواد أخرى" className="mt-8 flex flex-col gap-2 border-t border-white/10 pt-5">
+                <h2 className="text-sm font-bold text-text-2">مرتبط بدروس من مواد أخرى</h2>
+                {related.map((r) => {
+                  const rs = subjectById(r.id.split(':')[0]!)!;
+                  return (
+                    <button key={r.id} onClick={() => setLink(r)} className="flex min-h-12 items-center gap-2.5 rounded-2xl border border-dashed border-[rgba(165,180,252,0.5)] bg-[rgba(99,102,241,0.10)] px-3.5 py-2.5 text-start">
+                      <Icon name="link" size={16} color="#C7D2FE" />
+                      <span className="flex flex-1 flex-col">
+                        <span className="text-xs font-semibold" style={{ color: rs.accent }}>{rs.short} · {r.why}</span>
+                        <span className="text-sm font-semibold leading-relaxed text-[#E2E8F0]">{r.title}</span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </section>
+            )}
           </>
         )}
       </article>
@@ -208,6 +247,21 @@ export function LessonReader() {
           </div>
           <div className="flex-1 overflow-auto" style={{ touchAction: 'pan-x pan-y pinch-zoom' }}>
             <img src={zoom.src} alt={zoom.alt} style={{ width: zoom.big ? '220%' : '100%', maxWidth: 'none' }} className="bg-white" />
+          </div>
+        </div>
+      )}
+
+      {link && (
+        <div className="fixed inset-0 z-30 flex items-end bg-[rgba(2,4,10,0.65)]" onClick={() => setLink(null)}>
+          <div role="dialog" aria-label="درس مرتبط" className="w-full rounded-t-[28px] border-t border-[rgba(129,140,248,0.35)] bg-glass px-5 pt-3 pb-10" onClick={(e) => e.stopPropagation()}>
+            <span className="mx-auto mb-3 block h-1 w-10 rounded bg-white/20" />
+            <span className="text-xs font-bold" style={{ color: subjectById(link.id.split(':')[0]!)?.accent }}>{subjectById(link.id.split(':')[0]!)?.name}</span>
+            <p className="mt-1 font-serif text-xl font-bold leading-relaxed">{link.title}</p>
+            <p className="mt-1 text-[13px] leading-relaxed text-text-2">سبب الربط: {link.why}</p>
+            <div className="mt-4 flex gap-2.5">
+              <button onClick={() => setLink(null)} className="btn-glass flex-1">رجوع للدرس</button>
+              <Link to={`/s/${link.id.split(':')[0]}/l/${link.id.split(':')[1]}`} className="btn-primary flex flex-1 items-center justify-center">افتح الدرس</Link>
+            </div>
           </div>
         </div>
       )}

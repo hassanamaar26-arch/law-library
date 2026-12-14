@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { Home } from './Home';
 import { SubjectPage } from './SubjectPage';
 import { LessonReader } from '../features/reader/LessonReader';
+import { SearchScreen } from '../features/search/SearchScreen';
 import { ReviewScreen } from '../features/review/ReviewScreen';
 import { ExamRun, ExamSetup } from '../features/exam/ExamScreens';
 import { LessonQuiz, MistakesPage, MistakesPractice, SubjectPractice } from '../features/quiz/pages';
@@ -37,7 +38,7 @@ export function App() {
         <Route path="/exam" element={<ExamSetup />} />
         <Route path="/exam/run/:sid" element={<ExamRun />} />
         <Route path="/court" element={<Stub title="المحكمة الافتراضية" milestone="M7" />} />
-        <Route path="/search" element={<Stub title="البحث الشامل" milestone="M6" />} />
+        <Route path="/search" element={<SearchScreen />} />
         <Route path="/progress" element={<Stub title="تقدّمي" milestone="M8" />} />
         <Route path="/settings" element={<Stub title="الإعدادات" milestone="M8" />} />
         <Route path="/spike/print" element={<PrintSpike />} />

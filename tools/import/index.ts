@@ -5,6 +5,8 @@ import type { SubjectMeta } from './schema';
 import { importShared, type Imported } from './shared';
 import { importPenal } from './penal';
 import { importMawarith, importUqud } from './vendored';
+import { buildIndex, searchDocs } from './search';
+import { linkCandidates } from './links';
 
 export const ROOT = join(dirname(new URL(import.meta.url).pathname), '..', '..');
 
@@ -26,8 +28,10 @@ export function runImport(): SubjectMeta[] {
   rmSync(out, { recursive: true, force: true });
   rmSync(join(ROOT, 'public', 'img'), { recursive: true, force: true });
   const metas: SubjectMeta[] = [];
+  const allLessons: Record<string, import('./schema').Lesson[]> = {};
   for (const def of SUBJECTS) {
     const r = importSubject(def.id);
+    allLessons[def.id] = r.lessons;
     const dir = join(out, def.id);
     mkdirSync(dir, { recursive: true });
     const write = (f: string, v: unknown) => writeFileSync(join(dir, f), JSON.stringify(v, null, 1) + '\n');
@@ -39,6 +43,7 @@ export function runImport(): SubjectMeta[] {
     write('questions.json', r.questions);
     write('cards.json', r.cards);
     write('extras.json', r.extras);
+    writeFileSync(join(dir, 'search.json'), buildIndex(searchDocs(def.id, r.lessons, r.questions, r.cards)));
     for (const img of r.images) {
       const to = join(ROOT, 'public', img.to);
       mkdirSync(dirname(to), { recursive: true });
@@ -47,5 +52,15 @@ export function runImport(): SubjectMeta[] {
     metas.push({ ...def, credit: 'إعداد: محمد الزمو', source: source(def.id), counts: { lessons: r.lessons.length, questions: r.questions.length, cards: r.cards.length } });
   }
   writeFileSync(join(out, 'subjects.json'), JSON.stringify(metas, null, 1) + '\n');
+  // cross-subject links: candidates for review, and the reviewed ones that ship
+  writeFileSync(join(out, 'links.candidates.json'), JSON.stringify(linkCandidates(allLessons), null, 1) + '\n');
+  const title = (id: string) => {
+    const [s, n] = id.split(':');
+    const l = allLessons[s!]?.find((x) => x.n === Number(n));
+    if (!l) throw new Error(`link to a missing lesson ${id}`);
+    return `${l.num}: ${l.title}`;
+  };
+  const reviewed = JSON.parse(readFileSync(join(ROOT, 'tools/import/links.reviewed.json'), 'utf8')) as { from: string; to: string; why: string }[];
+  writeFileSync(join(out, 'links.json'), JSON.stringify(reviewed.map((l) => ({ ...l, fromTitle: title(l.from), toTitle: title(l.to) })), null, 1) + '\n');
   return metas;
 }

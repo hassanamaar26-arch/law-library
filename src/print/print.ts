@@ -1,0 +1,46 @@
+import { Capacitor } from '@capacitor/core';
+import { Printer } from '@capgo/capacitor-printer';
+import amiri400 from '@fontsource/amiri/files/amiri-arabic-400-normal.woff2?url';
+import amiri700 from '@fontsource/amiri/files/amiri-arabic-700-normal.woff2?url';
+import { buildPrintDocument, type PrintOptions } from './printDoc';
+
+export const isNative = () => Capacitor.isNativePlatform();
+
+async function toDataUrl(url: string): Promise<string> {
+  const blob = await (await fetch(url)).blob();
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result));
+    r.onerror = () => reject(r.error);
+    r.readAsDataURL(blob);
+  });
+}
+
+/** Mode A: print the page as it is (the print route shows only the document). */
+export async function printCurrentPage(name: string): Promise<void> {
+  if (isNative()) await Printer.printWebView({ name });
+  else window.print();
+}
+
+/** Mode B: print a standalone HTML document with embedded fonts. */
+export async function printStandalone(opts: Omit<PrintOptions, 'fonts'>, name: string): Promise<void> {
+  const fonts = { amiri400: await toDataUrl(amiri400), amiri700: await toDataUrl(amiri700) };
+  const doc = buildPrintDocument({ ...opts, fonts });
+  if (isNative()) {
+    await Printer.printHtml({ html: doc.html, name });
+    return;
+  }
+  const frame = document.createElement('iframe');
+  frame.setAttribute('aria-hidden', 'true');
+  frame.style.cssText = 'position:fixed;width:0;height:0;border:0;left:0;bottom:0';
+  document.body.appendChild(frame);
+  const w = frame.contentWindow;
+  if (!w) throw new Error('print frame unavailable');
+  w.document.open();
+  w.document.write(doc.html);
+  w.document.close();
+  await w.document.fonts.ready;
+  w.focus();
+  w.print();
+  setTimeout(() => frame.remove(), 1000);
+}

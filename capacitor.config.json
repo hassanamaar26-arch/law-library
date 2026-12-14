@@ -1,0 +1,6 @@
+{
+  "appId": "com.alzamo.lawlibrary",
+  "appName": "المكتبة القانونية",
+  "webDir": "dist-app",
+  "android": { "allowMixedContent": false }
+}

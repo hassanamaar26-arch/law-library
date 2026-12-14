@@ -1,0 +1,35 @@
+@import 'tailwindcss';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-700.css';
+@import '@fontsource/amiri/arabic-400.css';
+@import '@fontsource/amiri/arabic-700.css';
+
+/* Design tokens — «المكتب العصري» (see design canvas) */
+@theme {
+  --color-ink: #0A0F1D;
+  --color-glass: #161F33;
+  --color-indigo: #6366F1;
+  --color-indigo-soft: #A5B4FC;
+  --color-amber: #F59E0B;
+  --color-amber-soft: #FCD34D;
+  --color-text: #F1F5F9;
+  --color-text-2: #CBD5E1;
+  --color-muted: #94A3B8;
+  --font-sans: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-serif: 'Amiri', 'Noto Naskh Arabic', serif;
+}
+
+html, body { background: var(--color-ink); color: var(--color-text); font-family: var(--font-sans); }
+body { margin: 0; -webkit-tap-highlight-color: transparent; }
+.glass { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); }
+.btn-primary { background: var(--color-indigo); color: #fff; font-weight: 700; min-height: 48px; border-radius: 16px; }
+.btn-glass { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); color: var(--color-text); min-height: 48px; border-radius: 16px; }
+:focus-visible { outline: 2px solid var(--color-indigo-soft); outline-offset: 2px; }
+
+/* Print: only the document is printed, never the app chrome. */
+@media print {
+  html, body { background: #fff !important; color: #111 !important; }
+  .no-print { display: none !important; }
+  .print-paper { box-shadow: none !important; margin: 0 !important; padding: 0 !important; max-width: none !important; border-radius: 0 !important; }
+}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">المكتبة القانونية</string>
+    <string name="title_activity_main">المكتبة القانونية — محمد الزمو</string>
+    <string name="package_name">com.alzamo.lawlibrary</string>
+    <string name="custom_url_scheme">com.alzamo.lawlibrary</string>
+</resources>

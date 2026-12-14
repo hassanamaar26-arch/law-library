@@ -46,7 +46,7 @@ describe('db upgrade', () => {
     v1.close();
     const v2 = new LawDB(name);
     expect((await v2.progress.get('ithbat:1'))?.quizBest).toBe(90);
-    expect(v2.verno).toBe(2);
+    expect(v2.verno).toBe(3);
     await v2.fsrs.where('lessonId').equals('ithbat:1').count();
   });
 });

@@ -4,6 +4,7 @@ import { loadIndex, loadLessons, subjectById } from '../../data/content';
 import { db, recordReading } from '../../data/db';
 import { Icon } from '../../ui/Icon';
 import { useAsync, useLive } from '../../ui/useLive';
+import { bump } from '../progress/progress';
 import { Masala } from './Masala';
 import { readPercent, resumeTarget, splitLessonHtml } from './reader';
 import '../../styles/lesson.css';
@@ -116,12 +117,23 @@ export function LessonReader() {
     };
     pctRef.current = 0;
     onScroll();
-    const timer = setInterval(save, 2000);
+    // reading time: count visible seconds, write every 10 s
+    let unsaved = 0;
+    const flushTime = () => {
+      if (unsaved > 0) void bump(db, { readSec: unsaved });
+      unsaved = 0;
+    };
+    const timer = setInterval(() => {
+      save();
+      if (document.visibilityState === 'visible') unsaved += 2;
+      if (unsaved >= 10) flushTime();
+    }, 2000);
     const onHide = () => document.visibilityState === 'hidden' && save();
     window.addEventListener('scroll', onScroll, { passive: true });
     document.addEventListener('visibilitychange', onHide);
     return () => {
       save();
+      flushTime();
       clearInterval(timer);
       cancelAnimationFrame(raf);
       window.removeEventListener('scroll', onScroll);

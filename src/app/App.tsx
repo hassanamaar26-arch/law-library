@@ -5,11 +5,12 @@ import { SubjectPage } from './SubjectPage';
 import { LessonReader } from '../features/reader/LessonReader';
 import { SearchScreen } from '../features/search/SearchScreen';
 import { CourtPage, ToolsPage } from '../features/tools/ToolsPage';
+import { ProgressPage } from '../features/progress/ProgressPage';
+import { SettingsPage } from '../features/settings/SettingsPage';
 import { ReviewScreen } from '../features/review/ReviewScreen';
 import { ExamRun, ExamSetup } from '../features/exam/ExamScreens';
 import { LessonQuiz, MistakesPage, MistakesPractice, SubjectPractice } from '../features/quiz/pages';
 import { BottomNav } from '../ui/BottomNav';
-import { Stub } from '../ui/Stub';
 import { PrintSpike } from '../spike/PrintSpike';
 
 function ScrollTop() {
@@ -40,8 +41,8 @@ export function App() {
         <Route path="/exam/run/:sid" element={<ExamRun />} />
         <Route path="/court" element={<CourtPage />} />
         <Route path="/search" element={<SearchScreen />} />
-        <Route path="/progress" element={<Stub title="تقدّمي" milestone="M8" />} />
-        <Route path="/settings" element={<Stub title="الإعدادات" milestone="M8" />} />
+        <Route path="/progress" element={<ProgressPage />} />
+        <Route path="/settings" element={<SettingsPage />} />
         <Route path="/spike/print" element={<PrintSpike />} />
       </Routes>
       <BottomNav />

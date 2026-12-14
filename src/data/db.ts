@@ -6,6 +6,7 @@ export interface Mistake { questionId: string; subject: string; lastWrongAt: num
 export interface FsrsRow { cardId: string; subject: string; lessonId: string; due: number; introduced: string; state: unknown }
 export interface ExamRow { sessionId: string; status: 'running' | 'done'; startedAt: number; finishedAt?: number; questionIds: string[]; answers: Record<string, number>; config: { subjects: string[]; count: number; minutes: number; babs?: string[] } }
 export interface Setting { key: string; value: unknown }
+export interface Activity { day: string; answers: number; reviews: number; readSec: number }
 
 export class LawDB extends Dexie {
   progress!: Table<Progress, string>;
@@ -14,6 +15,7 @@ export class LawDB extends Dexie {
   fsrs!: Table<FsrsRow, string>;
   exams!: Table<ExamRow, string>;
   settings!: Table<Setting, string>;
+  activity!: Table<Activity, string>;
   constructor(name = 'law-library') {
     super(name);
     this.version(1).stores({
@@ -26,6 +28,8 @@ export class LawDB extends Dexie {
     });
     // v2 (M5): review rows know their lesson and the Baghdad day they were introduced
     this.version(2).stores({ fsrs: 'cardId, subject, lessonId, due, introduced' });
+    // v3 (M8): study activity per Baghdad day
+    this.version(3).stores({ activity: 'day' });
   }
 }
 

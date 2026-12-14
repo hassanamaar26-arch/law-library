@@ -1,6 +1,7 @@
 import type { Card } from '../../data/content';
 import type { LawDB } from '../../data/db';
 import { baghdadDayKey } from '../../lib/day';
+import { bump } from '../progress/progress';
 import { newCard, review, type Grade4, type StoredCard } from '../../vendor/uqud/study/srs';
 
 export const NEW_PER_DAY = 20;
@@ -39,8 +40,9 @@ export async function buildQueue(d: LawDB, cardsBySubject: Record<string, Card[]
 
 /** Saves a rating (1 نسيت · 2 صعب · 3 جيد · 4 سهل) in one write. */
 export async function rateCard(d: LawDB, c: Card, grade: Grade4, now = new Date()): Promise<void> {
-  await d.transaction('rw', d.fsrs, async () => {
+  await d.transaction('rw', d.fsrs, d.activity, async () => {
     const old = await d.fsrs.get(c.id);
+    await bump(d, { reviews: 1 }, now);
     const next = review((old?.state as StoredCard | undefined) ?? newCard(now), grade, now);
     await d.fsrs.put({ cardId: c.id, subject: c.id.split(':')[0]!, lessonId: lessonOf(c), due: new Date(next.due).getTime(), introduced: old?.introduced ?? baghdadDayKey(now), state: next });
   });

@@ -1,5 +1,6 @@
 import type { Question } from '../../data/content';
 import type { LawDB, Attempt } from '../../data/db';
+import { bump } from '../progress/progress';
 
 export const PASS = 80;
 
@@ -50,11 +51,12 @@ export async function answerQuestion(
   a: { sessionId: string; question: Question; chosen: number; correct: boolean; mode: Attempt['mode'] },
 ): Promise<{ recorded: boolean }> {
   const qid = a.question.id;
-  return d.transaction('rw', d.attempts, d.mistakes, async () => {
+  return d.transaction('rw', d.attempts, d.mistakes, d.activity, async () => {
     const dup = await d.attempts.where('[sessionId+questionId]').equals([a.sessionId, qid]).first();
     if (dup) return { recorded: false };
     const at = Date.now();
     await d.attempts.add({ sessionId: a.sessionId, questionId: qid, subject: subjectOf(qid), chosen: a.chosen, correct: a.correct, at, mode: a.mode });
+    await bump(d, { answers: 1 }, new Date(at));
     const m = await d.mistakes.get(qid);
     if (!a.correct) {
       await d.mistakes.put({ questionId: qid, subject: subjectOf(qid), lastWrongAt: at, timesWrong: (m?.timesWrong ?? 0) + 1, rightStreak: 0, cleared: 0 });

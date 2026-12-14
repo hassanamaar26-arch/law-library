@@ -8,6 +8,7 @@ const isApp = !!process.env.APP;
 
 export default defineConfig({
   base: './',
+  define: { __APP_VERSION__: JSON.stringify(process.env.npm_package_version + (process.env.GITHUB_SHA ? `+${process.env.GITHUB_SHA.slice(0, 7)}` : '')) },
   build: { chunkSizeWarningLimit: 2000 }, // per-subject content chunks are big by design (lazy)
   plugins: [
     react(),

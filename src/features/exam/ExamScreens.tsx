@@ -5,7 +5,7 @@ import { db } from '../../data/db';
 import { Icon } from '../../ui/Icon';
 import { useAsync, useLive } from '../../ui/useLive';
 import { newSeed, prepare } from '../quiz/quiz';
-import { breakdown, runningExam, setAnswer, startExam, submitExam, timeLeft } from './exam';
+import { breakdown, chapterKey, filterByBabs, runningExam, setAnswer, startExam, submitExam, timeLeft } from './exam';
 
 const COUNTS = [20, 40, 60, 100];
 const TIMES = [0, 30, 60, 90];
@@ -27,15 +27,28 @@ export function ExamSetup() {
   const [picked, setPicked] = useState<string[]>(() => (params.get('s') ? [params.get('s')!] : []));
   const [count, setCount] = useState(40);
   const [minutes, setMinutes] = useState(60);
+  const [babs, setBabs] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
+  // chapters of the chosen subjects, in book order, with how many questions each has
+  const { data: chapters } = useAsync(async () => {
+    const idx = Object.fromEntries(await Promise.all(picked.map(async (s) => [s, await loadIndex(s)] as const)));
+    const pool = await loadPool(picked);
+    const key = (q: Question) => chapterKey(q, (s, n) => idx[s]?.find((l) => l.n === n)?.bab);
+    const counts = new Map<string, number>();
+    for (const q of pool) counts.set(key(q), (counts.get(key(q)) ?? 0) + 1);
+    return { list: [...counts].map(([k, n]) => ({ k, n, s: k.split('|')[0]!, label: k.slice(k.indexOf('|') + 1) })), key };
+  }, [picked.join()]);
+  useEffect(() => setBabs((b) => b.filter((k) => picked.includes(k.split('|')[0]!))), [picked.join()]); // eslint-disable-line react-hooks/exhaustive-deps
+  const available = chapters ? chapters.list.filter((c) => !babs.length || babs.includes(c.k)).reduce((a, c) => a + c.n, 0) : 0;
 
   async function start() {
-    if (!picked.length || busy) return;
+    if (!picked.length || busy || !chapters) return;
     setBusy(true);
     setErr('');
     try {
-      const e = await startExam(db, await loadPool(picked), { subjects: picked, count, minutes }, newSeed());
+      const pool = filterByBabs(await loadPool(picked), babs, chapters.key);
+      const e = await startExam(db, pool, { subjects: picked, count, minutes, ...(babs.length ? { babs } : {}) }, newSeed());
       navigate(`/exam/run/${e.sessionId}`);
     } catch (x) {
       setErr(x instanceof Error && x.message.includes('already') ? 'عندك امتحان جارٍ. أكمله أو سلّمه أولاً.' : 'تعذّر بدء الامتحان.');
@@ -67,6 +80,25 @@ export function ExamSetup() {
             {SUBJECTS.map((s) => <button key={s.id} aria-pressed={picked.includes(s.id)} onClick={() => toggle(s.id)} className={chip(picked.includes(s.id))}>{s.short}</button>)}
           </div>
         </section>
+        {picked.length > 0 && chapters && (
+          <details className="glass rounded-[18px] p-3.5" aria-label="الأبواب">
+            <summary className="cursor-pointer text-sm font-bold">الأبواب: {babs.length ? `${babs.length} مختار` : 'كل الأبواب'} <span className="font-normal text-muted">· {available} سؤالاً</span></summary>
+            <div className="mt-3 flex flex-col gap-3">
+              {babs.length > 0 && <button className="self-start text-xs text-indigo-soft underline" onClick={() => setBabs([])}>كل الأبواب</button>}
+              {picked.map((s) => (
+                <div key={s} className="flex flex-col gap-1.5">
+                  {picked.length > 1 && <span className="text-xs font-bold text-text-2">{subjectById(s)?.short}</span>}
+                  {chapters.list.filter((c) => c.s === s).map((c) => (
+                    <button key={c.k} aria-pressed={babs.includes(c.k)} onClick={() => setBabs((b) => (b.includes(c.k) ? b.filter((x) => x !== c.k) : [...b, c.k]))}
+                      className={`flex min-h-11 items-center justify-between gap-3 rounded-xl border px-3 py-2 text-start text-[13px] leading-relaxed ${babs.includes(c.k) ? 'border-indigo bg-[rgba(99,102,241,0.2)]' : 'border-white/10 bg-white/5 text-text-2'}`}>
+                      <span className="min-w-0">{c.label}</span><span className="shrink-0 text-muted">{c.n}</span>
+                    </button>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </details>
+        )}
         <section className="flex flex-col gap-2.5" aria-label="عدد الأسئلة">
           <h2 className="text-sm font-bold text-text-2">عدد الأسئلة</h2>
           <div className="grid grid-cols-4 gap-2">{COUNTS.map((c) => <button key={c} aria-pressed={count === c} onClick={() => setCount(c)} className={chip(count === c)}>{c}</button>)}</div>
@@ -76,8 +108,8 @@ export function ExamSetup() {
           <div className="grid grid-cols-4 gap-2">{TIMES.map((t) => <button key={t} aria-pressed={minutes === t} onClick={() => setMinutes(t)} className={chip(minutes === t)}>{t ? `${t} د` : 'بدون'}</button>)}</div>
         </section>
         {err && <p role="alert" className="text-sm text-[#FCA5A5]">{err}</p>}
-        <button className="btn-primary h-14 disabled:bg-white/10 disabled:text-muted" disabled={!picked.length || busy || !!running} onClick={start}>
-          {picked.length ? `ابدأ الامتحان (${count} سؤالاً)` : 'اختر مادة واحدة على الأقل'}
+        <button className="btn-primary h-14 disabled:bg-white/10 disabled:text-muted" disabled={!picked.length || busy || !!running || !chapters || !available} onClick={start}>
+          {picked.length ? `ابدأ الامتحان (${Math.min(count, available || count)} سؤالاً)` : 'اختر مادة واحدة على الأقل'}
         </button>
         <p className="text-xs leading-relaxed text-muted">الإجابات تنحفظ أول بأول. إذا انسد التطبيق ترجع لنفس الامتحان. الأسئلة الخاطئة تروح لبنك الأخطاء بعد التسليم.</p>
       </div>
@@ -87,7 +119,7 @@ export function ExamSetup() {
 
 export function ExamRun() {
   const { sid = '' } = useParams();
-  const exam = useLive(() => db.exams.get(sid), [sid]);
+  const exam = useLive(async () => (await db.exams.get(sid)) ?? null, [sid]); // null = no such exam
   const subjects = exam?.config.subjects ?? [];
   const { data: pool } = useAsync(() => (subjects.length ? loadPool(subjects) : Promise.resolve(null)), [subjects.join()]);
   const { data: indexes } = useAsync(async () => Object.fromEntries(await Promise.all(subjects.map(async (s) => [s, await loadIndex(s)] as const))) as Record<string, LessonInfo[]>, [subjects.join()]);
@@ -98,14 +130,22 @@ export function ExamRun() {
   const [confirm, setConfirm] = useState(false);
   const [result, setResult] = useState<{ total: number; right: number; pct: number } | null>(null);
   const submitting = useRef(false);
+  const [submitErr, setSubmitErr] = useState(false);
 
   const left = exam ? timeLeft({ startedAt: exam.startedAt, minutes: exam.config.minutes }, now) : null;
   async function submit() {
     if (submitting.current || !exam) return;
     submitting.current = true;
-    setResult(await submitExam(db, sid, byId));
-    setConfirm(false);
-    window.scrollTo(0, 0);
+    setSubmitErr(false);
+    try {
+      setResult(await submitExam(db, sid, byId));
+      setConfirm(false);
+      window.scrollTo(0, 0);
+    } catch {
+      setSubmitErr(true); // the exam is still running; the button works again
+    } finally {
+      submitting.current = false;
+    }
   }
   useEffect(() => {
     if (!exam?.config.minutes || exam.status !== 'running') return;
@@ -120,8 +160,8 @@ export function ExamRun() {
     if (exam?.status === 'done' && !result && pool) void submitExam(db, sid, byId).then(setResult);
   }, [exam?.status, result, pool, byId, sid]);
 
+  if (exam === null) return <main className="p-10 text-center">الامتحان غير موجود. <Link className="text-indigo-soft underline" to="/exam">الامتحانات</Link></main>;
   if (exam === undefined || !pool) return <main className="flex min-h-dvh items-center justify-center text-muted">جارٍ التحميل…</main>;
-  if (!exam) return <main className="p-10 text-center">الامتحان غير موجود. <Link className="text-indigo-soft underline" to="/exam">الامتحانات</Link></main>;
 
   if (exam.status === 'done') {
     const raw = exam.questionIds.flatMap((id) => (byId.has(id) ? [byId.get(id)!] : []));
@@ -175,7 +215,14 @@ export function ExamRun() {
     );
   }
 
-  const q = qs[i]!;
+  if (!qs.length)
+    return (
+      <main className="mx-auto flex min-h-dvh max-w-xl flex-col items-center justify-center gap-4 px-6 text-center">
+        <p>أسئلة هذا الامتحان غير موجودة بهذا الإصدار من التطبيق.</p>
+        <button className="btn-primary px-6" onClick={submit}>أنهِ الامتحان</button>
+      </main>
+    );
+  const q = qs[Math.min(i, qs.length - 1)]!;
   const chosenOrig = exam.answers[q.id];
   const chosen = chosenOrig === undefined ? undefined : q.order.indexOf(chosenOrig);
   const answeredCount = Object.keys(exam.answers).length;
@@ -217,6 +264,7 @@ export function ExamRun() {
         <div className="fixed inset-0 z-30 flex items-end bg-[rgba(2,4,10,0.65)]" onClick={() => setConfirm(false)}>
           <div role="dialog" aria-label="تسليم الامتحان" className="w-full rounded-t-[28px] border-t border-white/15 bg-glass px-5 pt-4 pb-10" onClick={(e) => e.stopPropagation()}>
             <p className="text-base font-bold">تسلّم الامتحان؟</p>
+            {submitErr && <p role="alert" className="mt-1 text-sm text-[#FCA5A5]">تعذّر التسليم. إجاباتك محفوظة، جرّب مرة ثانية.</p>}
             <p className="mt-1 text-sm text-text-2">{qs.length - answeredCount ? `بقي ${qs.length - answeredCount} سؤالاً بدون جواب، وتنحسب خاطئة.` : 'جاوبت كل الأسئلة.'}</p>
             <div className="mt-4 flex gap-2">
               <button className="btn-glass flex-1" onClick={() => setConfirm(false)}>رجوع</button>

@@ -60,7 +60,8 @@ export async function answerQuestion(
     const m = await d.mistakes.get(qid);
     if (!a.correct) {
       await d.mistakes.put({ questionId: qid, subject: subjectOf(qid), lastWrongAt: at, timesWrong: (m?.timesWrong ?? 0) + 1, rightStreak: 0, cleared: 0 });
-    } else if (m && !m.cleared) {
+    } else if (m && !m.cleared && a.mode === 'mistakes') {
+      // SPEC 9: a question leaves the bank after 2 correct retries *in the mistakes bank*
       const streak = m.rightStreak + 1;
       await d.mistakes.put({ ...m, rightStreak: streak, cleared: streak >= 2 ? 1 : 0 });
     }

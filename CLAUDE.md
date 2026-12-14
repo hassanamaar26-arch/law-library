@@ -19,3 +19,7 @@ Rules:
 - Backup = all Dexie tables as JSON (`src/features/settings/backup.ts`); import replaces everything in one transaction. APK export uses @capacitor/filesystem + @capacitor/share (approved M9).
 - Fonts: Amiri is declared in src/styles/app.css with an Arabic-only unicode-range (its brackets do not mirror in RTL → «)405(»); never import @fontsource/amiri css. Same rule in print (printDoc.ts). Guarded by src/styles/fonts.test.ts.
 - e2e scripts in e2e/ run against `vite preview` on :4173 with system Chrome; `e2e/overflow.mjs` fails if any screen is wider than 360 px.
+- Security: lesson/extras HTML is shown with innerHTML, so `tools/import/guard.ts` makes the import fail on script-like markup; index.html has a strict CSP (no inline scripts). Keep it that way.
+- Stemmer (`src/lib/arabic.ts`) repeats prefix removal until stable; the search screen splits the already-tokenized query only once. Changing it means `npm run import`.
+- Exam submit, guided locks (`useGuided`, enforced in reader + quiz, not only the list), restore (confirm + undo) — see M10 tests in src/breakit/ and e2e/m10-fixes.mjs.
+- e2e/breakit.mjs (bad routes, hostile search, offline) and e2e/m10-fixes.mjs must pass before a release.

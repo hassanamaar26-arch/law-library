@@ -3,3 +3,9 @@
 - Fonts ship inside the app via @fontsource (IBM Plex Sans Arabic for UI, Amiri for reading/print) so they work offline.
 - Release APK signing uses the same secret names as his other repos (ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD); without them CI builds a debug APK.
 - "Pages" range for printing is chosen in the system print dialog.
+- M10: `progress.pos` (last reading position, for resume) is an optional, unindexed field — no DB version bump needed; old rows resume from readPct.
+- M10: guided mode passes a lesson that has no questions (qada 36–41, picture summaries) once it is read to the end.
+- M10: the exam «الأبواب» picker keys chapters as «subject|باب» (exam-pool questions use their own chapter).
+- M10: the home review counter ignores review rows whose lesson no longer exists; a card removed inside a still-existing lesson is skipped by the review screen but may count until then.
+- M10: a backup file without an `activity` table rebuilds the streak from its answers (reviews/reading time of those days are not in the file).
+- M10: the offline download (web only) caches pictures and the search index; the APK already has everything inside.

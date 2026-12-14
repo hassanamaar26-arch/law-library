@@ -26,7 +26,8 @@ const path = 'shots/backup.json'; await dl.saveAs(path);
 console.log('backup file:', dl.suggestedFilename(), JSON.parse(readFileSync(path, 'utf8')).app);
 await page.getByLabel('اكتب احذف للتأكيد').fill('احذف'); await page.getByRole('button', { name: 'احذف', exact: true }).click(); await page.waitForTimeout(500);
 console.log('after wipe:', JSON.stringify(await counts()));
-await page.locator('input[type=file]').setInputFiles(path); await page.waitForTimeout(1000);
+await page.locator('input[type=file]').setInputFiles(path); await page.waitForTimeout(800);
+await page.getByRole('button', { name: 'استبدل بياناتي' }).click(); await page.waitForTimeout(1000); // M10: restore asks first
 console.log('status:', await page.getByRole('status').innerText());
 const after = await counts();
 console.log('restored equals before:', JSON.stringify(after) === JSON.stringify(before));

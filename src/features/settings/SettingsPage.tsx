@@ -7,7 +7,8 @@ import { SUBJECTS } from '../../data/content';
 import { db } from '../../data/db';
 import { Icon } from '../../ui/Icon';
 import { useLive } from '../../ui/useLive';
-import { exportBackup, importBackup } from './backup';
+import { backupSummary, exportBackup, importBackup, parseBackup, type Backup } from './backup';
+import { privacyLink } from './PrivacyPage';
 
 const SIZES = ['صغير', 'متوسط', 'كبير', 'كبير جداً'];
 
@@ -16,6 +17,9 @@ export function SettingsPage() {
   const [persisted, setPersisted] = useState<boolean | null>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [confirmReset, setConfirmReset] = useState('');
+  const [pending, setPending] = useState<{ name: string; b: Backup } | null>(null);
+  const [undo, setUndo] = useState<Backup | null>(null);
+  const [busy, setBusy] = useState(false);
   const file = useRef<HTMLInputElement>(null);
   const native = Capacitor.isNativePlatform();
   useEffect(() => {
@@ -45,12 +49,40 @@ export function SettingsPage() {
       if (!/cancel/i.test(String(e))) setMsg({ ok: false, text: 'تعذّر حفظ النسخة الاحتياطية.' });
     }
   }
-  async function doImport(f: File) {
+  /** Step 1: read and check the file; nothing changes yet. */
+  async function pickFile(f: File) {
+    setMsg(null);
     try {
-      const r = await importBackup(db, JSON.parse(await f.text()));
-      setMsg({ ok: true, text: `تم الاسترجاع (${r.rows} سجلاً).` });
+      setPending({ name: f.name, b: parseBackup(JSON.parse(await f.text()), db.verno) });
     } catch (e) {
       setMsg({ ok: false, text: e instanceof SyntaxError ? 'الملف تالف أو ليس JSON.' : e instanceof Error ? e.message : String(e) });
+    }
+  }
+  /** Step 2 (after confirm): keep the current data in memory for «تراجع», then replace. */
+  async function confirmRestore() {
+    if (!pending || busy) return;
+    setBusy(true);
+    try {
+      const before = await exportBackup(db);
+      const r = await importBackup(db, pending.b);
+      setUndo(before);
+      setPending(null);
+      setMsg({ ok: true, text: `تم الاسترجاع (${r.rows} سجلاً).` });
+    } catch (e) {
+      setMsg({ ok: false, text: e instanceof Error ? e.message : String(e) });
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function undoRestore() {
+    if (!undo || busy) return;
+    setBusy(true);
+    try {
+      await importBackup(db, undo);
+      setUndo(null);
+      setMsg({ ok: true, text: 'رجعت بياناتك مثل ما چانت قبل الاسترجاع.' });
+    } finally {
+      setBusy(false);
     }
   }
   async function reset() {
@@ -81,7 +113,9 @@ export function SettingsPage() {
           <p className="text-[13px] leading-relaxed text-text-2">تقدّمك محفوظ على هذا الجهاز فقط. احفظ نسخة قبل ما تبدّل الموبايل أو تمسح بيانات المتصفح، وارجعها بالجهاز الجديد.</p>
           <button className="btn-primary" onClick={doExport}>احفظ نسخة احتياطية</button>
           <button className="btn-glass" onClick={() => file.current?.click()}>استرجع من ملف</button>
-          <input ref={file} type="file" accept="application/json,.json" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) void doImport(f); e.target.value = ''; }} />
+          <input ref={file} type="file" accept="application/json,.json" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) void pickFile(f); e.target.value = ''; }} />
+          {pending && <RestoreConfirm p={pending} busy={busy} onSaveFirst={doExport} onConfirm={confirmRestore} onCancel={() => setPending(null)} />}
+          {undo && !pending && <button className="btn-glass" disabled={busy} onClick={undoRestore}>تراجع عن الاسترجاع</button>}
           {persisted === false && <p className="text-xs text-muted">ملاحظة: المتصفح ممكن يمسح البيانات إذا امتلأت الذاكرة. ثبّت الموقع كتطبيق حتى يحفظها بثبات.</p>}
         </section>
 
@@ -98,9 +132,27 @@ export function SettingsPage() {
           <h2 className="mb-1 text-sm font-bold text-text">عن التطبيق</h2>
           <p>المكتبة القانونية — 12 مادة: {SUBJECTS.map((s) => s.short).join('، ')}.</p>
           <p>إعداد: محمد الزمو</p>
+          {privacyLink}
           <p className="text-xs text-muted">الإصدار {__APP_VERSION__}</p>
         </section>
       </div>
     </main>
+  );
+}
+
+function RestoreConfirm({ p, busy, onSaveFirst, onConfirm, onCancel }: { p: { name: string; b: Backup }; busy: boolean; onSaveFirst: () => void; onConfirm: () => void; onCancel: () => void }) {
+  const n = backupSummary(p.b);
+  const read = (p.b.tables.progress ?? []).filter((r) => (r as { completedAt?: number }).completedAt !== undefined).length;
+  const date = p.b.exportedAt ? new Date(p.b.exportedAt).toLocaleDateString('ar-IQ-u-nu-latn', { year: 'numeric', month: 'long', day: 'numeric' }) : 'غير معروف';
+  return (
+    <div role="alertdialog" aria-label="تأكيد الاسترجاع" className="flex flex-col gap-2.5 rounded-2xl border border-[rgba(245,158,11,0.45)] bg-[rgba(245,158,11,0.1)] p-3.5 text-[13px] leading-relaxed">
+      <p className="font-bold">هذا الملف راح يحلّ محل كل بياناتك الحالية</p>
+      <p className="text-text-2">تاريخ النسخة: {date} · دروس مقروءة: {read} · إجابات: {n.attempts ?? 0} · بطاقات: {n.fsrs ?? 0} · أخطاء: {n.mistakes ?? 0}</p>
+      <button className="btn-glass" onClick={onSaveFirst}>احفظ نسختي الحالية أولاً</button>
+      <div className="flex gap-2">
+        <button className="btn-primary flex-1" disabled={busy} onClick={onConfirm}>استبدل بياناتي</button>
+        <button className="btn-glass flex-1" disabled={busy} onClick={onCancel}>إلغاء</button>
+      </div>
+    </div>
   );
 }

@@ -1,5 +1,6 @@
 import { Link, useNavigate, useParams } from 'react-router';
-import { lockedLessons } from '../features/quiz/guided';
+import { useGuided } from '../features/quiz/useGuided';
+import { OfflineButton } from '../features/offline/OfflineButton';
 import { PASS } from '../features/quiz/quiz';
 import { groupLessons, loadIndex, subjectById } from '../data/content';
 import { db, subjectProgress } from '../data/db';
@@ -27,9 +28,7 @@ export function SubjectPage() {
   const { data: idx, error } = useAsync(() => loadIndex(id), [id]);
   const prog = useLive(() => subjectProgress(db, id, s?.counts.lessons ?? 0), [id]);
   const states = useLive(() => lessonStates(db, id), [id]) ?? {};
-  const quizBest = useLive(async () => Object.fromEntries((await db.progress.where('subject').equals(id).toArray()).map((p) => [p.lessonId, p.quizBest])), [id]) ?? {};
-  const guided = useLive(async () => (await db.settings.get(`guided:${id}`))?.value === true, [id]) ?? false;
-  const locked = idx ? lockedLessons(idx, quizBest, guided) : new Set<string>();
+  const { guided, locked, before, best: quizBest } = useGuided(id);
   const navigate = useNavigate();
   const [printing, setPrinting] = useState(false);
 
@@ -102,6 +101,8 @@ export function SubjectPage() {
           <span aria-hidden="true" className="relative h-7 w-12 rounded-full bg-white/15 transition-colors peer-checked:bg-indigo peer-focus-visible:outline-2 peer-focus-visible:outline-indigo-soft after:absolute after:top-1 after:right-1 after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-transform peer-checked:after:-translate-x-5" />
         </label>
 
+        <OfflineButton subject={id} />
+
         {error ? (
           <div role="alert" className="glass rounded-2xl p-4 text-sm text-text-2">تعذّر تحميل الدروس. تأكد من الاتصال وأعد المحاولة.</div>
         ) : !idx ? (
@@ -119,13 +120,14 @@ export function SubjectPage() {
                     const reading = typeof st === 'number' && st > 0;
                     const best = quizBest[l.id] ?? 0;
                     if (locked.has(l.id)) {
+                      const prev = before(l.id);
                       return (
-                        <button key={l.id} onClick={() => navigate(`/s/${id}/l/${l.n - 1}/quiz`)} aria-label={`${l.title} — مقفول`}
+                        <button key={l.id} onClick={() => prev && navigate(prev.questions ? `/s/${id}/l/${prev.n}/quiz` : `/s/${id}/l/${prev.n}`)} aria-label={`${l.title} — مقفول`}
                           className="flex items-center gap-3 rounded-[18px] border border-white/5 bg-white/[0.02] px-3.5 py-3 text-start opacity-70">
                           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/5 text-sm font-bold text-muted">{l.n}</span>
                           <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                             <span className="text-sm font-semibold leading-relaxed text-text-2">{l.title}</span>
-                            <span className="text-xs text-muted">يُفتح بعد اجتياز اختبار الدرس السابق بـ{PASS}٪</span>
+                            <span className="text-xs text-muted">{prev && !prev.questions ? 'يُفتح بعد قراءة الدرس السابق' : `يُفتح بعد اجتياز اختبار الدرس السابق بـ${PASS}٪`}</span>
                           </span>
                           <Icon name="lock" size={18} color="#8A93A1" />
                         </button>

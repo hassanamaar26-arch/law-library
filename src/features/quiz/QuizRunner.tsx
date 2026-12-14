@@ -19,8 +19,9 @@ export function QuizRunner({ title, accent, questions, mode, backTo, onFinish, e
   onFinish?: (r: QuizResult) => void | Promise<void>;
   extraActions?: (r: QuizResult) => React.ReactNode;
 }) {
-  const [run, setRun] = useState(() => ({ session: makeSession(), seed: newSeed(), list: questions }));
-  useEffect(() => setRun({ session: makeSession(), seed: newSeed(), list: questions }), [questions]);
+  // partial = a retry of only the wrong questions: it must not be saved as the quiz score
+  const [run, setRun] = useState(() => ({ session: makeSession(), seed: newSeed(), list: questions, partial: false }));
+  useEffect(() => setRun({ session: makeSession(), seed: newSeed(), list: questions, partial: false }), [questions]);
   const prepared = useMemo(() => run.list.map((q) => prepare(q, run.seed)), [run]);
   const [i, setI] = useState(0);
   const [picks, setPicks] = useState<Record<number, number>>({});
@@ -52,7 +53,7 @@ export function QuizRunner({ title, accent, questions, mode, backTo, onFinish, e
     const wrong = prepared.flatMap((p, k) => (picks[k] === p.answer ? [] : [run.list[k]!]));
     const right = prepared.length - wrong.length;
     const r = { total: prepared.length, right, pct: Math.round((100 * right) / prepared.length), wrong };
-    await onFinish?.(r);
+    if (!run.partial) await onFinish?.(r);
     setResult(r);
     window.scrollTo(0, 0);
   }
@@ -73,15 +74,16 @@ export function QuizRunner({ title, accent, questions, mode, backTo, onFinish, e
           style={{ borderColor: passed ? 'rgba(110,231,183,0.4)' : 'rgba(252,211,77,0.4)', background: passed ? 'rgba(16,185,129,0.12)' : 'rgba(245,158,11,0.10)' }}>
           <span className="text-5xl font-bold">{result.pct}٪</span>
           <span className="text-sm text-text-2">{result.right} من {result.total} صحيحة</span>
-          {mode === 'lesson' && <span className={`mt-1 text-sm font-semibold ${passed ? 'text-[#6EE7B7]' : 'text-amber-soft'}`}>{passed ? 'نجحت في اختبار الدرس' : `تحتاج ${PASS}٪ لتنجح — راجع الأخطاء وأعد المحاولة`}</span>}
+          {run.partial && <span className="mt-1 text-xs text-muted">إعادة الأسئلة الخاطئة للتمرين فقط — درجة الدرس تبقى من الاختبار الكامل</span>}
+          {mode === 'lesson' && !run.partial && <span className={`mt-1 text-sm font-semibold ${passed ? 'text-[#6EE7B7]' : 'text-amber-soft'}`}>{passed ? 'نجحت في اختبار الدرس' : `تحتاج ${PASS}٪ لتنجح — راجع الأخطاء وأعد المحاولة`}</span>}
         </section>
         <div className="flex flex-col gap-2">
           {result.wrong.length > 0 && (
-            <button className="btn-primary" onClick={() => setRun({ session: makeSession(), seed: newSeed(), list: result.wrong })}>
+            <button className="btn-primary" onClick={() => setRun({ session: makeSession(), seed: newSeed(), list: result.wrong, partial: true })}>
               أعد الأسئلة الخاطئة ({result.wrong.length})
             </button>
           )}
-          <button className="btn-glass" onClick={() => setRun({ session: makeSession(), seed: newSeed(), list: run.list })}>أعد الاختبار كاملاً</button>
+          <button className="btn-glass" onClick={() => setRun({ session: makeSession(), seed: newSeed(), list: questions, partial: false })}>أعد الاختبار كاملاً</button>
           {extraActions?.(result)}
         </div>
         {result.wrong.length > 0 && (

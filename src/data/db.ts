@@ -1,6 +1,6 @@
 import Dexie, { type Table } from 'dexie';
 
-export interface Progress { lessonId: string; subject: string; readPct: number; completedAt?: number; quizBest: number; openedAt: number }
+export interface Progress { lessonId: string; subject: string; readPct: number; pos?: number; completedAt?: number; quizBest: number; openedAt: number }
 export interface Attempt { id?: number; sessionId: string; questionId: string; subject: string; chosen: number; correct: boolean; at: number; mode: 'lesson' | 'exam' | 'daily' | 'mistakes' }
 export interface Mistake { questionId: string; subject: string; lastWrongAt: number; timesWrong: number; rightStreak: number; cleared: 0 | 1 }
 export interface FsrsRow { cardId: string; subject: string; lessonId: string; due: number; introduced: string; state: unknown }
@@ -63,9 +63,13 @@ export async function subjectProgress(d: LawDB, subject: string, total: number) 
   return { done, total, pct: total ? Math.round((100 * done) / total) : 0 };
 }
 
-/** Saves reading progress; at COMPLETE_AT (95%) the lesson counts as read. Never goes backwards. */
-export async function recordReading(d: LawDB, lessonId: string, readPct: number): Promise<void> {
+/**
+ * Saves reading progress; at COMPLETE_AT (95%) the lesson counts as read. readPct (furthest point) never
+ * goes backwards; pos is where the student is now, used to resume. pos undefined = keep the saved one.
+ */
+export async function recordReading(d: LawDB, lessonId: string, readPct: number, pos?: number): Promise<void> {
   if (!(readPct >= 0 && readPct <= 100)) throw new RangeError(`readPct ${readPct}`);
+  if (pos !== undefined && !(pos >= 0 && pos <= 100)) throw new RangeError(`pos ${pos}`);
   await d.transaction('rw', d.progress, async () => {
     const old = await d.progress.get(lessonId);
     const pct = Math.max(old?.readPct ?? 0, Math.round(readPct));
@@ -73,6 +77,7 @@ export async function recordReading(d: LawDB, lessonId: string, readPct: number)
       lessonId,
       subject: subjectOf(lessonId),
       readPct: pct,
+      ...(pos !== undefined ? { pos: Math.round(pos) } : old?.pos !== undefined ? { pos: old.pos } : {}),
       completedAt: old?.completedAt ?? (pct >= 95 ? Date.now() : undefined),
       quizBest: old?.quizBest ?? 0,
       openedAt: Date.now(),

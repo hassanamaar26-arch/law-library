@@ -5,6 +5,19 @@ import { answerQuestion, makeSession, pickQuestions } from '../quiz/quiz';
 export interface ExamConfig { subjects: string[]; count: number; minutes: number; babs?: string[] }
 export interface ExamResult { total: number; right: number; pct: number }
 
+/** The pool is filtered before startExam. Keeps questions whose chapter (key «subject|باب») was chosen; no choice = everything. */
+export function filterByBabs(pool: Question[], babs: string[] | undefined, babOf: (q: Question) => string): Question[] {
+  if (!babs?.length) return pool;
+  const want = new Set(babs);
+  return pool.filter((q) => want.has(babOf(q)));
+}
+
+/** The chapter key of a question: its lesson's باب, or its exam-pool chapter. */
+export const chapterKey = (q: Question, babOfLesson: (subject: string, n: number) => string | undefined) => {
+  const s = q.id.split(':')[0]!;
+  return `${s}|${(q.lesson === null ? q.chapter : babOfLesson(s, q.lesson)) || 'أخرى'}`;
+};
+
 export const runningExam = (d: LawDB) => d.exams.where('status').equals('running').first();
 
 /** Starts an exam; its questions are frozen so a reopened app shows the same exam. */
@@ -27,27 +40,35 @@ export async function setAnswer(d: LawDB, sessionId: string, questionId: string,
   });
 }
 
-/** Ends the exam once: every question is recorded (unanswered = wrong) and wrong ones go to the mistakes bank. */
+/**
+ * Ends the exam once, in ONE transaction: status, every attempt (unanswered = wrong) and the mistakes
+ * bank commit together or not at all — so an app killed mid-submit leaves the exam still running,
+ * and an answer racing with submit either lands before it (and is counted) or is refused.
+ */
 export async function submitExam(d: LawDB, sessionId: string, byId: Map<string, Question>): Promise<ExamResult> {
-  const e = await d.exams.get(sessionId);
-  if (!e) throw new Error('no such exam');
-  if (e.status === 'running') {
-    await d.exams.update(sessionId, { status: 'done', finishedAt: Date.now() });
-    for (const id of e.questionIds) {
-      const q = byId.get(id);
-      if (!q) continue;
-      const chosen = e.answers[id];
-      await answerQuestion(d, { sessionId, question: q, chosen: chosen ?? -1, correct: chosen === q.answer, mode: 'exam' });
+  return d.transaction('rw', [d.exams, d.attempts, d.mistakes, d.activity], async () => {
+    const e = await d.exams.get(sessionId);
+    if (!e) throw new Error('no such exam');
+    if (e.status === 'running') {
+      await d.exams.update(sessionId, { status: 'done', finishedAt: Date.now() });
+      for (const id of e.questionIds) {
+        const q = byId.get(id);
+        if (!q) continue;
+        const chosen = e.answers[id];
+        await answerQuestion(d, { sessionId, question: q, chosen: chosen ?? -1, correct: chosen === q.answer, mode: 'exam' });
+      }
     }
-  }
-  const right = e.questionIds.filter((id) => byId.get(id) && e.answers[id] === byId.get(id)!.answer).length;
-  const total = e.questionIds.length;
-  return { total, right, pct: Math.round((100 * right) / total) };
+    const right = e.questionIds.filter((id) => byId.get(id) && e.answers[id] === byId.get(id)!.answer).length;
+    const total = e.questionIds.length;
+    return { total, right, pct: Math.round((100 * right) / total) };
+  });
 }
 
 export function timeLeft(e: { startedAt: number; minutes: number }, now = Date.now()): number | null {
   if (!e.minutes) return null;
-  return Math.max(0, e.startedAt + e.minutes * 60_000 - now);
+  const full = e.minutes * 60_000;
+  // a clock moved backwards (now < startedAt) must not add time
+  return Math.min(full, Math.max(0, e.startedAt + full - now));
 }
 
 export function breakdown(qs: Question[], answers: Record<string, number>, babOf: (lesson: number) => string) {

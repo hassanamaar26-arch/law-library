@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- no inline or remote scripts; the app talks only to its own origin (lesson HTML is shown with innerHTML) -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self' about:; object-src 'none'; base-uri 'self'; form-action 'none'" />
     <meta name="theme-color" content="#0A0F1D" />
     <meta name="description" content="المكتبة القانونية — 12 مادة قانونية بالدروس والأسئلة والبطاقات. إعداد: محمد الزمو" />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />

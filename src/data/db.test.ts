@@ -1,5 +1,5 @@
 import 'fake-indexeddb/auto';
-import { LawDB, markLessonOpened, subjectProgress, lastOpened } from './db';
+import { LawDB, markLessonOpened, subjectProgress, lastOpened, recordReading } from './db';
 
 let db: LawDB;
 beforeEach(async () => {
@@ -48,5 +48,22 @@ describe('db upgrade', () => {
     expect((await v2.progress.get('ithbat:1'))?.quizBest).toBe(90);
     expect(v2.verno).toBe(3);
     await v2.fsrs.where('lessonId').equals('ithbat:1').count();
+  });
+});
+
+describe('reading position (resume where the student stopped)', () => {
+  it('keeps the furthest point for progress but the last point for resuming', async () => {
+    const d = new LawDB(`pos-${Math.random()}`);
+    await recordReading(d, 'ithbat:1', 60, 60);
+    await recordReading(d, 'ithbat:1', 20, 20); // scrolled back up, then left
+    const p = (await d.progress.get('ithbat:1'))!;
+    expect(p.readPct).toBe(60);
+    expect(p.pos).toBe(20);
+  });
+  it('opening without a position keeps the saved one', async () => {
+    const d = new LawDB(`pos-${Math.random()}`);
+    await recordReading(d, 'ithbat:1', 50, 35);
+    await recordReading(d, 'ithbat:1', 0);
+    expect((await d.progress.get('ithbat:1'))!.pos).toBe(35);
   });
 });

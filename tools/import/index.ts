@@ -1,3 +1,4 @@
+import { assertSafeDeep } from './guard';
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { SUBJECTS } from './subjects';
@@ -35,11 +36,17 @@ export function runImport(): SubjectMeta[] {
     const dir = join(out, def.id);
     mkdirSync(dir, { recursive: true });
     const write = (f: string, v: unknown) => writeFileSync(join(dir, f), JSON.stringify(v, null, 1) + '\n');
+    assertSafeDeep(`${def.id}/lessons`, r.lessons);
+    assertSafeDeep(`${def.id}/questions`, r.questions);
+    assertSafeDeep(`${def.id}/cards`, r.cards);
+    assertSafeDeep(`${def.id}/extras`, r.extras);
     write('lessons.json', r.lessons);
     // light index for the subject page (no lesson text)
     const cardsPer = new Map<number, number>();
     for (const c of r.cards) cardsPer.set(c.lesson, (cardsPer.get(c.lesson) ?? 0) + 1);
-    write('index.json', r.lessons.map(({ html: _html, ...rest }) => ({ ...rest, cards: cardsPer.get(rest.n) ?? 0 })));
+    const qsPer = new Map<number, number>();
+    for (const q of r.questions) if (q.lesson !== null) qsPer.set(q.lesson, (qsPer.get(q.lesson) ?? 0) + 1);
+    write('index.json', r.lessons.map(({ html: _html, ...rest }) => ({ ...rest, cards: cardsPer.get(rest.n) ?? 0, questions: qsPer.get(rest.n) ?? 0 })));
     write('questions.json', r.questions);
     write('cards.json', r.cards);
     write('extras.json', r.extras);

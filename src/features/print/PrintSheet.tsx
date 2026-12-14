@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { groupLessons, loadCards, loadIndex, loadLessons, loadQuestions, subjectById } from '../../data/content';
 import { useAsync } from '../../ui/useLive';
 
@@ -12,7 +12,11 @@ export function PrintSheet({ subject, lessonN, onClose }: { subject: string; les
   const babs = useMemo(() => (index ? groupLessons(index).filter((g) => g.bab) : []), [index]);
   const [scope, setScope] = useState<Scope>(lessonN ? 'lesson' : 'bab');
   const [secs, setSecs] = useState<number[]>([]);
-  const [bab, setBab] = useState(lesson?.bab ?? '');
+  const [bab, setBab] = useState('');
+  // the index loads after the first render: default «باب كامل» to this lesson's باب once it is known
+  useEffect(() => {
+    if (lesson?.bab) setBab((b) => b || lesson.bab);
+  }, [lesson?.bab]);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const chosenBab = bab || babs[0]?.bab || '';

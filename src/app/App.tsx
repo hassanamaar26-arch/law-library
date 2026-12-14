@@ -11,7 +11,8 @@ import { ReviewScreen } from '../features/review/ReviewScreen';
 import { ExamRun, ExamSetup } from '../features/exam/ExamScreens';
 import { LessonQuiz, MistakesPage, MistakesPractice, SubjectPractice } from '../features/quiz/pages';
 import { BottomNav } from '../ui/BottomNav';
-import { PrintSpike } from '../spike/PrintSpike';
+import { PrivacyPage } from '../features/settings/PrivacyPage';
+import { ErrorBoundary, NotFound } from '../ui/ErrorBoundary';
 
 function ScrollTop() {
   const { pathname } = useLocation();
@@ -26,6 +27,16 @@ export function App() {
   return (
     <HashRouter>
       <ScrollTop />
+      <Screens />
+      <BottomNav />
+    </HashRouter>
+  );
+}
+
+function Screens() {
+  const { pathname } = useLocation();
+  return (
+    <ErrorBoundary resetKey={pathname}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/subjects" element={<Home />} />
@@ -43,9 +54,9 @@ export function App() {
         <Route path="/search" element={<SearchScreen />} />
         <Route path="/progress" element={<ProgressPage />} />
         <Route path="/settings" element={<SettingsPage />} />
-        <Route path="/spike/print" element={<PrintSpike />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
-      <BottomNav />
-    </HashRouter>
+    </ErrorBoundary>
   );
 }

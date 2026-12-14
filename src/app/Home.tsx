@@ -18,8 +18,9 @@ function greeting(h = new Date().getHours()) {
 }
 
 function DailyCase() {
-  const { data } = useAsync(() => loadExtras('mahkama'), []);
+  const { data, error } = useAsync(() => loadExtras('mahkama'), []);
   const stories = (data?.stories ?? []) as { lesson: number; title: string; text: string }[];
+  if (error || (data && !stories.length)) return null; // no daily case rather than a skeleton forever
   if (!stories.length) return <div className="col-span-2 h-[164px] animate-pulse rounded-[26px] bg-white/5" />;
   const s = storyOfDay(stories);
   return (

@@ -99,13 +99,19 @@ describe('content import', () => {
     expect(srcMasala).toBeGreaterThan(0);
   });
 
-  it('index.json is lessons.json without the text, plus each lesson\'s card count', () => {
+  it('index.json is lessons.json without the text, plus each lesson\'s card and question counts', () => {
     for (const s of subjects) {
-      const idx = read<(Omit<Lesson, 'html'> & { cards: number })[]>(`content/${s.id}/index.json`);
-      const cards = data[s.id]!.cards;
-      expect(idx).toEqual(data[s.id]!.lessons.map(({ html: _h, ...rest }) => ({ ...rest, cards: cards.filter((c) => c.lesson === rest.n).length })));
+      const idx = read<(Omit<Lesson, 'html'> & { cards: number; questions: number })[]>(`content/${s.id}/index.json`);
+      const { cards, questions } = data[s.id]!;
+      expect(idx).toEqual(data[s.id]!.lessons.map(({ html: _h, ...rest }) => ({ ...rest, cards: cards.filter((c) => c.lesson === rest.n).length, questions: questions.filter((q) => q.lesson === rest.n).length })));
       expect(idx.reduce((n, l) => n + l.cards, 0)).toBe(cards.length);
+      expect(idx.reduce((n, l) => n + l.questions, 0)).toBe(questions.filter((q) => q.lesson !== null).length);
     }
+  });
+
+  it('lessons without questions are known (guided mode passes them by reading)', () => {
+    const none = subjects.flatMap((s) => read<{ id: string; questions: number }[]>(`content/${s.id}/index.json`).filter((l) => !l.questions).map((l) => l.id));
+    expect(none).toEqual(['qada:36', 'qada:37', 'qada:38', 'qada:39', 'qada:40', 'qada:41']);
   });
 
   it('ids are unique across the whole app', () => {

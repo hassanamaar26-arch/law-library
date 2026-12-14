@@ -7,7 +7,9 @@ import { useAsync, useLive } from '../../ui/useLive';
 import { bump } from '../progress/progress';
 import { Masala } from './Masala';
 import { PrintSheet } from '../print/PrintSheet';
-import { readPercent, resumeTarget, splitLessonHtml } from './reader';
+import { readPercent, resumeTarget, splitLessonHtml, COMPLETE_AT } from './reader';
+import { useGuided } from '../quiz/useGuided';
+import { LinkSheet } from './LinkSheet';
 import '../../styles/lesson.css';
 import linksJson from '../../../content/links.json';
 
@@ -46,8 +48,11 @@ export function LessonReader() {
     ],
     [lessonId],
   );
-  const pctRef = useRef(0);
-  const savedRef = useRef(-1);
+  const pctRef = useRef(0); // furthest point this visit
+  const posRef = useRef(0); // where the student is now
+  const savedRef = useRef('');
+  const articleRef = useRef<HTMLElement>(null);
+  const guided = useGuided(id);
 
   // a new lesson starts with no overlays open
   useEffect(() => {
@@ -73,9 +78,10 @@ export function LessonReader() {
   }, []);
 
   const save = useCallback(() => {
-    if (pctRef.current !== savedRef.current) {
-      savedRef.current = pctRef.current;
-      void recordReading(db, lessonId, pctRef.current);
+    const key = `${pctRef.current}/${posRef.current}`;
+    if (key !== savedRef.current) {
+      savedRef.current = key;
+      void recordReading(db, lessonId, pctRef.current, posRef.current);
     }
   }, [lessonId]);
 
@@ -83,7 +89,7 @@ export function LessonReader() {
   useEffect(() => {
     if (!lesson) return;
     let cancelled = false;
-    savedRef.current = -1;
+    savedRef.current = '';
     void (async () => {
       const old = await db.progress.get(lessonId);
       await recordReading(db, lessonId, 0);
@@ -93,7 +99,7 @@ export function LessonReader() {
         requestAnimationFrame(() => document.getElementById(`s${sec}`)?.scrollIntoView({ block: 'start' }));
         return;
       }
-      const target = resumeTarget(old?.readPct ?? 0);
+      const target = resumeTarget(old?.pos ?? old?.readPct ?? 0);
       if (target === null) return;
       requestAnimationFrame(() => {
         const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -113,12 +119,17 @@ export function LessonReader() {
     const onScroll = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        const p = readPercent(window.scrollY, document.documentElement.scrollHeight, window.innerHeight);
+        let p = readPercent(window.scrollY, document.documentElement.scrollHeight, window.innerHeight);
+        // until every picture has loaded the page is shorter than the lesson: it cannot count as read yet
+        const imgs = articleRef.current?.querySelectorAll('img') ?? [];
+        if ([...imgs].some((im) => !im.complete)) p = Math.min(p, COMPLETE_AT - 1);
+        posRef.current = p;
         pctRef.current = Math.max(pctRef.current, p);
         setPct(p);
       });
     };
     pctRef.current = 0;
+    posRef.current = 0;
     onScroll();
     // reading time: count visible seconds, write every 10 s
     let unsaved = 0;
@@ -159,6 +170,7 @@ export function LessonReader() {
   if (!s) return <main className="p-10 text-center">المادة غير موجودة.</main>;
   if (error) return <main className="p-10 text-center text-text-2">تعذّر تحميل الدرس. تأكد من الاتصال وأعد المحاولة.</main>;
   if (lessons && !lesson) return <main className="p-10 text-center">الدرس غير موجود. <Link className="text-indigo-soft underline" to={`/s/${id}`}>رجوع للمادة</Link></main>;
+  if (guided.ready && guided.locked.has(lessonId)) return <LockedLesson subject={id} before={guided.before(lessonId)} />;
 
   return (
     <main className={`relative min-h-dvh ${focus ? 'reader-focus' : ''}`}>
@@ -195,13 +207,27 @@ export function LessonReader() {
         </button>
       )}
 
-      <article className="mx-auto max-w-2xl px-5 pt-6 pb-40">
+      <article ref={articleRef} className="mx-auto max-w-2xl px-5 pt-6 pb-40">
         {!lesson ? (
           <div className="flex flex-col gap-3">{Array.from({ length: 8 }, (_, i) => <div key={i} className="h-5 animate-pulse rounded bg-white/5" style={{ width: `${90 - (i % 3) * 15}%` }} />)}</div>
         ) : (
           <>
             <h1 className="mb-1 font-serif text-[28px] font-bold leading-normal">{lesson.title}</h1>
             <p className="mb-5 text-sm text-muted">{lesson.num} · {lesson.minutes} دقائق قراءة · {s.credit}</p>
+            {related.length > 0 && (
+              <div className="no-scrollbar -mx-5 mb-5 flex gap-2 overflow-x-auto px-5" aria-label="مرتبط بمواد أخرى">
+                {related.map((r) => {
+                  const rs = subjectById(r.id.split(':')[0]!)!;
+                  return (
+                    <button key={r.id} onClick={() => setLink(r)} className="flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-dashed border-[rgba(165,180,252,0.5)] bg-[rgba(99,102,241,0.10)] px-3 text-xs font-semibold">
+                      <Icon name="link" size={14} color="#C7D2FE" />
+                      <span style={{ color: rs.accent }}>{rs.short}</span>
+                      <span className="max-w-[160px] truncate text-[#E2E8F0]">{r.title}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
             <div className={`lesson fs-${fs}`} onClick={(e) => {
               const t = e.target as HTMLElement;
               if (t instanceof HTMLImageElement) setZoom({ src: t.currentSrc || t.src, alt: t.alt, big: false });
@@ -271,20 +297,7 @@ export function LessonReader() {
 
       {printing && <PrintSheet subject={id} lessonN={n} onClose={() => setPrinting(false)} />}
 
-      {link && (
-        <div className="fixed inset-0 z-30 flex items-end bg-[rgba(2,4,10,0.65)]" onClick={() => setLink(null)}>
-          <div role="dialog" aria-label="درس مرتبط" className="w-full rounded-t-[28px] border-t border-[rgba(129,140,248,0.35)] bg-glass px-5 pt-3 pb-10" onClick={(e) => e.stopPropagation()}>
-            <span className="mx-auto mb-3 block h-1 w-10 rounded bg-white/20" />
-            <span className="text-xs font-bold" style={{ color: subjectById(link.id.split(':')[0]!)?.accent }}>{subjectById(link.id.split(':')[0]!)?.name}</span>
-            <p className="mt-1 font-serif text-xl font-bold leading-relaxed">{link.title}</p>
-            <p className="mt-1 text-[13px] leading-relaxed text-text-2">سبب الربط: {link.why}</p>
-            <div className="mt-4 flex gap-2.5">
-              <button onClick={() => setLink(null)} className="btn-glass flex-1">رجوع للدرس</button>
-              <Link to={`/s/${link.id.split(':')[0]}/l/${link.id.split(':')[1]}`} className="btn-primary flex flex-1 items-center justify-center">افتح الدرس</Link>
-            </div>
-          </div>
-        </div>
-      )}
+      {link && <LinkSheet link={link} onClose={() => setLink(null)} />}
 
       {outline && lesson && (
         <div className="fixed inset-0 z-30 flex items-end bg-[rgba(2,4,10,0.65)]" onClick={() => setOutline(false)}>
@@ -301,6 +314,21 @@ export function LessonReader() {
           </div>
         </div>
       )}
+    </main>
+  );
+}
+
+export function LockedLesson({ subject, before }: { subject: string; before?: { n: number; title: string; questions: number } }) {
+  return (
+    <main className="mx-auto flex min-h-dvh max-w-xl flex-col items-center justify-center gap-4 px-6 text-center">
+      <Icon name="lock" size={36} color="#8A93A1" />
+      <h1 className="font-serif text-2xl font-bold">هذا الدرس مقفول بالمسار الموجّه</h1>
+      <p className="text-text-2">{before ? (before.questions ? `يُفتح بعد ما تنجح باختبار «${before.title}» بـ80٪.` : `يُفتح بعد ما تقرأ «${before.title}» للنهاية.`) : 'أكمل الدرس السابق أولاً.'}</p>
+      <div className="flex flex-wrap justify-center gap-2">
+        {before && <Link to={before.questions ? `/s/${subject}/l/${before.n}/quiz` : `/s/${subject}/l/${before.n}`} className="btn-primary px-6">{before.questions ? 'اختبار الدرس السابق' : 'الدرس السابق'}</Link>}
+        <Link to={`/s/${subject}`} className="btn-glass px-6">صفحة المادة</Link>
+      </div>
+      <p className="text-xs text-muted">تكدر تطفي المسار الموجّه من صفحة المادة.</p>
     </main>
   );
 }

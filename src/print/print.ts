@@ -33,7 +33,9 @@ export async function printStandalone(opts: Omit<PrintOptions, 'fonts'>, name: s
     await Printer.printHtml({ html: doc.html, name });
     return;
   }
+  document.querySelectorAll('iframe[data-print-frame]').forEach((f) => f.remove()); // a frame left from an earlier print
   const frame = document.createElement('iframe');
+  frame.dataset.printFrame = '';
   frame.setAttribute('aria-hidden', 'true');
   frame.style.cssText = 'position:fixed;width:0;height:0;border:0;left:0;bottom:0';
   document.body.appendChild(frame);
@@ -43,7 +45,11 @@ export async function printStandalone(opts: Omit<PrintOptions, 'fonts'>, name: s
   w.document.write(doc.html);
   w.document.close();
   await w.document.fonts.ready;
+  // Some browsers return from print() before the dialog closes: remove the frame only after printing
+  // (afterprint), with a long fallback, or the page could print blank.
+  const done = () => frame.remove();
+  w.addEventListener('afterprint', done, { once: true });
+  setTimeout(done, 120_000);
   w.focus();
   w.print();
-  setTimeout(() => frame.remove(), 1000);
 }

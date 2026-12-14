@@ -42,11 +42,11 @@ export function ReviewScreen() {
     if (!item || busy.current) return;
     busy.current = true;
     try {
-      await rateCard(db, item.card, g);
+      const next = await rateCard(db, item.card, g);
       setDone((n) => n + 1);
       setShown(false);
       // «نسيت» brings the card back at the end of this session
-      if (g === 1) setQueue((q) => (q ? [...q, { ...item, isNew: false }] : q));
+      if (g === 1) setQueue((q) => (q ? [...q, { ...item, isNew: false, state: next }] : q)); // shown again with its new state
       setI((k) => k + 1);
     } finally {
       busy.current = false;

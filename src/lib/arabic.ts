@@ -16,10 +16,16 @@ export function normalize(s: string): string {
 
 const PREFIXES = ['وبال', 'فبال', 'وال', 'فال', 'بال', 'كال', 'لل', 'ال'];
 
-/** Light stemming: drop «ال» and its attached prepositions when enough of the word is left. */
+/**
+ * Light stemming: drop «ال» and its attached prepositions while enough of the word is left.
+ * Repeats until nothing changes, so «الالتزام» and «التزام» reach the same stem and stem(stem(w)) = stem(w).
+ */
 export function stem(w: string): string {
-  for (const p of PREFIXES) if (w.startsWith(p) && w.length - p.length >= 2) return w.slice(p.length);
-  return w;
+  for (;;) {
+    const p = PREFIXES.find((x) => w.startsWith(x) && w.length - x.length >= 2);
+    if (!p) return w;
+    w = w.slice(p.length);
+  }
 }
 
 export function tokens(s: string): string[] {

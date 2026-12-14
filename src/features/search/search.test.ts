@@ -42,3 +42,21 @@ describe('global search', () => {
     expect((performance.now() - t) / 5).toBeLessThan(150);
   });
 });
+
+describe('query words are processed once (no double stemming)', () => {
+  const total = (r: { lessons: unknown[]; questions: unknown[]; cards: unknown[] }) => r.lessons.length + r.questions.length + r.cards.length;
+  it('«الإلغاء» finds what «الغاء» finds', async () => {
+    const a = await engine.search('الإلغاء', ['qada']);
+    const b = await engine.search('الغاء', ['qada']);
+    expect(total(a)).toBe(total(b));
+    expect(total(a)).toBeGreaterThan(20);
+  });
+  it('«الالتزام» finds what «التزام» finds', async () => {
+    expect(total(await engine.search('الالتزام', ['uqud']))).toBe(total(await engine.search('التزام', ['uqud'])));
+  });
+  it('one missing index does not break the whole search', async () => {
+    const e = createEngine(async (id) => (id === 'qada' ? Promise.reject(new Error('offline')) : readFileSync(join(ROOT, 'content', id, 'search.json'), 'utf8')));
+    const r = await e.search('الدعوى', ['qada', 'murafaat']);
+    expect(r.lessons.length).toBeGreaterThan(0);
+  });
+});

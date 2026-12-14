@@ -69,6 +69,7 @@ export function SearchScreen() {
         {state === 'error' && <p role="alert" className="glass rounded-2xl p-4 text-sm text-text-2">تعذّر تحميل فهرس البحث. تأكد من الاتصال (أول بحث يحتاج إنترنت) وأعد المحاولة.</p>}
         {!q.trim() && <p className="py-8 text-center text-sm leading-relaxed text-muted">ابحث بكل الدروس والأسئلة والبطاقات بالمواد الـ12.<br />الهمزات والتاء المربوطة والتشكيل ما تأثر على النتيجة.</p>}
         {q.trim() && state === 'loading' && !res && <p className="py-8 text-center text-sm text-muted">جارٍ البحث…</p>}
+        {res?.missing && <p role="status" className="rounded-xl bg-[rgba(245,158,11,0.12)] px-3 py-2 text-xs text-amber-soft">ما تحمّل البحث في: {res.missing.map((m) => subjectById(m)?.short ?? m).join('، ')}. افتح البحث مرة وأنت متصل بالإنترنت، أو نزّل المادة من صفحتها.</p>}
         {res && q.trim() && total === 0 && state !== 'loading' && <p className="py-8 text-center text-sm text-muted">ماكو نتائج لـ«{q}». جرّب كلمة أقصر أو مرادفاً.</p>}
         {res && res.lessons.length > 0 && (
           <section aria-label="الدروس" className="flex flex-col gap-2">

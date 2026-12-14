@@ -19,6 +19,7 @@ const P: Record<string, string> = {
   back: 'M9 6l6 6-6 6',
   next: 'M15 6l-6 6 6 6',
   check: 'M5 12l5 5 9-10',
+  download: 'M12 4v11M7 11l5 5 5-5M5 20h14',
   bell: 'M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0',
   image: 'M3 4h18v16H3zM9 10a2 2 0 1 0 0-4a2 2 0 1 0 0 4M21 16l-5-5-9 9',
   tool: 'M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9a4 4 0 0 0-2-2z',

@@ -5,6 +5,8 @@ import { db } from '../../data/db';
 import { Icon } from '../../ui/Icon';
 import { useAsync, useLive } from '../../ui/useLive';
 import { QuizRunner } from './QuizRunner';
+import { useGuided } from './useGuided';
+import { LockedLesson } from '../reader/LessonReader';
 import { finishLessonQuiz, mistakesToPractice, newSeed, pickQuestions, PASS } from './quiz';
 
 const LESSON_QUIZ_SIZE = 10;
@@ -20,9 +22,11 @@ export function LessonQuiz() {
   const { data: all } = useAsync(() => loadQuestions(id), [id]);
   const { data: index } = useAsync(() => loadIndex(id), [id]);
   const lessonId = `${id}:${n}`;
+  const guided = useGuided(id);
   const qs = useMemo(() => (all ? pickQuestions(all.filter((q) => q.lesson === Number(n)), LESSON_QUIZ_SIZE, newSeed()) : null), [all, n]);
   if (!s) return <main className="p-10 text-center">المادة غير موجودة.</main>;
   if (!qs || !index) return <Loading />;
+  if (guided.ready && guided.locked.has(lessonId)) return <LockedLesson subject={id} before={guided.before(lessonId)} />;
   const pos = index.findIndex((l) => l.n === Number(n));
   const next = index[pos + 1];
   return (
@@ -68,7 +72,7 @@ async function loadMistakeQuestions(ids: string[]): Promise<Question[]> {
 export function MistakesPractice() {
   const [params] = useSearchParams();
   const subject = params.get('s') ?? undefined;
-  const { data: qs } = useAsync(async () => loadMistakeQuestions((await mistakesToPractice(db, subject)).slice(0, 15)), [subject]);
+  const { data: qs } = useAsync(async () => (await loadMistakeQuestions(await mistakesToPractice(db, subject))).slice(0, 15), [subject]);
   if (!qs) return <Loading />;
   const s = subject ? subjectById(subject) : undefined;
   return <QuizRunner title={`بنك الأخطاء${s ? ` · ${s.short}` : ''}`} accent="#F59E0B" questions={qs} mode="mistakes" backTo="/mistakes" />;

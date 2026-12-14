@@ -49,8 +49,8 @@ export function printCss(fonts: PrintOptions['fonts'] = {}): string {
     url ? `@font-face { font-family: 'Amiri'; font-weight: ${weight}; src: url('${url}') format('woff2'); unicode-range: ${ARABIC_RANGE}; }\n` : '';
   return `${face(fonts.amiri400, 400)}${face(fonts.amiri700, 700)}
 @page { size: A4; margin: 18mm 16mm 20mm;
-  @bottom-center { content: "صفحة " counter(page) " من " counter(pages); font: 10pt 'Amiri', serif; color: #555; } }
-.pl-doc { font-family: 'Amiri', 'Noto Naskh Arabic', 'Times New Roman', serif; font-size: 12pt; line-height: 1.85; color: #111; background: #fff; direction: rtl; }
+  @bottom-center { content: "صفحة " counter(page) " من " counter(pages); font: 10pt 'Amiri', Roboto, Arial, sans-serif; color: #555; } }
+.pl-doc { font-family: 'Amiri', Roboto, 'Segoe UI', Arial, sans-serif; font-size: 12pt; line-height: 1.85; color: #111; background: #fff; direction: rtl; }
 .pl-doc * { box-sizing: border-box; }
 .pl-head { display: flex; justify-content: space-between; border-bottom: 1.5pt solid #1E1B4B; padding-bottom: 4pt; margin-bottom: 10pt; font-size: 10pt; color: #333; }
 .pl-lesson + .pl-lesson { break-before: page; }

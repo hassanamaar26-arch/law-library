@@ -17,4 +17,5 @@ Rules:
 - Reader: a lesson counts as read at 95% scroll (`COMPLETE_AT`); quiz scores are separate (M4).
 - DB versions: v1 (M2) → v2 (M5, fsrs lessonId/introduced) → v3 (M8, activity). Each bump has an upgrade test in src/data/db.test.ts.
 - Backup = all Dexie tables as JSON (`src/features/settings/backup.ts`); import replaces everything in one transaction. APK export uses @capacitor/filesystem + @capacitor/share (approved M9).
+- Fonts: Amiri is declared in src/styles/app.css with an Arabic-only unicode-range (its brackets do not mirror in RTL → «)405(»); never import @fontsource/amiri css. Same rule in print (printDoc.ts). Guarded by src/styles/fonts.test.ts.
 - e2e scripts in e2e/ run against `vite preview` on :4173 with system Chrome; `e2e/overflow.mjs` fails if any screen is wider than 360 px.

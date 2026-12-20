@@ -1,5 +1,5 @@
 import type { Card, Lesson, Question } from '../../data/content';
-import { clampPages, flowHtml, itemChunks, itemTitle, subjectPictures, type SubjectData } from './content';
+import { clampPages, flowHtml, itemChunks, itemTitle, stripBoxes, subjectPictures, type SubjectData } from './content';
 
 const L = (n: number, html: string): Lesson => ({ id: `s:${n}`, n, num: `الدرس ${n}`, title: `عنوان ${n}`, meta: n === 1 ? 'ص 2–3' : '', bab: 'ب', fasl: '', pages: null, minutes: 3, sections: [], html });
 const Q = (n: number | null, i: number): Question => ({ id: `s:${n}-${i}`, lesson: n, prompt: `سؤال ${n}-${i}`, options: ['صح', 'خطأ'], answer: 0, explain: 'لأن' });
@@ -48,5 +48,36 @@ describe('print list content', () => {
     expect(clampPages(0, 99, 12)).toEqual([1, 12]);
     expect(clampPages(9, 3, 12)).toEqual([3, 9]);
     expect(clampPages(NaN, 2, 0)).toEqual([1, 1]);
+  });
+
+  it('normal size starts each lesson on a new page; compact sizes run lessons on; pictures always a page each', () => {
+    const ch = ['<p>a</p>', '<p>b</p>', '<p>c</p>'];
+    const breaks = (h: string) => (h.match(/pg-break/g) ?? []).length;
+    expect(breaks(flowHtml(ch))).toBe(3);
+    expect(breaks(flowHtml(ch, 'compact', 'text'))).toBe(1);
+    expect(breaks(flowHtml(ch, 'dense', 'answers'))).toBe(1);
+    expect(breaks(flowHtml(ch, 'dense', 'pictures'))).toBe(3);
+  });
+
+  it('leaves out only the chosen boxes, whole, nested content included', () => {
+    const h = '<p>أ</p><div class="box ex"><b>مثال</b><div class="tw"><table><tr><td>x</td></tr></table></div></div><p>ب</p><div class="box trap"><b>فخ</b><p>ت</p></div><div class="box ex wide"><p>مثال2</p></div><p>ج</p>';
+    expect(stripBoxes(h, [])).toBe(h);
+    const r = stripBoxes(h, ['ex']);
+    expect(r).toBe('<p>أ</p><p>ب</p><div class="box trap"><b>فخ</b><p>ت</p></div><p>ج</p>');
+    expect(stripBoxes(h, ['ex', 'trap'])).toBe('<p>أ</p><p>ب</p><p>ج</p>');
+    expect(itemChunks('text', { ...d, lessons: [L(1, h)] }, 1, 1, ['trap'])[0]).not.toContain('فخ');
+  });
+
+  it('removing boxes from every real lesson keeps every other word (all subjects)', async () => {
+    const { readFileSync, readdirSync } = await import('node:fs');
+    const words = (x: string) => x.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean);
+    for (const id of readdirSync('content', { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)) {
+      for (const l of JSON.parse(readFileSync(`content/${id}/lessons.json`, 'utf8')) as { html: string }[]) {
+        const all = stripBoxes(l.html, ['ex', 'anal', 'link', 'mnem', 'trap', 'note', 'big']);
+        expect(all).not.toMatch(/class="box (ex|anal|link|mnem|trap|note|big)\b/);
+        expect((all.match(/<div\b/g) ?? []).length).toBe((all.match(/<\/div>/g) ?? []).length); // still balanced
+        expect(words(all).length).toBeLessThanOrEqual(words(l.html).length);
+      }
+    }
   });
 });

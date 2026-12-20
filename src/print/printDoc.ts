@@ -1,3 +1,4 @@
+import { DENSITY_CSS } from './density';
 // Builds the printable document for one or more lessons.
 // Lesson HTML comes from our own build-time content (trusted); header text is escaped.
 
@@ -17,6 +18,8 @@ export interface PrintOptions {
   /** data: URLs of fonts to embed (needed when printing from a separate WebView). */
   fonts?: { amiri400?: string; amiri700?: string };
   credit?: string;
+  /** Print size (see book.ts); compact sizes run lessons on and use smaller type and margins. */
+  density?: 'normal' | 'compact' | 'dense';
   /** A non-lesson section (questions, cards) printed after the lessons. */
   extra?: { title: string; html: string };
 }
@@ -84,6 +87,13 @@ ${page}.pl-doc { font-family: 'Amiri', Roboto, 'Segoe UI', Arial, sans-serif; fo
 `;
 }
 
+/** Browser-paginated print (in-lesson sheet on the web): smaller page margins and lessons run on. */
+function densityPageCss(d: 'normal' | 'compact' | 'dense'): string {
+  if (d === 'normal') return '';
+  const m = d === 'compact' ? '10mm 11mm 12mm' : '7mm 8mm 10mm';
+  return `${DENSITY_CSS}@page { margin: ${m}; } .pl-doc.d-${d} .pl-lesson + .pl-lesson { break-before: auto; } .pl-doc.d-${d} .pl-head { font-size: 8pt; margin-bottom: 4pt; }`;
+}
+
 export function buildPrintDocument(opts: PrintOptions): PrintDocument {
   if (opts.lessons.length === 0 && !opts.extra) throw new Error('nothing selected to print');
   const credit = opts.credit ?? 'إعداد: محمد الزمو';
@@ -103,10 +113,11 @@ ${html}
   const extra = opts.extra
     ? `<section class="pl-lesson"><div class="pl-head"><span>${esc(opts.subject)}</span><span>${esc(credit)}</span></div><h1 class="pl-title">${esc(opts.extra.title)}</h1>${opts.extra.html}</section>`
     : '';
-  const body = `<div class="pl-doc">${lessons}${extra}</div>`;
+  const d = opts.density ?? 'normal';
+  const body = `<div class="pl-doc d-${d}">${lessons}${extra}</div>`;
   const html = `<!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${esc(opts.subject)}</title>
-<style>body{margin:0}${css}</style></head><body>${body}</body></html>`;
+<style>body{margin:0}${css}${densityPageCss(d)}</style></head><body>${body}</body></html>`;
   return { css, body, html };
 }
 

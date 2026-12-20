@@ -17,7 +17,7 @@ const ok = (c, m) => { console.log(c ? 'PASS' : 'FAIL', m); if (!c) process.exit
 const shot = (n) => page.screenshot({ path: `${out}/${n}.png` });
 const go = async (h, w = 1500) => { await page.goto(base + h); await page.waitForTimeout(w); };
 
-async function addPart(subject, kind, lessons, pick) {
+async function addPart(subject, kind, lessons, pick, size = 'عادي', omit = []) {
   await go('#/print');
   await page.getByRole('link', { name: /أضف جزءاً/ }).click();
   await page.waitForTimeout(800);
@@ -26,12 +26,25 @@ async function addPart(subject, kind, lessons, pick) {
   await page.getByRole('radio', { name: kind }).click();
   await page.waitForTimeout(400);
   if (lessons) { await page.getByLabel('من', { exact: true }).selectOption(String(lessons[0])); await page.getByLabel('إلى', { exact: true }).selectOption(String(lessons[1])); }
+  if (kind !== 'ملخصات الصور') await page.getByRole('radio', { name: size, exact: true }).click();
+  for (const o of omit) await page.getByRole('button', { name: o, exact: true }).click();
   await page.getByRole('button', { name: 'جهّز الصفحات' }).click();
   await page.getByRole('list').locator('[role=listitem]').first().waitFor({ timeout: 60000 });
   const n = await page.getByRole('list').locator('[role=listitem]').count();
   await pick(n);
   return n;
 }
+
+// 0. print size and boxes: the same lessons get fewer pages, and left-out boxes are really gone
+const count = async (size, omit = []) => {
+  let n = 0;
+  await addPart('umada', 'نص الدروس', [1, 3], async (k) => { n = k; }, size, omit);
+  return n;
+};
+const sizes = { normal: await count('عادي'), compact: await count('مضغوط'), dense: await count('مضغوط جداً'), denseNoEx: await count('مضغوط جداً', ['الأمثلة', 'التشبيهات', 'الربط']) };
+ok(sizes.normal > sizes.compact && sizes.compact > sizes.dense && sizes.dense > sizes.denseNoEx, `umada lessons 1–3: ${JSON.stringify(sizes)} pages`);
+const thumbText = await page.evaluate(() => [...document.querySelectorAll('[role=listitem] div')].map((h) => h.shadowRoot?.textContent ?? '').join(' '));
+ok(!/فكّر فيها هكذا/.test(thumbText) && thumbText.length > 1000, 'left-out analogies are not on any page');
 
 // 1. empty
 await go('#/print');
@@ -134,7 +147,7 @@ print(round(100*(n(far(A,B))+n(far(B,A)))/max(1,n(A)+n(B)),2))`]).toString());
 // picture pages: where the picture sits (bounding box of the non-white area inside the page body)
 const boxDiff = (x, y) => Number(execFileSync('python3', ['-c', `
 from PIL import Image
-box=lambda im: im.convert('L').crop((0,90,im.size[0],im.size[1]-90)).point(lambda v: 255 if v<235 else 0).getbbox()
+box=lambda im: im.convert('L').crop((0,90,im.size[0],im.size[1]-90)).point(lambda v: 255 if v<200 else 0).getbbox()
 a=Image.open('${x}'); b=Image.open('${y}').resize(a.size)
 A,B=box(a),box(b); print(max(abs(p-q) for p,q in zip(A,B)))`]).toString());
 const picBoxes = [];

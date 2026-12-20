@@ -36,13 +36,13 @@ async function draw(svg: string, scale: number): Promise<Uint8Array> {
 export async function bookPdf(parts: BookPart[], fonts: { amiri400: string; amiri700: string }, onProgress?: (done: number, total: number) => void, scale = 2): Promise<Uint8Array> {
   const total = parts.reduce((n, p) => n + p.pages.length, 0);
   if (!total) throw new Error('لا توجد صفحات للطباعة');
-  const css = `${printCss(fonts, false)}${PAGE_CSS}.root{width:${PAGE_PX.w}px;height:${PAGE_PX.h}px;background:#fff}`;
+  const css = `${printCss(fonts, false)}${PAGE_CSS()}.root{width:${PAGE_PX.w}px;height:${PAGE_PX.h}px;background:#fff}`;
   const jpgs: Uint8Array[] = [];
   let k = 0;
   for (const p of parts) {
     for (const body of p.pages) {
       k++;
-      const page = xhtml(pageHtml({ subject: p.subject, credit: p.credit, title: p.title, number: `صفحة ${k} من ${total}` }, body));
+      const page = xhtml(pageHtml({ subject: p.subject, credit: p.credit, title: p.title, density: p.density, number: `صفحة ${k} من ${total}` }, body));
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${PAGE_PX.w}" height="${PAGE_PX.h}"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml" class="root" dir="rtl" lang="ar"><style>${css.replace(/&/g, '\\26 ').replace(/</g, '\\3c ')}</style>${page}</div></foreignObject></svg>`;
       jpgs.push(await draw(svg, scale));
       onProgress?.(k, total);

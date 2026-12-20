@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { DENSITIES, DENSITY_LABEL, type Density } from '../../print/density';
 import { groupLessons, loadCards, loadIndex, loadLessons, loadQuestions, subjectById } from '../../data/content';
 import { useAsync } from '../../ui/useLive';
 
@@ -31,6 +32,8 @@ export function PrintSheet({ subject, lessonN, onClose }: { subject: string; les
     ['subject', `المادة كاملة (${s.counts.lessons} درساً)`, true],
   ];
 
+  const [density, setDensity] = useState<Density>('compact');
+
   async function go() {
     setBusy(true);
     setErr('');
@@ -44,21 +47,21 @@ export function PrintSheet({ subject, lessonN, onClose }: { subject: string; les
       if (scope === 'lesson' || scope === 'sections') {
         if (scope === 'sections' && !secs.length) throw new Error('اختر قسماً واحداً على الأقل');
         name = `${s.short} - ${one[0]!.num}`;
-        await printStandalone({ subject: s.name, lessons: toPrint(one), sections: scope === 'sections' ? { [one[0]!.id]: [...secs].sort((a, b) => a - b) } : undefined }, name);
+        await printStandalone({ density, subject: s.name, lessons: toPrint(one), sections: scope === 'sections' ? { [one[0]!.id]: [...secs].sort((a, b) => a - b) } : undefined }, name);
       } else if (scope === 'bab') {
         name = `${s.short} - ${chosenBab}`;
-        await printStandalone({ subject: s.name, lessons: toPrint(all.filter((l) => l.bab === chosenBab)) }, name);
+        await printStandalone({ density, subject: s.name, lessons: toPrint(all.filter((l) => l.bab === chosenBab)) }, name);
       } else if (scope === 'subject') {
-        await printStandalone({ subject: s.name, lessons: toPrint(all) }, name);
+        await printStandalone({ density, subject: s.name, lessons: toPrint(all) }, name);
       } else if (scope === 'cards') {
         const cards = (await loadCards(subject)).filter((c) => c.lesson === lessonN);
         name = `${s.short} - بطاقات ${one[0]!.num}`;
-        await printStandalone({ subject: s.name, lessons: [], extra: { title: `بطاقات ${one[0]!.num}: ${one[0]!.title}`, html: cardsHtml(cards) } }, name);
+        await printStandalone({ density, subject: s.name, lessons: [], extra: { title: `بطاقات ${one[0]!.num}: ${one[0]!.title}`, html: cardsHtml(cards) } }, name);
       } else {
         const qs = (await loadQuestions(subject)).filter((q) => q.lesson === lessonN);
         const withAnswers = scope === 'answers';
         name = `${s.short} - أسئلة ${one[0]!.num}`;
-        await printStandalone({ subject: s.name, lessons: [], extra: { title: `أسئلة ${one[0]!.num}: ${one[0]!.title}${withAnswers ? ' — مع الأجوبة' : ''}`, html: questionsHtml(qs, withAnswers) } }, name);
+        await printStandalone({ density, subject: s.name, lessons: [], extra: { title: `أسئلة ${one[0]!.num}: ${one[0]!.title}${withAnswers ? ' — مع الأجوبة' : ''}`, html: questionsHtml(qs, withAnswers) } }, name);
       }
       onClose();
     } catch (e) {
@@ -98,6 +101,17 @@ export function PrintSheet({ subject, lessonN, onClose }: { subject: string; les
             {babs.map((g) => <option key={g.bab} value={g.bab}>{g.bab} ({g.fasls.reduce((n, f) => n + f.lessons.length, 0)} دروس)</option>)}
           </select>
         )}
+        <div className="mt-4 flex flex-col gap-1.5" role="radiogroup" aria-label="حجم الطباعة">
+          <span className="text-sm font-semibold">حجم الطباعة</span>
+          <div className="grid grid-cols-3 gap-2">
+            {DENSITIES.map((d) => (
+              <button key={d} role="radio" aria-checked={density === d} onClick={() => setDensity(d)}
+                className={`min-h-11 rounded-xl border text-[13px] font-semibold ${density === d ? 'border-indigo bg-[rgba(99,102,241,0.18)]' : 'border-white/10 bg-white/5 text-text-2'}`}>
+                {DENSITY_LABEL[d]}
+              </button>
+            ))}
+          </div>
+        </div>
         {err && <p role="alert" className="mt-3 text-sm text-[#FCA5A5]">{err}</p>}
         <div className="mt-4 flex gap-2.5">
           <button onClick={onClose} className="btn-glass flex-1">إلغاء</button>

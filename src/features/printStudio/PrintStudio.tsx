@@ -5,7 +5,8 @@ import { groupLessons, loadCards, loadExtras, loadIndex, loadLessons, loadQuesti
 import { useAsync, useLive } from '../../ui/useLive';
 import { Icon } from '../../ui/Icon';
 import { clearBasket, loadBasket, moveItem, newKey, removeItem, saveItem, totalPages } from './basket';
-import { clampPages, flowHtml, itemChunks, itemTitle, KIND_LABEL, subjectPictures, type PrintItem, type PrintKind, type SubjectData } from './content';
+import { DENSITIES, DENSITY_LABEL, type Density } from '../../print/density';
+import { BOX_KINDS, BOX_LABEL, clampPages, flowHtml, itemChunks, itemTitle, KIND_LABEL, subjectPictures, type BoxKind, type PrintItem, type PrintKind, type SubjectData } from './content';
 
 const CREDIT = 'إعداد: محمد الزمو';
 const KINDS: PrintKind[] = ['text', 'questions', 'answers', 'cards', 'pictures'];
@@ -18,14 +19,17 @@ function subjectData(id: string): Promise<SubjectData> {
   return dataCache.get(id)!;
 }
 const pageCache = new Map<string, Promise<string[]>>();
-const sig = (it: Pick<PrintItem, 'subject' | 'kind' | 'from' | 'to'>) => `${it.subject}|${it.kind}|${Math.min(it.from, it.to)}|${Math.max(it.from, it.to)}`;
-async function itemPages(it: Pick<PrintItem, 'subject' | 'kind' | 'from' | 'to'>, onProgress?: (n: number) => void): Promise<string[]> {
+type PartSpec = Pick<PrintItem, 'subject' | 'kind' | 'from' | 'to' | 'density' | 'omit'>;
+const omitOf = (it: PartSpec) => (it.kind === 'text' ? [...(it.omit ?? [])].sort() : []);
+const sig = (it: PartSpec) => `${it.subject}|${it.kind}|${Math.min(it.from, it.to)}|${Math.max(it.from, it.to)}|${it.density ?? 'normal'}|${omitOf(it).join(',')}`;
+async function itemPages(it: PartSpec, onProgress?: (n: number) => void): Promise<string[]> {
   const k = sig(it);
   if (!pageCache.has(k)) {
     const p = (async () => {
       const { layoutPages } = await import('../../print/layout');
-      const chunks = itemChunks(it.kind, await subjectData(it.subject), it.from, it.to);
-      return layoutPages(flowHtml(chunks), { subject: subjectById(it.subject)!.name, credit: CREDIT, title: itemTitle(it) }, onProgress);
+      const chunks = itemChunks(it.kind, await subjectData(it.subject), it.from, it.to, omitOf(it));
+      const density = it.density ?? 'normal';
+      return layoutPages(flowHtml(chunks, density, it.kind), { subject: subjectById(it.subject)!.name, credit: CREDIT, title: itemTitle(it), density }, onProgress);
     })();
     pageCache.set(k, p);
     p.catch(() => pageCache.delete(k));
@@ -47,7 +51,7 @@ export function PrintStudio() {
       setBusy(`جارٍ تجهيز الجزء ${i + 1} من ${items!.length}…`);
       const pages = await itemPages(it);
       const [a, b] = clampPages(it.pageFrom, it.pageTo, pages.length);
-      parts.push({ subject: subjectById(it.subject)!.name, credit: CREDIT, title: itemTitle(it), pages: pages.slice(a - 1, b) });
+      parts.push({ subject: subjectById(it.subject)!.name, credit: CREDIT, title: itemTitle(it), density: it.density ?? 'normal', pages: pages.slice(a - 1, b) });
     }
     return parts;
   }
@@ -98,7 +102,7 @@ export function PrintStudio() {
                     <div className="min-w-0 flex-1">
                       <span className="text-xs font-bold" style={{ color: s?.accent }}>{s?.name ?? it.subject}</span>
                       <p className="text-sm font-semibold leading-relaxed">{itemTitle(it)}</p>
-                      <p className="text-xs text-muted">الصفحات {it.pageFrom}–{it.pageTo} من {it.pages} · {n} {n === 1 ? 'صفحة' : 'صفحات'}</p>
+                      <p className="text-xs text-muted">الصفحات {it.pageFrom}–{it.pageTo} من {it.pages} · {n} {n === 1 ? 'صفحة' : 'صفحات'} · {DENSITY_LABEL[it.density ?? 'normal']}{it.kind === 'text' && it.omit?.length ? ` · بدون ${it.omit.map((k) => BOX_LABEL[k]).join('، ')}` : ''}</p>
                     </div>
                   </div>
                   <div className="flex gap-1.5">
@@ -148,6 +152,8 @@ export function PrintPartEditor() {
   const existing = useAsync(async () => (key ? (await loadBasket(db)).find((x) => x.key === key) ?? null : null), [key]).data;
   const [subject, setSubject] = useState(SUBJECTS[0]!.id);
   const [kind, setKind] = useState<PrintKind>('text');
+  const [density, setDensity] = useState<Density>('compact');
+  const [omit, setOmit] = useState<BoxKind[]>([]);
   const [from, setFrom] = useState(1);
   const [to, setTo] = useState(1);
   const [pages, setPages] = useState<string[] | null>(null);
@@ -163,6 +169,8 @@ export function PrintPartEditor() {
       loaded.current = true;
       setSubject(existing.subject);
       setKind(existing.kind);
+      setDensity(existing.density ?? 'normal');
+      setOmit(existing.omit ?? []);
       setFrom(existing.from);
       setTo(existing.to);
       setRange([existing.pageFrom, existing.pageTo]);
@@ -192,16 +200,16 @@ export function PrintPartEditor() {
   useEffect(() => {
     if (!available[kind]) setKind('text');
   }, [subject, pics]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => setPages(null), [subject, kind, from, to]);
+  useEffect(() => setPages(null), [subject, kind, from, to, density, omit.join()]);
 
   async function prepare() {
     setErr('');
     setProgress(0);
     try {
-      const ps = await itemPages({ subject, kind, from, to }, setProgress);
+      const ps = await itemPages({ subject, kind, from, to, density, omit }, setProgress);
       if (!ps.length) throw new Error('ماكو محتوى من هذا النوع بهذي الدروس');
       setPages(ps);
-      setRange((r) => (existing && sig(existing) === sig({ subject, kind, from, to }) ? clampPages(r[0], r[1], ps.length) : [1, ps.length]));
+      setRange((r) => (existing && sig(existing) === sig({ subject, kind, from, to, density, omit }) ? clampPages(r[0], r[1], ps.length) : [1, ps.length]));
       tapRef.current = 'from';
     } catch (e) {
       setErr(e instanceof Error ? e.message : 'تعذّر تجهيز الصفحات');
@@ -221,7 +229,7 @@ export function PrintPartEditor() {
   async function save() {
     if (!pages) return;
     const [a, b] = clampPages(range[0], range[1], pages.length);
-    await saveItem(db, { key: existing?.key ?? newKey(), subject, kind, from: Math.min(from, to), to: Math.max(from, to), pageFrom: a, pageTo: b, pages: pages.length });
+    await saveItem(db, { key: existing?.key ?? newKey(), subject, kind, density, ...(kind === 'text' && omit.length ? { omit } : {}), from: Math.min(from, to), to: Math.max(from, to), pageFrom: a, pageTo: b, pages: pages.length });
     navigate('/print');
   }
 
@@ -277,6 +285,38 @@ export function PrintPartEditor() {
           </section>
         )}
 
+        {kind === 'text' && (
+          <fieldset className="flex flex-col gap-1.5" aria-label="الصناديق">
+            <legend className="mb-1.5 text-sm font-semibold">الصناديق داخل الدروس <span className="font-normal text-muted">— شيل اللي ما تحتاجه</span></legend>
+            <div className="flex flex-wrap gap-2">
+              {BOX_KINDS.map((k) => {
+                const on = !omit.includes(k);
+                return (
+                  <button key={k} aria-pressed={on} onClick={() => setOmit((o) => (on ? [...o, k] : o.filter((x) => x !== k)))}
+                    className={`h-10 rounded-full border px-3.5 text-[13px] ${on ? 'border-indigo bg-[rgba(99,102,241,0.18)] font-semibold' : 'border-white/10 bg-white/5 text-muted line-through'}`}>
+                    {BOX_LABEL[k]}
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
+        )}
+
+        {kind !== 'pictures' && (
+          <fieldset className="flex flex-col gap-1.5" role="radiogroup" aria-label="حجم الطباعة">
+            <legend className="mb-1.5 text-sm font-semibold">حجم الطباعة</legend>
+            <div className="grid grid-cols-3 gap-2">
+              {DENSITIES.map((d) => (
+                <button key={d} role="radio" aria-checked={density === d} onClick={() => setDensity(d)}
+                  className={`min-h-12 rounded-2xl border px-2 text-[13px] font-semibold ${density === d ? 'border-indigo bg-[rgba(99,102,241,0.18)]' : 'border-white/10 bg-white/5 text-text-2'}`}>
+                  {DENSITY_LABEL[d]}
+                </button>
+              ))}
+            </div>
+            <p className="text-xs leading-relaxed text-muted">{density === 'normal' ? 'خط كبير، وكل درس يبدأ بصفحة جديدة.' : density === 'compact' ? 'خط أصغر ومسافات أقل، والدروس ورا بعض. أقل صفحات بحوالي النص.' : 'أصغر خط مريح للقراءة وحواف ضيقة — أقل عدد صفحات.'}</p>
+          </fieldset>
+        )}
+
         {!pages && (
           <button onClick={prepare} disabled={!units.length || (progress > 0 && !err)} className="btn-primary min-h-12 disabled:opacity-60">
             {progress > 0 && !err ? `جارٍ تجهيز الصفحات… ${progress}` : 'جهّز الصفحات'}
@@ -304,7 +344,7 @@ export function PrintPartEditor() {
                 return (
                   <button key={i} role="listitem" aria-label={`صفحة ${n}${on ? '، مختارة' : ''}`} aria-pressed={on} onClick={() => tap(n)}
                     className={`flex flex-col items-center gap-1 rounded-xl p-1 ${on ? 'bg-[rgba(99,102,241,0.25)] ring-2 ring-indigo' : 'bg-white/5'}`}>
-                    <PageThumb html={p} frame={{ subject: s.name, title: itemTitle({ kind, from, to }), number: `${n}` }} />
+                    <PageThumb html={p} frame={{ subject: s.name, title: itemTitle({ kind, from, to }), number: `${n}`, density }} />
                     <span className="text-xs font-bold">{n}</span>
                   </button>
                 );
@@ -321,7 +361,7 @@ export function PrintPartEditor() {
 }
 
 /** A small, exact picture of one A4 page (same CSS as the printed file), drawn in a shadow root. */
-function PageThumb({ html, frame }: { html: string; frame: { subject: string; title: string; number: string } }) {
+function PageThumb({ html, frame }: { html: string; frame: { subject: string; title: string; number: string; density: Density } }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const host = ref.current;
@@ -333,11 +373,11 @@ function PageThumb({ html, frame }: { html: string; frame: { subject: string; ti
       const root = host.shadowRoot ?? host.attachShadow({ mode: 'open' });
       const w = host.clientWidth || 100;
       const scale = w / 793.7; // 210mm at 96 dpi
-      root.innerHTML = `<style>:host{display:block;overflow:hidden;border-radius:4px;background:#fff}.wrap{width:210mm;transform:scale(${scale});transform-origin:top right}${printCss({}, false)}${PAGE_CSS}</style><div class="wrap">${pageHtml({ ...frame, credit: CREDIT, number: `صفحة ${frame.number}` }, html)}</div>`;
+      root.innerHTML = `<style>:host{display:block;overflow:hidden;border-radius:4px;background:#fff}.wrap{width:210mm;transform:scale(${scale});transform-origin:top right}${printCss({}, false)}${PAGE_CSS()}</style><div class="wrap">${pageHtml({ ...frame, credit: CREDIT, number: `صفحة ${frame.number}` }, html)}</div>`;
     })();
     return () => {
       cancelled = true;
     };
-  }, [html, frame.number, frame.subject, frame.title]);
+  }, [html, frame.number, frame.subject, frame.title, frame.density]);
   return <div ref={ref} aria-hidden="true" className="aspect-[210/297] w-full" />;
 }

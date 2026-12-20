@@ -32,8 +32,8 @@ export async function printStandalone(opts: Omit<PrintOptions, 'fonts'>, name: s
     // with its own fonts, paper and margins — the bug Hasan saw)
     const [{ layoutPages }, { flowHtml }] = await Promise.all([import('./layout'), import('../features/printStudio/content')]);
     const chunks = printChunks({ ...opts, lessons: opts.lessons.map((l) => ({ ...l, html: masalaPrintHtml(l.html) })) });
-    const frame = { subject: opts.subject, credit: opts.credit ?? 'إعداد: محمد الزمو', title: name };
-    const pages = await layoutPages(flowHtml(chunks), frame);
+    const frame = { subject: opts.subject, credit: opts.credit ?? 'إعداد: محمد الزمو', title: name, density: opts.density ?? 'normal' };
+    const pages = await layoutPages(flowHtml(chunks, frame.density), frame);
     await printBook([{ ...frame, pages }], name);
     return;
   }

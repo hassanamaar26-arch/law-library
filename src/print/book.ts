@@ -2,7 +2,7 @@
 // looks and breaks the same in both. @page has no margin: each .pg box *is* the sheet.
 import { printCss } from './printDoc';
 
-export const PAGE_CSS = `
+export const PAGE_CSS_BASE = `
 @page { size: A4; margin: 0; }
 .pg { width: 210mm; height: 297mm; padding: 14mm 15mm 10mm; display: flex; flex-direction: column; box-sizing: border-box;
   overflow: hidden; background: #fff; color: #111; break-after: page; page-break-after: always; }
@@ -23,27 +23,33 @@ export const PAGE_CSS = `
 .pg-body .pl-sec { font-size: 15pt; font-weight: 700; margin: 0 0 6pt; padding-bottom: 2pt; border-bottom: 0.75pt solid #999; }
 `;
 
+export { DENSITIES, DENSITY_LABEL, DENSITY_CSS, type Density } from './density';
+import { DENSITY_CSS, type Density } from './density';
+
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-export interface PageFrame { subject: string; credit: string; title: string; number: string }
+export const PAGE_CSS = () => PAGE_CSS_BASE + DENSITY_CSS;
+
+export interface PageFrame { subject: string; credit: string; title: string; number: string; density?: Density }
 
 /** One page: header (subject · credit), body (already split HTML), footer (section title · page number). */
 export function pageHtml(f: PageFrame, body: string): string {
-  return `<section class="pg"><div class="pg-head"><span>${esc(f.subject)}</span><span>${esc(f.credit)}</span></div><div class="pg-body pl-doc">${body}</div><div class="pg-foot"><span>${esc(f.title)}</span><span>${esc(f.number)}</span></div></section>`;
+  const d = `d-${f.density ?? 'normal'}`;
+  return `<section class="pg ${d}"><div class="pg-head"><span>${esc(f.subject)}</span><span>${esc(f.credit)}</span></div><div class="pg-body pl-doc ${d}">${body}</div><div class="pg-foot"><span>${esc(f.title)}</span><span>${esc(f.number)}</span></div></section>`;
 }
 
 /** The longest page-number text, used while measuring so the footer never changes height later. */
 export const NUMBER_PLACEHOLDER = 'صفحة 888 من 888';
 
-export interface BookPart { subject: string; credit: string; title: string; pages: string[] }
+export interface BookPart { subject: string; credit: string; title: string; pages: string[]; density?: Density }
 
 /** The final file: every chosen page, numbered across the whole print («صفحة 3 من 20»). */
 export function bookHtml(parts: BookPart[], fonts: { amiri400?: string; amiri700?: string } = {}, name = 'طباعة'): string {
   const total = parts.reduce((n, p) => n + p.pages.length, 0);
   if (!total) throw new Error('لا توجد صفحات للطباعة');
   let k = 0;
-  const pages = parts.flatMap((p) => p.pages.map((b) => pageHtml({ subject: p.subject, credit: p.credit, title: p.title, number: `صفحة ${++k} من ${total}` }, b)));
+  const pages = parts.flatMap((p) => p.pages.map((b) => pageHtml({ subject: p.subject, credit: p.credit, title: p.title, density: p.density, number: `صفحة ${++k} من ${total}` }, b)));
   return `<!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${esc(name)}</title>
-<style>html,body{margin:0;padding:0;background:#fff}${printCss(fonts, false)}${PAGE_CSS}</style></head><body>${pages.join('\n')}</body></html>`;
+<style>html,body{margin:0;padding:0;background:#fff}${printCss(fonts, false)}${PAGE_CSS()}</style></head><body>${pages.join('\n')}</body></html>`;
 }

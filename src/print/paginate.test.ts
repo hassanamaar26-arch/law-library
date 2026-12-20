@@ -139,3 +139,23 @@ describe('paginate (in Chrome)', () => {
     );
   }, 120_000);
 });
+
+describe('pictures in the hidden measuring copy (in Chrome)', () => {
+  it('a lazy picture in a detached element still loads (the whole-subject hang)', async () => {
+    const js = ts.transpileModule(readFileSync('src/print/layout.ts', 'utf8').slice(readFileSync('src/print/layout.ts', 'utf8').indexOf('/**\n * Waits until every picture')).split('export interface LayoutFrame')[0]!.replace(/^export /gm, ''), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } }).outputText.replace(/^export /gm, '');
+    const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
+    const r = await page.evaluate(async ([js, png]) => {
+      // eslint-disable-next-line no-new-func
+      const imagesReady = new Function(`${js}; return imagesReady;`)();
+      const box = document.createElement('div'); // never attached: like the measuring copy before layout
+      box.innerHTML = `<p><img loading="lazy" src="${png}"></p><p><img loading="lazy" src="missing-file.webp"></p>`;
+      const t = performance.now();
+      await imagesReady(box, 1500);
+      const [ok, missing] = [...box.querySelectorAll('img')];
+      return { ms: performance.now() - t, loaded: ok!.naturalWidth, lazyLeft: box.querySelectorAll('img[loading="lazy"]').length, missingDone: missing!.complete };
+    }, [js, png] as const);
+    expect(r.loaded).toBe(1);
+    expect(r.lazyLeft).toBe(0);
+    expect(r.ms).toBeLessThan(3000); // a missing file does not hang the print
+  });
+});

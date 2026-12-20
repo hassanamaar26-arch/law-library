@@ -71,3 +71,16 @@ describe('printChunks (phone path of the lesson print sheet)', () => {
     expect(() => printChunks({ subject: 's', lessons: [] })).toThrow();
   });
 });
+
+describe('print size in the browser-paginated print (in-lesson sheet)', () => {
+  const L = (id: string) => ({ id, num: 'الدرس', name: 'ع', meta: '', html: '<p>x</p>' });
+  it('normal keeps a page per lesson; compact runs on with smaller margins', () => {
+    const n = buildPrintDocument({ subject: 's', lessons: [L('s:1'), L('s:2')] });
+    expect(n.html).toContain('class="pl-doc d-normal"');
+    expect(n.html).not.toContain('break-before: auto');
+    const c = buildPrintDocument({ subject: 's', lessons: [L('s:1'), L('s:2')], density: 'compact' });
+    expect(c.html).toContain('class="pl-doc d-compact"');
+    expect(c.html).toContain('.pl-doc.d-compact .pl-lesson + .pl-lesson { break-before: auto; }');
+    expect(c.html).toContain('@page { margin: 10mm 11mm 12mm; }');
+  });
+});

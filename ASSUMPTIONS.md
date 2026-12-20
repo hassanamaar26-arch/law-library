@@ -14,3 +14,5 @@
 - M11: a part's pages are worked out again at print time; if content changed since it was added, the chosen range is clamped to the new page count.
 - M11: APK printing of the pre-split pages uses the same printHtml path as before; checked in Chrome (PDF), not yet on a phone.
 - Dec 20: on the phone, prints are a PDF of page images (~190 dpi JPEG, ~0.3 MB a page) so they match the preview exactly; text in that PDF is not selectable. The browser keeps vector printing.
+- Dec 20: new print parts default to «مضغوط» (compact); parts saved before have no size and stay «عادي». The in-lesson print sheet also defaults to compact.
+- Dec 20: leaving out boxes (examples, analogies, links, mnemonics, traps, notes, big picture) is the student's explicit choice per part; nothing is removed by default.

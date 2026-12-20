@@ -22,7 +22,7 @@
   ],
   "cards": 8,
   "questions": 10,
-  "essays": 0
+  "essays": 8
  },
  {
   "id": "umada:2",
@@ -46,7 +46,7 @@
   ],
   "cards": 5,
   "questions": 10,
-  "essays": 0
+  "essays": 6
  },
  {
   "id": "umada:3",
@@ -69,7 +69,7 @@
   ],
   "cards": 4,
   "questions": 10,
-  "essays": 0
+  "essays": 8
  },
  {
   "id": "umada:4",
@@ -93,7 +93,7 @@
   ],
   "cards": 9,
   "questions": 10,
-  "essays": 0
+  "essays": 9
  },
  {
   "id": "umada:5",
@@ -117,7 +117,7 @@
   ],
   "cards": 7,
   "questions": 10,
-  "essays": 0
+  "essays": 9
  },
  {
   "id": "umada:6",
@@ -143,7 +143,7 @@
   ],
   "cards": 7,
   "questions": 10,
-  "essays": 0
+  "essays": 9
  },
  {
   "id": "umada:7",
@@ -170,7 +170,7 @@
   ],
   "cards": 6,
   "questions": 10,
-  "essays": 0
+  "essays": 10
  },
  {
   "id": "umada:8",
@@ -195,7 +195,7 @@
   ],
   "cards": 7,
   "questions": 10,
-  "essays": 0
+  "essays": 9
  },
  {
   "id": "umada:9",
@@ -220,7 +220,7 @@
   ],
   "cards": 7,
   "questions": 10,
-  "essays": 0
+  "essays": 7
  },
  {
   "id": "umada:10",
@@ -247,7 +247,7 @@
   ],
   "cards": 7,
   "questions": 10,
-  "essays": 0
+  "essays": 9
  },
  {
   "id": "umada:11",
@@ -272,7 +272,7 @@
   ],
   "cards": 9,
   "questions": 10,
-  "essays": 0
+  "essays": 9
  },
  {
   "id": "umada:12",
@@ -298,7 +298,7 @@
   ],
   "cards": 5,
   "questions": 10,
-  "essays": 0
+  "essays": 9
  },
  {
   "id": "umada:13",
@@ -323,7 +323,7 @@
   ],
   "cards": 9,
   "questions": 10,
-  "essays": 0
+  "essays": 10
  },
  {
   "id": "umada:14",
@@ -347,7 +347,7 @@
   ],
   "cards": 10,
   "questions": 10,
-  "essays": 0
+  "essays": 9
  },
  {
   "id": "umada:15",
@@ -372,7 +372,7 @@
   ],
   "cards": 11,
   "questions": 10,
-  "essays": 0
+  "essays": 10
  },
  {
   "id": "umada:16",
@@ -397,7 +397,7 @@
   ],
   "cards": 8,
   "questions": 10,
-  "essays": 0
+  "essays": 10
  },
  {
   "id": "umada:17",
@@ -423,7 +423,7 @@
   ],
   "cards": 8,
   "questions": 10,
-  "essays": 0
+  "essays": 8
  },
  {
   "id": "umada:18",
@@ -446,7 +446,7 @@
   ],
   "cards": 8,
   "questions": 10,
-  "essays": 0
+  "essays": 9
  },
  {
   "id": "umada:19",
@@ -469,7 +469,7 @@
   ],
   "cards": 9,
   "questions": 10,
-  "essays": 0
+  "essays": 10
  },
  {
   "id": "umada:20",
@@ -495,7 +495,7 @@
   ],
   "cards": 10,
   "questions": 10,
-  "essays": 0
+  "essays": 10
  },
  {
   "id": "umada:21",
@@ -519,7 +519,7 @@
   ],
   "cards": 12,
   "questions": 12,
-  "essays": 0
+  "essays": 10
  },
  {
   "id": "umada:22",
@@ -543,7 +543,7 @@
   ],
   "cards": 7,
   "questions": 10,
-  "essays": 0
+  "essays": 10
  },
  {
   "id": "umada:23",
@@ -568,7 +568,7 @@
   ],
   "cards": 10,
   "questions": 10,
-  "essays": 0
+  "essays": 12
  },
  {
   "id": "umada:24",
@@ -594,7 +594,7 @@
   ],
   "cards": 13,
   "questions": 10,
-  "essays": 0
+  "essays": 14
  },
  {
   "id": "umada:25",

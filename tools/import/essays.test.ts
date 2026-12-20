@@ -1,7 +1,7 @@
 import type { Lesson } from './schema';
 import { checkEssays } from './essays';
 
-const lesson: Lesson = { id: 's:1', n: 1, num: 'الدرس 1', title: 'ت', meta: '', bab: 'ب', fasl: '', pages: null, minutes: 2, sections: [], html: '<p>الإثبات القضائي هو <b>إقامة الدليل</b> أمام القضاء بالطرق التي حدّدها القانون على وجود واقعة قانونية.</p><p>وطرق الإثبات هي: الكتابة، والشهادة، والإقرار، واليمين.</p>' };
+const lesson: Lesson = { id: 's:1', n: 1, num: 'الدرس 1', title: 'ت', meta: '', bab: 'ب', fasl: '', pages: null, minutes: 2, sections: [], html: '<p>الإثبات القضائي هو <b>إقامة الدليل</b> أمام القضاء بالطرق التي حدّدها القانون على وجود واقعة قانونية.</p><p>وطرق الإثبات هي: الكتابة، والشهادة، والإقرار، واليمين.</p><p>الأجهزة: مجلس الأمن، ومحكمة العدل الدولية.</p>' };
 const ok = { key: 'e1', type: 'def' as const, prompt: 'عرّف الإثبات القضائي.', answer: 'إقامة الدليل أمام القضاء بالطرق التي حددها القانون على وجود واقعة قانونية.', quotes: ['الإثبات القضائي هو إقامة الدليل أمام القضاء بالطرق التي حدّدها القانون على وجود واقعة قانونية'] };
 const run = (items: unknown[]) => checkEssays({ subject: 's', lessons: { 1: items as never } }, [lesson], 's');
 
@@ -35,6 +35,11 @@ describe('essay source check', () => {
   it('accepts a comparison (قارن بين) grounded like the others', () => {
     const r = run([{ key: 'e1', type: 'compare', prompt: 'قارن بين الإثبات القضائي وطرق الإثبات.', answer: 'الإثبات القضائي: إقامة الدليل أمام القضاء.\nطرق الإثبات: الكتابة، والشهادة، والإقرار، واليمين.', quotes: ['الإثبات القضائي هو إقامة الدليل أمام القضاء', 'وطرق الإثبات هي: الكتابة، والشهادة، والإقرار، واليمين'] }]);
     expect(r[0]!.type).toBe('compare');
+  });
+
+  it('counts a word joined to «و» in the quote as the word itself', () => {
+    const r = run([{ key: 'e1', type: 'enum', prompt: 'عدّد.', points: ['محكمة العدل الدولية', 'مجلس الأمن'], quotes: ['الأجهزة: مجلس الأمن، ومحكمة العدل الدولية'] }]);
+    expect(r[0]!.points).toHaveLength(2);
   });
 
   it('rejects duplicate keys and unknown lessons', () => {

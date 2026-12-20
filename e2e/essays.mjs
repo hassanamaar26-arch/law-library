@@ -66,7 +66,7 @@ ok((await text()).includes('1/1'), 'mistakes essay runner has that one question'
 // 4. subject practice by type
 await go('#/s/ithbat/essays');
 await shot('5-subject');
-for (const t of ['التعدادات', 'التوضيح', 'التكلّم', 'ملء الفراغات']) await page.getByRole('button', { name: new RegExp(t) }).click();
+for (const t of ['التعدادات', 'التوضيح', 'المقارنات', 'التكلّم', 'ملء الفراغات']) await page.getByRole('button', { name: new RegExp(t) }).click();
 await page.getByRole('button', { name: /^ابدأ/ }).click(); await page.waitForTimeout(1000);
 ok((await page.locator('main span.rounded-full').first().innerText()) === 'عرّف', 'only definitions when only التعاريف is chosen');
 

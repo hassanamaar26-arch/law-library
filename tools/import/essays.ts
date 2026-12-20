@@ -26,7 +26,11 @@ const FUNCTION_WORDS = new Set(
   ),
 );
 /** Content words (stems of 3+ letters, function words left out) of a text. */
-const words = (s: string) => tokens(s).filter((w) => w.length >= 3 && !FUNCTION_WORDS.has(w));
+// The search stemmer keeps a joined «و» (ومحكمة ≠ محكمة); for this check «و» + word counts as the word.
+const words = (s: string) =>
+  tokens(s)
+    .map((w) => (w.startsWith('و') && w.length >= 4 ? w.slice(1) : w))
+    .filter((w) => w.length >= 3 && !FUNCTION_WORDS.has(w));
 
 /** Share of the content words of `text` that occur in the lesson (0–1). */
 export function grounded(text: string, lessonWords: Set<string>): number {

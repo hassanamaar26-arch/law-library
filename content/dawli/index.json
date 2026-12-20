@@ -22,7 +22,7 @@
   ],
   "cards": 5,
   "questions": 10,
-  "essays": 0
+  "essays": 6
  },
  {
   "id": "dawli:2",
@@ -45,7 +45,7 @@
   ],
   "cards": 3,
   "questions": 10,
-  "essays": 0
+  "essays": 6
  },
  {
   "id": "dawli:3",
@@ -68,7 +68,7 @@
   ],
   "cards": 5,
   "questions": 10,
-  "essays": 0
+  "essays": 4
  },
  {
   "id": "dawli:4",
@@ -94,7 +94,7 @@
   ],
   "cards": 5,
   "questions": 11,
-  "essays": 0
+  "essays": 8
  },
  {
   "id": "dawli:5",
@@ -118,7 +118,7 @@
   ],
   "cards": 4,
   "questions": 10,
-  "essays": 0
+  "essays": 7
  },
  {
   "id": "dawli:6",
@@ -141,7 +141,7 @@
   ],
   "cards": 4,
   "questions": 10,
-  "essays": 0
+  "essays": 7
  },
  {
   "id": "dawli:7",
@@ -167,7 +167,7 @@
   ],
   "cards": 4,
   "questions": 9,
-  "essays": 0
+  "essays": 6
  },
  {
   "id": "dawli:8",
@@ -190,7 +190,7 @@
   ],
   "cards": 3,
   "questions": 9,
-  "essays": 0
+  "essays": 5
  },
  {
   "id": "dawli:9",
@@ -213,7 +213,7 @@
   ],
   "cards": 3,
   "questions": 9,
-  "essays": 0
+  "essays": 6
  },
  {
   "id": "dawli:10",
@@ -238,7 +238,7 @@
   ],
   "cards": 4,
   "questions": 11,
-  "essays": 0
+  "essays": 7
  },
  {
   "id": "dawli:11",
@@ -263,7 +263,7 @@
   ],
   "cards": 3,
   "questions": 10,
-  "essays": 0
+  "essays": 8
  },
  {
   "id": "dawli:12",
@@ -287,7 +287,7 @@
   ],
   "cards": 3,
   "questions": 10,
-  "essays": 0
+  "essays": 6
  },
  {
   "id": "dawli:13",
@@ -309,7 +309,7 @@
   ],
   "cards": 4,
   "questions": 10,
-  "essays": 0
+  "essays": 7
  },
  {
   "id": "dawli:14",
@@ -332,7 +332,7 @@
   ],
   "cards": 3,
   "questions": 10,
-  "essays": 0
+  "essays": 7
  },
  {
   "id": "dawli:15",
@@ -357,7 +357,7 @@
   ],
   "cards": 4,
   "questions": 9,
-  "essays": 0
+  "essays": 7
  },
  {
   "id": "dawli:16",
@@ -378,7 +378,7 @@
   ],
   "cards": 3,
   "questions": 9,
-  "essays": 0
+  "essays": 6
  },
  {
   "id": "dawli:17",
@@ -401,7 +401,7 @@
   ],
   "cards": 4,
   "questions": 11,
-  "essays": 0
+  "essays": 7
  },
  {
   "id": "dawli:18",
@@ -421,7 +421,7 @@
   ],
   "cards": 5,
   "questions": 10,
-  "essays": 0
+  "essays": 6
  },
  {
   "id": "dawli:19",
@@ -445,7 +445,7 @@
   ],
   "cards": 3,
   "questions": 9,
-  "essays": 0
+  "essays": 7
  },
  {
   "id": "dawli:20",
@@ -470,7 +470,7 @@
   ],
   "cards": 4,
   "questions": 11,
-  "essays": 0
+  "essays": 7
  },
  {
   "id": "dawli:21",
@@ -493,7 +493,7 @@
   ],
   "cards": 3,
   "questions": 9,
-  "essays": 0
+  "essays": 5
  },
  {
   "id": "dawli:22",
@@ -517,7 +517,7 @@
   ],
   "cards": 4,
   "questions": 10,
-  "essays": 0
+  "essays": 7
  },
  {
   "id": "dawli:23",
@@ -540,7 +540,7 @@
   ],
   "cards": 4,
   "questions": 11,
-  "essays": 0
+  "essays": 7
  },
  {
   "id": "dawli:24",
@@ -564,7 +564,7 @@
   ],
   "cards": 4,
   "questions": 12,
-  "essays": 0
+  "essays": 7
  },
  {
   "id": "dawli:25",
@@ -587,7 +587,7 @@
   ],
   "cards": 5,
   "questions": 10,
-  "essays": 0
+  "essays": 7
  },
  {
   "id": "dawli:26",
@@ -609,7 +609,7 @@
   ],
   "cards": 5,
   "questions": 9,
-  "essays": 0
+  "essays": 6
  },
  {
   "id": "dawli:27",
@@ -632,7 +632,7 @@
   ],
   "cards": 4,
   "questions": 11,
-  "essays": 0
+  "essays": 7
  },
  {
   "id": "dawli:28",
@@ -655,7 +655,7 @@
   ],
   "cards": 4,
   "questions": 11,
-  "essays": 0
+  "essays": 7
  },
  {
   "id": "dawli:29",
@@ -679,7 +679,7 @@
   ],
   "cards": 4,
   "questions": 9,
-  "essays": 0
+  "essays": 7
  },
  {
   "id": "dawli:30",
@@ -703,7 +703,7 @@
   ],
   "cards": 3,
   "questions": 9,
-  "essays": 0
+  "essays": 7
  },
  {
   "id": "dawli:31",
@@ -726,7 +726,7 @@
   ],
   "cards": 4,
   "questions": 11,
-  "essays": 0
+  "essays": 6
  },
  {
   "id": "dawli:32",
@@ -750,7 +750,7 @@
   ],
   "cards": 4,
   "questions": 10,
-  "essays": 0
+  "essays": 7
  },
  {
   "id": "dawli:33",
@@ -773,7 +773,7 @@
   ],
   "cards": 4,
   "questions": 10,
-  "essays": 0
+  "essays": 6
  },
  {
   "id": "dawli:34",
@@ -796,7 +796,7 @@
   ],
   "cards": 4,
   "questions": 10,
-  "essays": 0
+  "essays": 6
  },
  {
   "id": "dawli:35",
@@ -819,7 +819,7 @@
   ],
   "cards": 4,
   "questions": 9,
-  "essays": 0
+  "essays": 7
  },
  {
   "id": "dawli:36",
@@ -843,6 +843,6 @@
   ],
   "cards": 5,
   "questions": 10,
-  "essays": 0
+  "essays": 7
  }
 ]

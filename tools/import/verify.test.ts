@@ -51,7 +51,10 @@ describe('content import', () => {
       expect(read(`content/${s.id}/essays.json`), s.id).toEqual(fromSource);
       for (const e of fromSource) expect(e.id.startsWith(`${s.id}:${e.lesson}:e`)).toBe(true);
     }
-    expect(read<unknown[]>('content/ithbat/essays.json')).toHaveLength(168);
+    const ESSAYS: Record<string, number> = { ithbat: 168, dawli: 236 };
+    for (const [id, n] of Object.entries(ESSAYS)) expect(read<unknown[]>(`content/${id}/essays.json`), id).toHaveLength(n);
+    // every compare question is phrased as one (the exam's «قارن بين»)
+    for (const s of subjects) for (const e of read<{ type: string; prompt: string }[]>(`content/${s.id}/essays.json`)) if (e.type === 'compare') expect(e.prompt.startsWith('قارن بين'), e.prompt).toBe(true);
   });
 
   it.each(SHARED)('%s: counts and lesson text equal the source app', (id) => {

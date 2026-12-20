@@ -7,6 +7,7 @@ import { useAsync, useLive } from '../../ui/useLive';
 import { QuizRunner } from './QuizRunner';
 import { useGuided } from './useGuided';
 import { LockedLesson } from '../reader/LessonReader';
+import { isEssayId } from '../essays/check';
 import { finishLessonQuiz, mistakesToPractice, newSeed, pickQuestions, PASS } from './quiz';
 
 const LESSON_QUIZ_SIZE = 10;
@@ -84,6 +85,7 @@ export function MistakesPage() {
   const bySubject = new Map<string, number>();
   for (const r of rows ?? []) bySubject.set(r.subject, (bySubject.get(r.subject) ?? 0) + 1);
   const total = rows?.length ?? 0;
+  const essayMistakes = rows?.filter((r) => isEssayId(r.questionId)).length ?? 0;
   return (
     <main className="relative min-h-dvh overflow-hidden">
       <div className="relative mx-auto flex max-w-xl flex-col gap-4 px-[18px] pt-14 pb-32">
@@ -107,6 +109,11 @@ export function MistakesPage() {
         ) : (
           <>
             <Link to="/mistakes/practice" className="btn-primary flex items-center justify-center">راجع أخطاء كل المواد</Link>
+            {essayMistakes > 0 && (
+              <Link to="/mistakes/essays" className="flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-[rgba(245,158,11,0.4)] bg-[rgba(245,158,11,0.10)] text-sm font-bold">
+                <Icon name="pen" size={18} color="#FCD34D" /> الأسئلة المقالية اللي ما عرفتها ({essayMistakes})
+              </Link>
+            )}
             <section className="flex flex-col gap-2" aria-label="حسب المادة">
               {SUBJECTS.filter((s) => bySubject.has(s.id)).map((s) => (
                 <Link key={s.id} to={`/mistakes/practice?s=${s.id}`} className="glass flex items-center gap-3 rounded-[18px] p-3.5">

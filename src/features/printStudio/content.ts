@@ -1,12 +1,12 @@
 // What one entry of the print list contains, as HTML chunks. Each chunk starts on a new page
 // (a lesson, a picture); the page splitter then cuts each chunk into A4 pages.
-import type { Card, Lesson, Question } from '../../data/content';
+import type { Card, Essay, EssayType, Lesson, Question } from '../../data/content';
 import { cardsHtml, questionsHtml } from '../../print/printDoc';
 import { masalaPrintHtml } from '../../print/masalaPrint';
 import { imagePaths } from '../offline/offline';
 import type { Density } from '../../print/book';
 
-export type PrintKind = 'text' | 'questions' | 'answers' | 'cards' | 'pictures';
+export type PrintKind = 'text' | 'questions' | 'answers' | 'cards' | 'pictures' | 'essays' | 'essays-answers';
 
 export const KIND_LABEL: Record<PrintKind, string> = {
   text: 'نص الدروس',
@@ -14,6 +14,8 @@ export const KIND_LABEL: Record<PrintKind, string> = {
   answers: 'الأسئلة مع الأجوبة',
   cards: 'بطاقات الفخاخ والحفظ',
   pictures: 'ملخصات الصور',
+  essays: 'الأسئلة المقالية',
+  'essays-answers': 'الأسئلة المقالية مع الأجوبة',
 };
 
 /** Boxes inside lesson text that a print may leave out (class after «box»), in the order shown. */
@@ -65,7 +67,7 @@ export interface PrintItem {
   pages: number;
 }
 
-export interface SubjectData { lessons: Lesson[]; questions: Question[]; cards: Card[]; extras: unknown }
+export interface SubjectData { lessons: Lesson[]; questions: Question[]; cards: Card[]; extras: unknown; essays?: Essay[] }
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const inRange = (n: number, from: number, to: number) => n >= Math.min(from, to) && n <= Math.max(from, to);
@@ -96,11 +98,34 @@ export function itemChunks(kind: PrintKind, d: SubjectData, from: number, to: nu
       });
       return parts.length ? [parts.join('')] : [];
     }
+    case 'essays':
+    case 'essays-answers': {
+      const html = essaySheet((d.essays ?? []).filter((e) => inRange(e.lesson, from, to)), kind === 'essays-answers');
+      return html ? [html] : [];
+    }
     case 'pictures':
       return subjectPictures(d)
         .filter((_, i) => inRange(i + 1, from, to))
         .map((src) => `<figure class="pl-pic unsplittable"><img src="${esc(src)}" alt=""></figure>`);
   }
+}
+
+const ESSAY_ORDER: [EssayType, string][] = [['def', 'التعاريف'], ['enum', 'التعدادات'], ['explain', 'التوضيح'], ['discuss', 'التكلّم'], ['blank', 'ملء الفراغات']];
+
+/** An exam sheet: essay questions grouped by type, numbered across the sheet; model answers optional. */
+export function essaySheet(list: Essay[], answers: boolean): string {
+  let k = 0;
+  const groups = ESSAY_ORDER.flatMap(([t, title]) => {
+    const qs = list.filter((e) => e.type === t).sort((a, b) => a.lesson - b.lesson || a.id.localeCompare(b.id, 'en', { numeric: true }));
+    if (!qs.length) return [];
+    const items = qs.map((e) => {
+      const prompt = e.type === 'blank' ? esc(e.text!).replace(/_{3,}/g, '........') : esc(e.prompt);
+      const ans = !answers ? '' : e.type === 'enum' ? `<ol class="ans">${e.points!.map((p) => `<li>${esc(p)}</li>`).join('')}</ol>` : `<p class="ans">${esc(e.answer).replace(/\n/g, '<br>')}</p>`;
+      return `<div class="pq"><p><b>${++k}.</b> ${prompt}</p>${ans}</div>`;
+    });
+    return [`<h2 class="pl-sec">${title}</h2>${items.join('')}`];
+  });
+  return groups.join('');
 }
 
 /**

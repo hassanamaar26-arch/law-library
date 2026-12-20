@@ -236,6 +236,16 @@ export function LessonReader() {
                 seg.kind === 'html' ? <div key={i} dangerouslySetInnerHTML={{ __html: seg.html }} /> : <Masala key={i} title={seg.title} data={seg.data} />,
               )}
             </div>
+            {(index?.find((l) => l.n === n)?.essays ?? 0) > 0 && (
+              <Link to={`/s/${id}/l/${n}/essays`} className="mt-8 flex min-h-14 items-center gap-3 rounded-[20px] border border-[rgba(245,158,11,0.4)] bg-[rgba(245,158,11,0.10)] px-4 py-3">
+                <Icon name="pen" size={20} color="#FCD34D" />
+                <span className="flex flex-1 flex-col">
+                  <span className="text-sm font-bold">الأسئلة المقالية لهذا الدرس</span>
+                  <span className="text-xs text-text-2">{index!.find((l) => l.n === n)!.essays} أسئلة: تعاريف، تعدادات، توضيح، فراغات</span>
+                </span>
+                <Icon name="next" size={18} color="#FCD34D" />
+              </Link>
+            )}
             {related.length > 0 && (
               <section aria-label="روابط بمواد أخرى" className="mt-8 flex flex-col gap-2 border-t border-white/10 pt-5">
                 <h2 className="text-sm font-bold text-text-2">مرتبط بدروس من مواد أخرى</h2>

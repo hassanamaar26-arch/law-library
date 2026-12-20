@@ -1,9 +1,9 @@
 // Content access. subjects.json is tiny and bundled; everything else is a lazy chunk per subject.
 import subjectsJson from '../../content/subjects.json';
-import type { Lesson, Question, Card, SubjectMeta } from '../../tools/import/schema';
+import type { Lesson, Question, Card, SubjectMeta, Essay, EssayType } from '../../tools/import/schema';
 
-export type { Lesson, Question, Card, SubjectMeta };
-export type LessonInfo = Omit<Lesson, 'html'> & { cards: number; questions: number };
+export type { Lesson, Question, Card, SubjectMeta, Essay, EssayType };
+export type LessonInfo = Omit<Lesson, 'html'> & { cards: number; questions: number; essays: number };
 
 export const SUBJECTS = subjectsJson as SubjectMeta[];
 const byId = new Map(SUBJECTS.map((s) => [s.id, s]));
@@ -17,6 +17,7 @@ const glob = {
   questions: import.meta.glob('../../content/*/questions.json', { import: 'default' }) as Record<string, Loader>,
   cards: import.meta.glob('../../content/*/cards.json', { import: 'default' }) as Record<string, Loader>,
   extras: import.meta.glob('../../content/*/extras.json', { import: 'default' }) as Record<string, Loader>,
+  essays: import.meta.glob('../../content/*/essays.json', { import: 'default' }) as Record<string, Loader>,
 };
 const cache = new Map<string, Promise<unknown>>();
 
@@ -36,6 +37,7 @@ export const loadIndex = (id: string) => load<LessonInfo[]>('index', id);
 export const loadLessons = (id: string) => load<Lesson[]>('lessons', id);
 export const loadQuestions = (id: string) => load<Question[]>('questions', id);
 export const loadCards = (id: string) => load<Card[]>('cards', id);
+export const loadEssays = (id: string) => load<Essay[]>('essays', id);
 export const loadExtras = (id: string) => load<Record<string, unknown>>('extras', id);
 
 export interface FaslGroup { fasl: string; lessons: LessonInfo[] }

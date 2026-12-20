@@ -16,3 +16,5 @@
 - Dec 20: on the phone, prints are a PDF of page images (~190 dpi JPEG, ~0.3 MB a page) so they match the preview exactly; text in that PDF is not selectable. The browser keeps vector printing.
 - Dec 20: new print parts default to «مضغوط» (compact); parts saved before have no size and stay «عادي». The in-lesson print sheet also defaults to compact.
 - Dec 20: leaving out boxes (examples, analogies, links, mnemonics, traps, notes, big picture) is the student's explicit choice per part; nothing is removed by default.
+- M12: essay model answers are written by Claude from the lesson text in formal Arabic; the importer guarantees every quote is verbatim in the lesson and ≥80% of an answer's content words come from its quotes. Function words (اللي/الذي، ما/لا…) are not counted.
+- M12: «نصّه» counts as not known (goes to the mistakes bank) so the student revisits it.

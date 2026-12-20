@@ -1,3 +1,4 @@
+import { loadEssays } from './essays';
 // Verifies content/ against the original sources, counted independently of the importer.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -32,7 +33,7 @@ describe('content import', () => {
   });
 
   it('umada (منهج لجنة العمداء, added Dec 2026): 26 lessons, 242 questions, 196 cards, 24 summary pictures', () => {
-    expect(subjects.find((s) => s.id === 'umada')!.counts).toEqual({ lessons: 26, questions: 242, cards: 196 });
+    expect(subjects.find((s) => s.id === 'umada')!.counts).toMatchObject({ lessons: 26, questions: 242, cards: 196 });
     const pics = data.umada!.lessons.flatMap((l) => [...l.html.matchAll(/src="(img\/umada\/[^"]+)"/g)].map((m) => m[1]));
     expect(new Set(pics).size).toBe(24);
   });
@@ -40,8 +41,17 @@ describe('content import', () => {
   it('subjects.json counts match the files', () => {
     for (const s of subjects) {
       const d = data[s.id]!;
-      expect(s.counts, s.id).toEqual({ lessons: d.lessons.length, questions: d.questions.length, cards: d.cards.length });
+      expect(s.counts, s.id).toEqual({ lessons: d.lessons.length, questions: d.questions.length, cards: d.cards.length, essays: read<unknown[]>(`content/${s.id}/essays.json`).length });
     }
+  });
+
+  it('essay questions equal a fresh check of sources/essays against the lessons (answers grounded in lesson text)', () => {
+    for (const s of subjects) {
+      const fromSource = loadEssays(ROOT, s.id, data[s.id]!.lessons);
+      expect(read(`content/${s.id}/essays.json`), s.id).toEqual(fromSource);
+      for (const e of fromSource) expect(e.id.startsWith(`${s.id}:${e.lesson}:e`)).toBe(true);
+    }
+    expect(read<unknown[]>('content/ithbat/essays.json')).toHaveLength(168);
   });
 
   it.each(SHARED)('%s: counts and lesson text equal the source app', (id) => {
@@ -107,9 +117,9 @@ describe('content import', () => {
 
   it('index.json is lessons.json without the text, plus each lesson\'s card and question counts', () => {
     for (const s of subjects) {
-      const idx = read<(Omit<Lesson, 'html'> & { cards: number; questions: number })[]>(`content/${s.id}/index.json`);
+      const idx = read<(Omit<Lesson, 'html'> & { cards: number; questions: number; essays: number })[]>(`content/${s.id}/index.json`);
       const { cards, questions } = data[s.id]!;
-      expect(idx).toEqual(data[s.id]!.lessons.map(({ html: _h, ...rest }) => ({ ...rest, cards: cards.filter((c) => c.lesson === rest.n).length, questions: questions.filter((q) => q.lesson === rest.n).length })));
+      expect(idx).toEqual(data[s.id]!.lessons.map(({ html: _h, ...rest }) => ({ ...rest, cards: cards.filter((c) => c.lesson === rest.n).length, questions: questions.filter((q) => q.lesson === rest.n).length, essays: read<{ lesson: number }[]>(`content/${s.id}/essays.json`).filter((e) => e.lesson === rest.n).length })));
       expect(idx.reduce((n, l) => n + l.cards, 0)).toBe(cards.length);
       expect(idx.reduce((n, l) => n + l.questions, 0)).toBe(questions.filter((q) => q.lesson !== null).length);
     }

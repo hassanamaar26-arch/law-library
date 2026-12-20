@@ -13,6 +13,7 @@ import { LessonQuiz, MistakesPage, MistakesPractice, SubjectPractice } from '../
 import { BottomNav } from '../ui/BottomNav';
 import { PrivacyPage } from '../features/settings/PrivacyPage';
 import { PrintPartEditor, PrintStudio } from '../features/printStudio/PrintStudio';
+import { LessonEssays, MistakeEssays, SubjectEssays } from '../features/essays/pages';
 import { ErrorBoundary, NotFound } from '../ui/ErrorBoundary';
 
 function ScrollTop() {
@@ -44,9 +45,12 @@ function Screens() {
         <Route path="/s/:id" element={<SubjectPage />} />
         <Route path="/s/:id/l/:n" element={<LessonReader />} />
         <Route path="/s/:id/l/:n/quiz" element={<LessonQuiz />} />
+        <Route path="/s/:id/l/:n/essays" element={<LessonEssays />} />
+        <Route path="/s/:id/essays" element={<SubjectEssays />} />
         <Route path="/s/:id/questions" element={<SubjectPractice />} />
         <Route path="/mistakes" element={<MistakesPage />} />
         <Route path="/mistakes/practice" element={<MistakesPractice />} />
+        <Route path="/mistakes/essays" element={<MistakeEssays />} />
         <Route path="/s/:id/tools" element={<ToolsPage />} />
         <Route path="/review" element={<ReviewScreen />} />
         <Route path="/exam" element={<ExamSetup />} />

@@ -7,7 +7,7 @@ const KEY = 'printBasket';
 
 const valid = (x: unknown): x is PrintItem => {
   const i = x as PrintItem;
-  return !!i && typeof i.key === 'string' && typeof i.subject === 'string' && ['text', 'questions', 'answers', 'cards', 'pictures'].includes(i.kind)
+  return !!i && typeof i.key === 'string' && typeof i.subject === 'string' && ['text', 'questions', 'answers', 'cards', 'pictures', 'essays', 'essays-answers'].includes(i.kind)
     && (i.omit === undefined || (Array.isArray(i.omit) && i.omit.every((k) => ['ex', 'anal', 'link', 'mnem', 'trap', 'note', 'big'].includes(k))))
     && (i.density === undefined || ['normal', 'compact', 'dense'].includes(i.density))
     && [i.from, i.to, i.pageFrom, i.pageTo, i.pages].every((n) => Number.isInteger(n) && n >= 0 && n < 100_000);

@@ -12,7 +12,8 @@
   "counts": {
    "lessons": 29,
    "questions": 319,
-   "cards": 63
+   "cards": 63,
+   "essays": 168
   }
  },
  {
@@ -28,7 +29,8 @@
   "counts": {
    "lessons": 42,
    "questions": 455,
-   "cards": 463
+   "cards": 463,
+   "essays": 0
   }
  },
  {
@@ -44,7 +46,8 @@
   "counts": {
    "lessons": 40,
    "questions": 414,
-   "cards": 161
+   "cards": 161,
+   "essays": 0
   }
  },
  {
@@ -59,7 +62,8 @@
   "counts": {
    "lessons": 41,
    "questions": 326,
-   "cards": 309
+   "cards": 309,
+   "essays": 0
   }
  },
  {
@@ -74,7 +78,8 @@
   "counts": {
    "lessons": 26,
    "questions": 242,
-   "cards": 196
+   "cards": 196,
+   "essays": 0
   }
  },
  {
@@ -90,7 +95,8 @@
   "counts": {
    "lessons": 26,
    "questions": 286,
-   "cards": 84
+   "cards": 84,
+   "essays": 0
   }
  },
  {
@@ -106,7 +112,8 @@
   "counts": {
    "lessons": 28,
    "questions": 257,
-   "cards": 120
+   "cards": 120,
+   "essays": 0
   }
  },
  {
@@ -121,7 +128,8 @@
   "counts": {
    "lessons": 36,
    "questions": 359,
-   "cards": 141
+   "cards": 141,
+   "essays": 0
   }
  },
  {
@@ -136,7 +144,8 @@
   "counts": {
    "lessons": 22,
    "questions": 198,
-   "cards": 215
+   "cards": 215,
+   "essays": 0
   }
  },
  {
@@ -151,7 +160,8 @@
   "counts": {
    "lessons": 23,
    "questions": 251,
-   "cards": 155
+   "cards": 155,
+   "essays": 0
   }
  },
  {
@@ -167,7 +177,8 @@
   "counts": {
    "lessons": 22,
    "questions": 196,
-   "cards": 136
+   "cards": 136,
+   "essays": 0
   }
  },
  {
@@ -182,7 +193,8 @@
   "counts": {
    "lessons": 49,
    "questions": 678,
-   "cards": 764
+   "cards": 764,
+   "essays": 0
   }
  },
  {
@@ -197,7 +209,8 @@
   "counts": {
    "lessons": 20,
    "questions": 572,
-   "cards": 625
+   "cards": 625,
+   "essays": 0
   }
  }
 ]

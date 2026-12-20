@@ -11,7 +11,7 @@ export interface SubjectMeta {
   icon: string; // key of the icon set
   credit: string;
   source: string; // repo @ commit
-  counts: { lessons: number; questions: number; cards: number };
+  counts: { lessons: number; questions: number; cards: number; essays: number };
 }
 
 export interface Lesson {
@@ -36,6 +36,24 @@ export interface Question {
   options: string[];
   answer: number; // index into options (app shuffles)
   explain: string;
+}
+
+/** Essay-style question types of the written exam (Dec 2026): تعريف، تعداد، توضيح، تكلّم، ملء فراغ. */
+export type EssayType = 'def' | 'enum' | 'explain' | 'discuss' | 'blank';
+export interface Essay {
+  id: string; // subject:lesson:key — key is fixed in the source, never reused
+  lesson: number;
+  type: EssayType;
+  prompt: string;
+  /** Model answer (plain text, lines separated by \n). */
+  answer: string;
+  /** enum: the items to list. */
+  points?: string[];
+  /** blank: the sentence with ____ for each gap, and the words that fill them, in order. */
+  text?: string;
+  blanks?: string[];
+  /** Verbatim passages of the lesson the answer comes from (checked by the importer). */
+  quotes: string[];
 }
 
 export type CardKind = 'trap' | 'mnem' | 'why' | 'table' | 'remember' | 'important' | 'example' | 'essay' | 'masala' | 'note';

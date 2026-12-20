@@ -4,7 +4,9 @@ import { clampPages, flowHtml, itemChunks, itemTitle, stripBoxes, subjectPicture
 const L = (n: number, html: string): Lesson => ({ id: `s:${n}`, n, num: `الدرس ${n}`, title: `عنوان ${n}`, meta: n === 1 ? 'ص 2–3' : '', bab: 'ب', fasl: '', pages: null, minutes: 3, sections: [], html });
 const Q = (n: number | null, i: number): Question => ({ id: `s:${n}-${i}`, lesson: n, prompt: `سؤال ${n}-${i}`, options: ['صح', 'خطأ'], answer: 0, explain: 'لأن' });
 const C = (n: number, i: number): Card => ({ id: `s:c${n}-${i}`, lesson: n, kind: 'trap', front: `فخ ${n}-${i}`, back: 'الجواب' });
+const E = (lesson: number, key: string, type: 'def' | 'enum' | 'blank', extra = {}) => ({ id: `s:${lesson}:${key}`, lesson, type, prompt: `سؤال ${lesson}${key}`, answer: `جواب ${lesson}${key}`, quotes: ['x'], ...extra });
 const d: SubjectData = {
+  essays: [E(1, 'e1', 'def'), E(1, 'e2', 'enum', { points: ['أولى', 'ثانية'] }), E(3, 'e1', 'blank', { text: 'الإثبات هو ____ الدليل', blanks: ['إقامة'], answer: 'الإثبات هو إقامة الدليل' }), E(2, 'e1', 'def')],
   lessons: [L(1, '<p>نص 1</p>'), L(2, '<p>نص 2</p><p><img class="sum" src="img/s/sum/01.webp"></p>'), L(3, '<p>نص 3</p>')],
   questions: [Q(1, 0), Q(1, 1), Q(3, 0), Q(null, 9)],
   cards: [C(2, 0), C(3, 0)],
@@ -79,5 +81,18 @@ describe('print list content', () => {
         expect(words(all).length).toBeLessThanOrEqual(words(l.html).length);
       }
     }
+  });
+
+  it('essays: an exam sheet grouped by type, numbered, answers only when asked', () => {
+    const [q] = itemChunks('essays', d, 1, 3);
+    expect(q!.indexOf('التعاريف')).toBeLessThan(q!.indexOf('التعدادات'));
+    expect(q).toMatch(/<b>1\.<\/b> سؤال 1e1[\s\S]*<b>2\.<\/b> سؤال 2e1[\s\S]*<b>3\.<\/b> سؤال 1e2/);
+    expect(q).toContain('الإثبات هو ........ الدليل');
+    expect(q).not.toContain('جواب');
+    const [a] = itemChunks('essays-answers', d, 1, 1);
+    expect(a).toContain('جواب 1e1');
+    expect(a).toContain('<li>أولى</li>');
+    expect(a).not.toContain('سؤال 2e1');
+    expect(itemTitle({ kind: 'essays-answers', from: 1, to: 3 })).toBe('الأسئلة المقالية مع الأجوبة — الدروس 1–3');
   });
 });

@@ -1,3 +1,4 @@
+import { loadEssays } from './essays';
 import { assertSafeDeep } from './guard';
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -40,13 +41,17 @@ export function runImport(): SubjectMeta[] {
     assertSafeDeep(`${def.id}/questions`, r.questions);
     assertSafeDeep(`${def.id}/cards`, r.cards);
     assertSafeDeep(`${def.id}/extras`, r.extras);
+    const essays = loadEssays(ROOT, def.id, r.lessons);
     write('lessons.json', r.lessons);
     // light index for the subject page (no lesson text)
     const cardsPer = new Map<number, number>();
     for (const c of r.cards) cardsPer.set(c.lesson, (cardsPer.get(c.lesson) ?? 0) + 1);
     const qsPer = new Map<number, number>();
     for (const q of r.questions) if (q.lesson !== null) qsPer.set(q.lesson, (qsPer.get(q.lesson) ?? 0) + 1);
-    write('index.json', r.lessons.map(({ html: _html, ...rest }) => ({ ...rest, cards: cardsPer.get(rest.n) ?? 0, questions: qsPer.get(rest.n) ?? 0 })));
+    const esPer = new Map<number, number>();
+    for (const e of essays) esPer.set(e.lesson, (esPer.get(e.lesson) ?? 0) + 1);
+    write('index.json', r.lessons.map(({ html: _html, ...rest }) => ({ ...rest, cards: cardsPer.get(rest.n) ?? 0, questions: qsPer.get(rest.n) ?? 0, essays: esPer.get(rest.n) ?? 0 })));
+    write('essays.json', essays);
     write('questions.json', r.questions);
     write('cards.json', r.cards);
     write('extras.json', r.extras);
@@ -56,7 +61,7 @@ export function runImport(): SubjectMeta[] {
       mkdirSync(dirname(to), { recursive: true });
       cpSync(img.from, to);
     }
-    metas.push({ ...def, credit: 'إعداد: محمد الزمو', source: source(def.id), counts: { lessons: r.lessons.length, questions: r.questions.length, cards: r.cards.length } });
+    metas.push({ ...def, credit: 'إعداد: محمد الزمو', source: source(def.id), counts: { lessons: r.lessons.length, questions: r.questions.length, cards: r.cards.length, essays: essays.length } });
   }
   writeFileSync(join(out, 'subjects.json'), JSON.stringify(metas, null, 1) + '\n');
   // cross-subject links: candidates for review, and the reviewed ones that ship

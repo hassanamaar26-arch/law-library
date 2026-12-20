@@ -82,6 +82,16 @@ export function SubjectPage() {
             <Icon name="clock" size={20} color="#fff" />
             الامتحان الشامل للمادة
           </Link>
+          {s.counts.essays > 0 && (
+            <Link to={`/s/${id}/essays`} className="col-span-2 flex items-center gap-3 rounded-[18px] border border-[rgba(245,158,11,0.4)] bg-[rgba(245,158,11,0.10)] p-3.5">
+              <Icon name="pen" size={20} color="#FCD34D" />
+              <span className="flex flex-1 flex-col">
+                <span className="text-sm font-semibold">الأسئلة المقالية</span>
+                <span className="text-xs text-text-2">{s.counts.essays} سؤالاً — تعاريف، تعدادات، توضيح، تكلّم، فراغات</span>
+              </span>
+              <Icon name="next" size={18} color="#94A3B8" />
+            </Link>
+          )}
           {tool && (
             <Link to={`/s/${id}/tools`} className="glass col-span-2 flex items-center gap-3 rounded-[18px] p-3.5">
               <Icon name={tool.icon} size={20} color={s.accent} />

@@ -79,6 +79,8 @@ ${page}.pl-doc { font-family: 'Amiri', Roboto, 'Segoe UI', Arial, sans-serif; fo
 .pl-doc .pq p { margin: 0 0 3pt; font-weight: 700; }
 .pl-doc .pq ol { margin: 0; padding-inline-start: 22pt; list-style: arabic-indic; }
 .pl-doc .pq li.ok { font-weight: 700; text-decoration: underline; }
+.pl-doc .pq .ans { font-weight: 400; margin: 3pt 0 0; padding: 4pt 8pt; border-right: 2pt solid #10B981; background: #F1FAF5; }
+.pl-doc .pq ol.ans { padding-inline-start: 24pt; }
 .pl-doc .pq .ans { font-size: 10.5pt; color: #333; margin-top: 2pt; }
 .pl-doc .pc { break-inside: avoid; border: 0.75pt solid #999; border-radius: 4pt; padding: 6pt 9pt; margin: 0 0 8pt; }
 .pl-doc .pc b { display: block; margin-bottom: 2pt; }

@@ -30,7 +30,7 @@ const plain: Check = (v) => v === null || ['string', 'number', 'boolean'].includ
 
 const SCHEMA: Record<string, { key: string; fields: Record<string, Check> }> = {
   progress: { key: 'lessonId', fields: { lessonId: str, subject: str, readPct: int(0, 100), pos: opt(int(0, 100)), completedAt: opt(time), quizBest: int(0, 100), openedAt: time } },
-  attempts: { key: 'id', fields: { id: int(1, Number.MAX_SAFE_INTEGER), sessionId: str, questionId: str, subject: str, chosen: int(-1, 20), correct: bool, at: time, mode: oneOf('lesson', 'exam', 'daily', 'mistakes') } },
+  attempts: { key: 'id', fields: { id: int(1, Number.MAX_SAFE_INTEGER), sessionId: str, questionId: str, subject: str, chosen: int(-1, 20), correct: bool, at: time, mode: oneOf('lesson', 'exam', 'daily', 'mistakes', 'essay') } },
   mistakes: { key: 'questionId', fields: { questionId: str, subject: str, lastWrongAt: time, timesWrong: int(1, 1e6), rightStreak: int(0, 1e6), cleared: oneOf(0, 1) } },
   fsrs: { key: 'cardId', fields: { cardId: str, subject: str, lessonId: str, due: time, introduced: anyStr, state: (v) => !!v && typeof v === 'object' && !Array.isArray(v) } },
   exams: {

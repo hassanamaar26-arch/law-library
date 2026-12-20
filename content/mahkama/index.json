@@ -18,7 +18,7 @@
   ],
   "cards": 10,
   "questions": 9,
-  "essays": 0
+  "essays": 8
  },
  {
   "id": "mahkama:2",
@@ -42,7 +42,7 @@
   ],
   "cards": 7,
   "questions": 9,
-  "essays": 0
+  "essays": 7
  },
  {
   "id": "mahkama:3",
@@ -66,7 +66,7 @@
   ],
   "cards": 9,
   "questions": 9,
-  "essays": 0
+  "essays": 7
  },
  {
   "id": "mahkama:4",
@@ -88,7 +88,7 @@
   ],
   "cards": 8,
   "questions": 9,
-  "essays": 0
+  "essays": 7
  },
  {
   "id": "mahkama:5",
@@ -111,7 +111,7 @@
   ],
   "cards": 8,
   "questions": 9,
-  "essays": 0
+  "essays": 8
  },
  {
   "id": "mahkama:6",
@@ -134,7 +134,7 @@
   ],
   "cards": 12,
   "questions": 9,
-  "essays": 0
+  "essays": 9
  },
  {
   "id": "mahkama:7",
@@ -157,7 +157,7 @@
   ],
   "cards": 11,
   "questions": 9,
-  "essays": 0
+  "essays": 7
  },
  {
   "id": "mahkama:8",
@@ -179,7 +179,7 @@
   ],
   "cards": 8,
   "questions": 9,
-  "essays": 0
+  "essays": 6
  },
  {
   "id": "mahkama:9",
@@ -202,7 +202,7 @@
   ],
   "cards": 9,
   "questions": 9,
-  "essays": 0
+  "essays": 6
  },
  {
   "id": "mahkama:10",
@@ -224,7 +224,7 @@
   ],
   "cards": 9,
   "questions": 9,
-  "essays": 0
+  "essays": 7
  },
  {
   "id": "mahkama:11",
@@ -244,7 +244,7 @@
   ],
   "cards": 7,
   "questions": 9,
-  "essays": 0
+  "essays": 7
  },
  {
   "id": "mahkama:12",
@@ -271,7 +271,7 @@
   ],
   "cards": 12,
   "questions": 9,
-  "essays": 0
+  "essays": 9
  },
  {
   "id": "mahkama:13",
@@ -293,7 +293,7 @@
   ],
   "cards": 4,
   "questions": 9,
-  "essays": 0
+  "essays": 6
  },
  {
   "id": "mahkama:14",
@@ -315,7 +315,7 @@
   ],
   "cards": 10,
   "questions": 9,
-  "essays": 0
+  "essays": 9
  },
  {
   "id": "mahkama:15",
@@ -336,7 +336,7 @@
   ],
   "cards": 9,
   "questions": 9,
-  "essays": 0
+  "essays": 8
  },
  {
   "id": "mahkama:16",
@@ -360,7 +360,7 @@
   ],
   "cards": 8,
   "questions": 9,
-  "essays": 0
+  "essays": 7
  },
  {
   "id": "mahkama:17",
@@ -384,7 +384,7 @@
   ],
   "cards": 10,
   "questions": 9,
-  "essays": 0
+  "essays": 6
  },
  {
   "id": "mahkama:18",
@@ -406,7 +406,7 @@
   ],
   "cards": 10,
   "questions": 9,
-  "essays": 0
+  "essays": 9
  },
  {
   "id": "mahkama:19",
@@ -432,7 +432,7 @@
   ],
   "cards": 13,
   "questions": 9,
-  "essays": 0
+  "essays": 9
  },
  {
   "id": "mahkama:20",
@@ -457,7 +457,7 @@
   ],
   "cards": 14,
   "questions": 9,
-  "essays": 0
+  "essays": 8
  },
  {
   "id": "mahkama:21",
@@ -480,7 +480,7 @@
   ],
   "cards": 11,
   "questions": 9,
-  "essays": 0
+  "essays": 8
  },
  {
   "id": "mahkama:22",
@@ -505,6 +505,6 @@
   ],
   "cards": 16,
   "questions": 9,
-  "essays": 0
+  "essays": 10
  }
 ]

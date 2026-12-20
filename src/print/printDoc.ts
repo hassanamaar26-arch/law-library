@@ -110,6 +110,19 @@ ${html}
   return { css, body, html };
 }
 
+/**
+ * The same selection as buildPrintDocument, as page-split chunks (one per lesson, then the extra part):
+ * used on the phone, where the pages are split by the app and printed as a ready PDF.
+ */
+export function printChunks(opts: Omit<PrintOptions, 'fonts'>): string[] {
+  if (opts.lessons.length === 0 && !opts.extra) throw new Error('nothing selected to print');
+  const lessons = opts.lessons.map((l) => {
+    const keep = opts.sections?.[l.id];
+    return `<h1 class="pl-title">${esc(l.num)}: ${esc(l.name)}</h1>${l.meta ? `<p class="pl-meta">${esc(l.meta)}</p>` : ''}${keep ? pickSections(l.html, keep) : l.html}`;
+  });
+  return opts.extra ? [...lessons, `<h1 class="pl-title">${esc(opts.extra.title)}</h1>${opts.extra.html}`] : lessons;
+}
+
 /** Lesson questions as a numbered list; with answers the right option is marked and explained. */
 export function questionsHtml(qs: { prompt: string; options: string[]; answer: number; explain: string }[], withAnswers: boolean): string {
   return qs

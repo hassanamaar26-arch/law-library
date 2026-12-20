@@ -13,3 +13,4 @@
 - M11: the question parts print lesson questions only; exam-pool questions (lesson null, uqubat) are not offered there.
 - M11: a part's pages are worked out again at print time; if content changed since it was added, the chosen range is clamped to the new page count.
 - M11: APK printing of the pre-split pages uses the same printHtml path as before; checked in Chrome (PDF), not yet on a phone.
+- Dec 20: on the phone, prints are a PDF of page images (~190 dpi JPEG, ~0.3 MB a page) so they match the preview exactly; text in that PDF is not selectable. The browser keeps vector printing.

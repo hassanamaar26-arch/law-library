@@ -56,3 +56,18 @@ describe('buildPrintDocument', () => {
     expect(doc.css).not.toMatch(/unicode-range:[^;]*U\+0000/);
   });
 });
+
+describe('printChunks (phone path of the lesson print sheet)', () => {
+  const L = (id: string, html: string) => ({ id, num: 'الدرس 1', name: 'العنوان', meta: 'ص 2', html });
+  it('one chunk per lesson with title and meta, chosen sections only, then the extra part', async () => {
+    const { printChunks } = await import('./printDoc');
+    const html = '<p>مقدمة</p><h2>أول</h2><p>أ</p><h2>ثاني</h2><p>ب</p>';
+    const c = printChunks({ subject: 's', lessons: [L('s:1', html), L('s:2', '<p>ج</p>')], sections: { 's:1': [1] }, extra: { title: 'أسئلة', html: '<div class="pq">س</div>' } });
+    expect(c).toHaveLength(3);
+    expect(c[0]).toContain('الدرس 1: العنوان');
+    expect(c[0]).toContain('ثاني');
+    expect(c[0]).not.toContain('>أول<');
+    expect(c[2]).toContain('<h1 class="pl-title">أسئلة</h1>');
+    expect(() => printChunks({ subject: 's', lessons: [] })).toThrow();
+  });
+});

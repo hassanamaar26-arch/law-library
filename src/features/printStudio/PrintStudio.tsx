@@ -41,20 +41,27 @@ export function PrintStudio() {
   const [confirmClear, setConfirmClear] = useState(false);
   const total = items ? totalPages(items) : 0;
 
-  async function printAll() {
+  async function collect() {
+    const parts = [];
+    for (const [i, it] of items!.entries()) {
+      setBusy(`جارٍ تجهيز الجزء ${i + 1} من ${items!.length}…`);
+      const pages = await itemPages(it);
+      const [a, b] = clampPages(it.pageFrom, it.pageTo, pages.length);
+      parts.push({ subject: subjectById(it.subject)!.name, credit: CREDIT, title: itemTitle(it), pages: pages.slice(a - 1, b) });
+    }
+    return parts;
+  }
+  const progress = (done: number, all: number) => setBusy(`جارٍ إعداد الصفحات… ${done} من ${all}`);
+
+  async function run(action: 'print' | 'pdf') {
     if (!items?.length || busy) return;
     setErr('');
     try {
-      const parts = [];
-      for (const [i, it] of items.entries()) {
-        setBusy(`جارٍ تجهيز الجزء ${i + 1} من ${items.length}…`);
-        const pages = await itemPages(it);
-        const [a, b] = clampPages(it.pageFrom, it.pageTo, pages.length);
-        parts.push({ subject: subjectById(it.subject)!.name, credit: CREDIT, title: itemTitle(it), pages: pages.slice(a - 1, b) });
-      }
-      setBusy('جارٍ فتح الطباعة…');
-      const { printBook } = await import('../../print/print');
-      await printBook(parts, `المكتبة القانونية - ${total} صفحة`);
+      const parts = await collect();
+      const { printBook, saveBookPdf } = await import('../../print/print');
+      const name = `المكتبة القانونية - ${total} صفحة`;
+      if (action === 'print') await printBook(parts, name, progress);
+      else await saveBookPdf(parts, name, progress);
     } catch (e) {
       setErr(e instanceof Error ? e.message : 'تعذّرت الطباعة');
     } finally {
@@ -111,11 +118,14 @@ export function PrintStudio() {
         {items && items.length > 0 && (
           <>
             {err && <p role="alert" className="text-sm text-[#FCA5A5]">{err}</p>}
-            <button onClick={printAll} disabled={!!busy} className="btn-primary flex min-h-13 items-center justify-center gap-2 disabled:opacity-70">
+            <button onClick={() => run('print')} disabled={!!busy} className="btn-primary flex min-h-13 items-center justify-center gap-2 disabled:opacity-70">
               <Icon name="print" size={18} color="#fff" />
-              {busy || `اطبع الكل (${total} ${total === 1 ? 'صفحة' : 'صفحة'})`}
+              {busy || `اطبع الكل (${total} صفحة)`}
             </button>
-            <p className="text-xs leading-relaxed text-muted">ورق A4، والترقيم يمشي على كل الملف. لحفظه PDF اختر «حفظ كـ PDF» بنافذة الطباعة.</p>
+            <button onClick={() => run('pdf')} disabled={!!busy} className="btn-glass flex min-h-12 items-center justify-center gap-2 disabled:opacity-60">
+              <Icon name="download" size={18} color="#A5B4FC" /> احفظ PDF
+            </button>
+            <p className="text-xs leading-relaxed text-muted">ورق A4، والترقيم يمشي على كل الملف. الصفحات تنطبع مثل المعاينة بالضبط.</p>
             {confirmClear ? (
               <div className="flex gap-2">
                 <button className="btn-glass flex-1 text-sm text-[#FCA5A5]" onClick={() => { void clearBasket(db); setConfirmClear(false); }}>نعم، امسح القائمة</button>

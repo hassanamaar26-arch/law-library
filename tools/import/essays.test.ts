@@ -32,6 +32,11 @@ describe('essay source check', () => {
     [{ key: 'e1', type: 'blank', prompt: 'املأ', text: 'الإثبات القضائي هو إقامة الدليل', blanks: ['إقامة'], quotes: ['الإثبات القضائي هو إقامة الدليل أمام القضاء'] }, /one ____ per word/],
   ])('rejects %#', (item, msg) => expect(() => run([item])).toThrow(msg));
 
+  it('accepts a comparison (قارن بين) grounded like the others', () => {
+    const r = run([{ key: 'e1', type: 'compare', prompt: 'قارن بين الإثبات القضائي وطرق الإثبات.', answer: 'الإثبات القضائي: إقامة الدليل أمام القضاء.\nطرق الإثبات: الكتابة، والشهادة، والإقرار، واليمين.', quotes: ['الإثبات القضائي هو إقامة الدليل أمام القضاء', 'وطرق الإثبات هي: الكتابة، والشهادة، والإقرار، واليمين'] }]);
+    expect(r[0]!.type).toBe('compare');
+  });
+
   it('rejects duplicate keys and unknown lessons', () => {
     expect(() => run([ok, ok])).toThrow(/unique/);
     expect(() => checkEssays({ subject: 's', lessons: { 9: [ok] } }, [lesson], 's')).toThrow(/does not exist/);

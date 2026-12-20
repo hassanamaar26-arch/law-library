@@ -110,7 +110,7 @@ export function itemChunks(kind: PrintKind, d: SubjectData, from: number, to: nu
   }
 }
 
-const ESSAY_ORDER: [EssayType, string][] = [['def', 'التعاريف'], ['enum', 'التعدادات'], ['explain', 'التوضيح'], ['discuss', 'التكلّم'], ['blank', 'ملء الفراغات']];
+const ESSAY_ORDER: [EssayType, string][] = [['def', 'التعاريف'], ['enum', 'التعدادات'], ['explain', 'التوضيح'], ['compare', 'المقارنات'], ['discuss', 'التكلّم'], ['blank', 'ملء الفراغات']];
 
 /** An exam sheet: essay questions grouped by type, numbered across the sheet; model answers optional. */
 export function essaySheet(list: Essay[], answers: boolean): string {

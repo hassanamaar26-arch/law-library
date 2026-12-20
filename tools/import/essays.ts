@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { normalize, tokens } from '../../src/lib/arabic';
 import type { Essay, EssayType, Lesson } from './schema';
 
-export const ESSAY_TYPES: EssayType[] = ['def', 'enum', 'explain', 'discuss', 'blank'];
+export const ESSAY_TYPES: EssayType[] = ['def', 'enum', 'explain', 'compare', 'discuss', 'blank'];
 
 interface SourceItem { key: string; type: EssayType; prompt: string; answer?: string; points?: string[]; text?: string; blanks?: string[]; quotes: string[] }
 interface SourceFile { subject: string; lessons: Record<string, SourceItem[]> }

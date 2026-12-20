@@ -3,8 +3,8 @@
 import { stem, normalize, tokens } from '../../lib/arabic';
 import type { Essay, EssayType } from '../../data/content';
 
-export const TYPE_LABEL: Record<EssayType, string> = { def: 'عرّف', enum: 'عدّد', explain: 'وضّح', discuss: 'تكلّم عن', blank: 'املأ الفراغ' };
-export const TYPE_NAME: Record<EssayType, string> = { def: 'التعاريف', enum: 'التعدادات', explain: 'التوضيح', discuss: 'التكلّم', blank: 'ملء الفراغات' };
+export const TYPE_LABEL: Record<EssayType, string> = { def: 'عرّف', enum: 'عدّد', explain: 'وضّح', compare: 'قارن بين', discuss: 'تكلّم عن', blank: 'املأ الفراغ' };
+export const TYPE_NAME: Record<EssayType, string> = { def: 'التعاريف', enum: 'التعدادات', explain: 'التوضيح', compare: 'المقارنات', discuss: 'التكلّم', blank: 'ملء الفراغات' };
 
 /** Words too common to tell two points apart. */
 const COMMON = new Set(tokens('ان أن لا ما من في على الى إلى عن او أو مع هو هي كل بعض غير التي الذي يكون تكون كان'));

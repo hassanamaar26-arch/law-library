@@ -10,7 +10,7 @@ import { LockedLesson } from '../reader/LessonReader';
 import { EssayRunner } from './EssayRunner';
 import { isEssayId, TYPE_NAME } from './check';
 
-const TYPES: EssayType[] = ['def', 'enum', 'explain', 'discuss', 'blank'];
+const TYPES: EssayType[] = ['def', 'enum', 'explain', 'compare', 'discuss', 'blank'];
 const lessonLink = (e: Essay) => `/s/${e.id.split(':')[0]}/l/${e.lesson}`;
 const Loading = () => <main className="flex min-h-dvh items-center justify-center text-muted">جارٍ التحميل…</main>;
 
@@ -53,7 +53,7 @@ export function SubjectEssays() {
           <div className="glass rounded-[22px] p-5 text-sm leading-relaxed text-text-2">أسئلة هذي المادة المقالية بعدها تنكتب. موجودة هسه بـ: {SUBJECTS.filter((x) => x.counts.essays).map((x) => x.short).join('، ') || '—'}.</div>
         ) : (
           <>
-            <p className="text-[13px] leading-relaxed text-text-2">مثل الامتحان: تعاريف، تعدادات، توضيح، تكلّم، وملء فراغات. كل جواب نموذجي مأخوذ من نص الدرس.</p>
+            <p className="text-[13px] leading-relaxed text-text-2">مثل الامتحان: تعاريف، تعدادات، توضيح، مقارنات، تكلّم، وملء فراغات. كل جواب نموذجي مأخوذ من نص الدرس.</p>
             <fieldset className="flex flex-col gap-2">
               <legend className="mb-1.5 text-sm font-semibold">الأنواع</legend>
               <div className="flex flex-wrap gap-2">

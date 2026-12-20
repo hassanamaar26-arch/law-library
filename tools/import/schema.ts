@@ -39,7 +39,7 @@ export interface Question {
 }
 
 /** Essay-style question types of the written exam (Dec 2026): تعريف، تعداد، توضيح، تكلّم، ملء فراغ. */
-export type EssayType = 'def' | 'enum' | 'explain' | 'discuss' | 'blank';
+export type EssayType = 'def' | 'enum' | 'explain' | 'compare' | 'discuss' | 'blank';
 export interface Essay {
   id: string; // subject:lesson:key — key is fixed in the source, never reused
   lesson: number;

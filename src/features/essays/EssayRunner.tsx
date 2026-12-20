@@ -105,7 +105,7 @@ export function EssayRunner({ essays, title, backTo, mode = 'essay', lessonLink 
 
       {e!.type !== 'blank' && (
         <label className="flex flex-col gap-1.5">
-          <span className="text-xs text-muted">{e!.type === 'enum' ? 'اكتب النقاط، كل نقطة بسطر — حتى يصحّحها التطبيق (اختياري)' : 'اكتب جوابك (اختياري) — أو جاوب بذهنك واكشف'}</span>
+          <span className="text-xs text-muted">{e!.type === 'enum' ? 'اكتب النقاط، كل نقطة بسطر — حتى يصحّحها التطبيق (اختياري)' : e!.type === 'compare' ? 'اكتب أوجه المقارنة (اختياري) — أو جاوب بذهنك واكشف' : 'اكتب جوابك (اختياري) — أو جاوب بذهنك واكشف'}</span>
           <textarea value={typed} onChange={(ev) => setTyped(ev.target.value)} disabled={shown} rows={e!.type === 'enum' ? 5 : 4} dir="rtl"
             className="w-full rounded-2xl border border-white/12 bg-white/5 p-3 font-serif text-[16px] leading-loose outline-none focus:border-indigo disabled:opacity-80" />
         </label>

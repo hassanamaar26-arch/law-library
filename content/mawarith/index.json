@@ -21,7 +21,7 @@
   ],
   "cards": 36,
   "questions": 17,
-  "essays": 0
+  "essays": 8
  },
  {
   "id": "mawarith:2",
@@ -41,7 +41,7 @@
   ],
   "cards": 47,
   "questions": 45,
-  "essays": 0
+  "essays": 8
  },
  {
   "id": "mawarith:3",
@@ -62,7 +62,7 @@
   ],
   "cards": 62,
   "questions": 51,
-  "essays": 0
+  "essays": 9
  },
  {
   "id": "mawarith:4",
@@ -85,7 +85,7 @@
   ],
   "cards": 29,
   "questions": 32,
-  "essays": 0
+  "essays": 7
  },
  {
   "id": "mawarith:5",
@@ -106,7 +106,7 @@
   ],
   "cards": 36,
   "questions": 18,
-  "essays": 0
+  "essays": 7
  },
  {
   "id": "mawarith:6",
@@ -126,7 +126,7 @@
   ],
   "cards": 30,
   "questions": 30,
-  "essays": 0
+  "essays": 5
  },
  {
   "id": "mawarith:7",
@@ -146,7 +146,7 @@
   ],
   "cards": 26,
   "questions": 25,
-  "essays": 0
+  "essays": 4
  },
  {
   "id": "mawarith:8",
@@ -168,7 +168,7 @@
   ],
   "cards": 37,
   "questions": 31,
-  "essays": 0
+  "essays": 7
  },
  {
   "id": "mawarith:9",
@@ -187,7 +187,7 @@
   ],
   "cards": 19,
   "questions": 18,
-  "essays": 0
+  "essays": 4
  },
  {
   "id": "mawarith:10",
@@ -208,7 +208,7 @@
   ],
   "cards": 36,
   "questions": 34,
-  "essays": 0
+  "essays": 7
  },
  {
   "id": "mawarith:11",
@@ -227,7 +227,7 @@
   ],
   "cards": 31,
   "questions": 24,
-  "essays": 0
+  "essays": 6
  },
  {
   "id": "mawarith:12",
@@ -246,7 +246,7 @@
   ],
   "cards": 32,
   "questions": 33,
-  "essays": 0
+  "essays": 4
  },
  {
   "id": "mawarith:13",
@@ -267,7 +267,7 @@
   ],
   "cards": 41,
   "questions": 50,
-  "essays": 0
+  "essays": 5
  },
  {
   "id": "mawarith:14",
@@ -287,7 +287,7 @@
   ],
   "cards": 24,
   "questions": 22,
-  "essays": 0
+  "essays": 5
  },
  {
   "id": "mawarith:15",
@@ -308,7 +308,7 @@
   ],
   "cards": 46,
   "questions": 37,
-  "essays": 0
+  "essays": 5
  },
  {
   "id": "mawarith:16",
@@ -329,7 +329,7 @@
   ],
   "cards": 19,
   "questions": 24,
-  "essays": 0
+  "essays": 4
  },
  {
   "id": "mawarith:17",
@@ -349,7 +349,7 @@
   ],
   "cards": 36,
   "questions": 33,
-  "essays": 0
+  "essays": 6
  },
  {
   "id": "mawarith:18",
@@ -368,7 +368,7 @@
   ],
   "cards": 7,
   "questions": 8,
-  "essays": 0
+  "essays": 3
  },
  {
   "id": "mawarith:19",
@@ -389,7 +389,7 @@
   ],
   "cards": 18,
   "questions": 17,
-  "essays": 0
+  "essays": 3
  },
  {
   "id": "mawarith:20",
@@ -410,6 +410,6 @@
   ],
   "cards": 13,
   "questions": 23,
-  "essays": 0
+  "essays": 3
  }
 ]

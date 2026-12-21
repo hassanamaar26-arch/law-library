@@ -26,7 +26,7 @@
   ],
   "cards": 6,
   "questions": 10,
-  "essays": 0
+  "essays": 10
  },
  {
   "id": "qada:2",
@@ -58,7 +58,7 @@
   ],
   "cards": 8,
   "questions": 8,
-  "essays": 0
+  "essays": 10
  },
  {
   "id": "qada:3",
@@ -84,7 +84,7 @@
   ],
   "cards": 7,
   "questions": 9,
-  "essays": 0
+  "essays": 10
  },
  {
   "id": "qada:4",
@@ -109,7 +109,7 @@
   ],
   "cards": 8,
   "questions": 8,
-  "essays": 0
+  "essays": 10
  },
  {
   "id": "qada:5",
@@ -138,7 +138,7 @@
   ],
   "cards": 4,
   "questions": 10,
-  "essays": 0
+  "essays": 9
  },
  {
   "id": "qada:6",
@@ -166,7 +166,7 @@
   ],
   "cards": 4,
   "questions": 9,
-  "essays": 0
+  "essays": 10
  },
  {
   "id": "qada:7",
@@ -194,7 +194,7 @@
   ],
   "cards": 5,
   "questions": 9,
-  "essays": 0
+  "essays": 10
  },
  {
   "id": "qada:8",
@@ -222,7 +222,7 @@
   ],
   "cards": 6,
   "questions": 9,
-  "essays": 0
+  "essays": 11
  },
  {
   "id": "qada:9",
@@ -247,7 +247,7 @@
   ],
   "cards": 10,
   "questions": 10,
-  "essays": 0
+  "essays": 11
  },
  {
   "id": "qada:10",
@@ -272,7 +272,7 @@
   ],
   "cards": 8,
   "questions": 9,
-  "essays": 0
+  "essays": 11
  },
  {
   "id": "qada:11",
@@ -299,7 +299,7 @@
   ],
   "cards": 9,
   "questions": 10,
-  "essays": 0
+  "essays": 11
  },
  {
   "id": "qada:12",
@@ -327,7 +327,7 @@
   ],
   "cards": 11,
   "questions": 10,
-  "essays": 0
+  "essays": 11
  },
  {
   "id": "qada:13",
@@ -358,7 +358,7 @@
   ],
   "cards": 8,
   "questions": 10,
-  "essays": 0
+  "essays": 10
  },
  {
   "id": "qada:14",
@@ -383,7 +383,7 @@
   ],
   "cards": 9,
   "questions": 9,
-  "essays": 0
+  "essays": 10
  },
  {
   "id": "qada:15",
@@ -410,7 +410,7 @@
   ],
   "cards": 13,
   "questions": 10,
-  "essays": 0
+  "essays": 11
  },
  {
   "id": "qada:16",
@@ -439,7 +439,7 @@
   ],
   "cards": 13,
   "questions": 9,
-  "essays": 0
+  "essays": 11
  },
  {
   "id": "qada:17",
@@ -465,7 +465,7 @@
   ],
   "cards": 9,
   "questions": 9,
-  "essays": 0
+  "essays": 10
  },
  {
   "id": "qada:18",
@@ -487,7 +487,7 @@
   ],
   "cards": 11,
   "questions": 10,
-  "essays": 0
+  "essays": 11
  },
  {
   "id": "qada:19",
@@ -516,7 +516,7 @@
   ],
   "cards": 16,
   "questions": 10,
-  "essays": 0
+  "essays": 11
  },
  {
   "id": "qada:20",
@@ -539,7 +539,7 @@
   ],
   "cards": 10,
   "questions": 9,
-  "essays": 0
+  "essays": 11
  },
  {
   "id": "qada:21",
@@ -563,7 +563,7 @@
   ],
   "cards": 11,
   "questions": 9,
-  "essays": 0
+  "essays": 11
  },
  {
   "id": "qada:22",
@@ -588,7 +588,7 @@
   ],
   "cards": 6,
   "questions": 9,
-  "essays": 0
+  "essays": 9
  },
  {
   "id": "qada:23",
@@ -613,7 +613,7 @@
   ],
   "cards": 4,
   "questions": 9,
-  "essays": 0
+  "essays": 9
  },
  {
   "id": "qada:24",
@@ -637,7 +637,7 @@
   ],
   "cards": 9,
   "questions": 8,
-  "essays": 0
+  "essays": 11
  },
  {
   "id": "qada:25",
@@ -666,7 +666,7 @@
   ],
   "cards": 6,
   "questions": 9,
-  "essays": 0
+  "essays": 10
  },
  {
   "id": "qada:26",
@@ -688,7 +688,7 @@
   ],
   "cards": 7,
   "questions": 9,
-  "essays": 0
+  "essays": 11
  },
  {
   "id": "qada:27",
@@ -715,7 +715,7 @@
   ],
   "cards": 10,
   "questions": 9,
-  "essays": 0
+  "essays": 11
  },
  {
   "id": "qada:28",
@@ -742,7 +742,7 @@
   ],
   "cards": 8,
   "questions": 9,
-  "essays": 0
+  "essays": 12
  },
  {
   "id": "qada:29",
@@ -771,7 +771,7 @@
   ],
   "cards": 9,
   "questions": 10,
-  "essays": 0
+  "essays": 15
  },
  {
   "id": "qada:30",
@@ -800,7 +800,7 @@
   ],
   "cards": 12,
   "questions": 10,
-  "essays": 0
+  "essays": 15
  },
  {
   "id": "qada:31",
@@ -830,7 +830,7 @@
   ],
   "cards": 14,
   "questions": 10,
-  "essays": 0
+  "essays": 13
  },
  {
   "id": "qada:32",
@@ -851,7 +851,7 @@
   ],
   "cards": 9,
   "questions": 9,
-  "essays": 0
+  "essays": 9
  },
  {
   "id": "qada:33",
@@ -876,7 +876,7 @@
   ],
   "cards": 10,
   "questions": 9,
-  "essays": 0
+  "essays": 9
  },
  {
   "id": "qada:34",
@@ -901,7 +901,7 @@
   ],
   "cards": 11,
   "questions": 10,
-  "essays": 0
+  "essays": 11
  },
  {
   "id": "qada:35",
@@ -923,7 +923,7 @@
   ],
   "cards": 8,
   "questions": 10,
-  "essays": 0
+  "essays": 9
  },
  {
   "id": "qada:36",

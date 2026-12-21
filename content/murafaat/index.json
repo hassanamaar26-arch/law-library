@@ -24,7 +24,7 @@
   ],
   "cards": 10,
   "questions": 10,
-  "essays": 0
+  "essays": 12
  },
  {
   "id": "murafaat:2",
@@ -47,7 +47,7 @@
   ],
   "cards": 7,
   "questions": 10,
-  "essays": 0
+  "essays": 9
  },
  {
   "id": "murafaat:3",
@@ -72,7 +72,7 @@
   ],
   "cards": 11,
   "questions": 10,
-  "essays": 0
+  "essays": 10
  },
  {
   "id": "murafaat:4",
@@ -95,7 +95,7 @@
   ],
   "cards": 11,
   "questions": 10,
-  "essays": 0
+  "essays": 10
  },
  {
   "id": "murafaat:5",
@@ -126,7 +126,7 @@
   ],
   "cards": 16,
   "questions": 11,
-  "essays": 0
+  "essays": 11
  },
  {
   "id": "murafaat:6",
@@ -150,7 +150,7 @@
   ],
   "cards": 9,
   "questions": 10,
-  "essays": 0
+  "essays": 10
  },
  {
   "id": "murafaat:7",
@@ -175,7 +175,7 @@
   ],
   "cards": 14,
   "questions": 12,
-  "essays": 0
+  "essays": 11
  },
  {
   "id": "murafaat:8",
@@ -199,7 +199,7 @@
   ],
   "cards": 9,
   "questions": 12,
-  "essays": 0
+  "essays": 12
  },
  {
   "id": "murafaat:9",
@@ -223,7 +223,7 @@
   ],
   "cards": 7,
   "questions": 12,
-  "essays": 0
+  "essays": 11
  },
  {
   "id": "murafaat:10",
@@ -245,7 +245,7 @@
   ],
   "cards": 6,
   "questions": 12,
-  "essays": 0
+  "essays": 10
  },
  {
   "id": "murafaat:11",
@@ -269,7 +269,7 @@
   ],
   "cards": 8,
   "questions": 12,
-  "essays": 0
+  "essays": 12
  },
  {
   "id": "murafaat:12",
@@ -294,7 +294,7 @@
   ],
   "cards": 8,
   "questions": 12,
-  "essays": 0
+  "essays": 10
  },
  {
   "id": "murafaat:13",
@@ -317,7 +317,7 @@
   ],
   "cards": 8,
   "questions": 10,
-  "essays": 0
+  "essays": 10
  },
  {
   "id": "murafaat:14",
@@ -339,7 +339,7 @@
   ],
   "cards": 8,
   "questions": 11,
-  "essays": 0
+  "essays": 11
  },
  {
   "id": "murafaat:15",
@@ -362,7 +362,7 @@
   ],
   "cards": 8,
   "questions": 10,
-  "essays": 0
+  "essays": 10
  },
  {
   "id": "murafaat:16",
@@ -387,7 +387,7 @@
   ],
   "cards": 13,
   "questions": 12,
-  "essays": 0
+  "essays": 12
  },
  {
   "id": "murafaat:17",
@@ -410,7 +410,7 @@
   ],
   "cards": 12,
   "questions": 11,
-  "essays": 0
+  "essays": 11
  },
  {
   "id": "murafaat:18",
@@ -433,7 +433,7 @@
   ],
   "cards": 10,
   "questions": 11,
-  "essays": 0
+  "essays": 9
  },
  {
   "id": "murafaat:19",
@@ -455,7 +455,7 @@
   ],
   "cards": 11,
   "questions": 10,
-  "essays": 0
+  "essays": 8
  },
  {
   "id": "murafaat:20",
@@ -479,7 +479,7 @@
   ],
   "cards": 9,
   "questions": 11,
-  "essays": 0
+  "essays": 9
  },
  {
   "id": "murafaat:21",
@@ -502,7 +502,7 @@
   ],
   "cards": 10,
   "questions": 10,
-  "essays": 0
+  "essays": 10
  },
  {
   "id": "murafaat:22",
@@ -527,7 +527,7 @@
   ],
   "cards": 9,
   "questions": 10,
-  "essays": 0
+  "essays": 11
  },
  {
   "id": "murafaat:23",
@@ -551,7 +551,7 @@
   ],
   "cards": 13,
   "questions": 11,
-  "essays": 0
+  "essays": 9
  },
  {
   "id": "murafaat:24",
@@ -574,7 +574,7 @@
   ],
   "cards": 11,
   "questions": 11,
-  "essays": 0
+  "essays": 12
  },
  {
   "id": "murafaat:25",
@@ -596,7 +596,7 @@
   ],
   "cards": 13,
   "questions": 11,
-  "essays": 0
+  "essays": 12
  },
  {
   "id": "murafaat:26",
@@ -619,7 +619,7 @@
   ],
   "cards": 8,
   "questions": 10,
-  "essays": 0
+  "essays": 7
  },
  {
   "id": "murafaat:27",
@@ -644,7 +644,7 @@
   ],
   "cards": 10,
   "questions": 10,
-  "essays": 0
+  "essays": 9
  },
  {
   "id": "murafaat:28",
@@ -671,7 +671,7 @@
   ],
   "cards": 17,
   "questions": 12,
-  "essays": 0
+  "essays": 13
  },
  {
   "id": "murafaat:29",
@@ -694,7 +694,7 @@
   ],
   "cards": 12,
   "questions": 12,
-  "essays": 0
+  "essays": 9
  },
  {
   "id": "murafaat:30",
@@ -718,7 +718,7 @@
   ],
   "cards": 8,
   "questions": 10,
-  "essays": 0
+  "essays": 9
  },
  {
   "id": "murafaat:31",
@@ -743,7 +743,7 @@
   ],
   "cards": 11,
   "questions": 10,
-  "essays": 0
+  "essays": 7
  },
  {
   "id": "murafaat:32",
@@ -769,7 +769,7 @@
   ],
   "cards": 15,
   "questions": 11,
-  "essays": 0
+  "essays": 8
  },
  {
   "id": "murafaat:33",
@@ -793,7 +793,7 @@
   ],
   "cards": 15,
   "questions": 11,
-  "essays": 0
+  "essays": 8
  },
  {
   "id": "murafaat:34",
@@ -816,7 +816,7 @@
   ],
   "cards": 15,
   "questions": 10,
-  "essays": 0
+  "essays": 8
  },
  {
   "id": "murafaat:35",
@@ -839,7 +839,7 @@
   ],
   "cards": 10,
   "questions": 10,
-  "essays": 0
+  "essays": 7
  },
  {
   "id": "murafaat:36",
@@ -862,7 +862,7 @@
   ],
   "cards": 16,
   "questions": 10,
-  "essays": 0
+  "essays": 9
  },
  {
   "id": "murafaat:37",
@@ -884,7 +884,7 @@
   ],
   "cards": 11,
   "questions": 11,
-  "essays": 0
+  "essays": 8
  },
  {
   "id": "murafaat:38",
@@ -910,7 +910,7 @@
   ],
   "cards": 13,
   "questions": 11,
-  "essays": 0
+  "essays": 9
  },
  {
   "id": "murafaat:39",
@@ -936,7 +936,7 @@
   ],
   "cards": 12,
   "questions": 11,
-  "essays": 0
+  "essays": 10
  },
  {
   "id": "murafaat:40",
@@ -961,7 +961,7 @@
   ],
   "cards": 17,
   "questions": 12,
-  "essays": 0
+  "essays": 12
  },
  {
   "id": "murafaat:41",
@@ -986,7 +986,7 @@
   ],
   "cards": 13,
   "questions": 11,
-  "essays": 0
+  "essays": 6
  },
  {
   "id": "murafaat:42",
@@ -1012,6 +1012,6 @@
   ],
   "cards": 9,
   "questions": 11,
-  "essays": 0
+  "essays": 8
  }
 ]

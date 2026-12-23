@@ -16,11 +16,11 @@ export function summaryHtml(s: LessonSummary, parts: readonly SummaryPart[] = SU
   for (const [k, title] of SUMMARY_PARTS) {
     if (!parts.includes(k)) continue;
     let body = '';
-    if (k === 'defs' && s.defs.length) body = `<dl class="sm-defs">${s.defs.map((d) => `${d.term ? `<dt>${esc(d.term)}</dt>` : ''}<dd>${para(d.html)}</dd>`).join('')}</dl>`;
+    if (k === 'defs' && s.defs.length) body = s.defs.map((d) => `<div class="sm-def">${d.term ? `<div class="sm-term">${esc(d.term)}</div>` : ''}${para(d.html)}</div>`).join('');
     if (k === 'nums' && s.nums.length) body = `<ul class="sm-nums">${s.nums.map((n) => `<li>${n.replace(/^<p>|<\/p>$/g, '')}</li>`).join('')}</ul>`;
-    if (k === 'tables' && s.tables.length) body = s.tables.map((t) => `${t.title ? `<h4>${esc(t.title)}</h4>` : ''}${t.html}`).join('');
-    if (k === 'traps' && s.traps.length) body = s.traps.map((t) => `<div class="box trap">${para(t)}</div>`).join('');
-    if (body) out.push(`<h3 class="sm-part">${title}</h3>${body}`);
+    if (k === 'tables' && s.tables.length) body = s.tables.map((t) => `<div class="sm-tab">${t.title ? `<h4>${esc(t.title)}</h4>` : ''}${t.html}</div>`).join('');
+    if (k === 'traps' && s.traps.length) body = s.traps.map((t) => `<div class="sm-trap">${para(t)}</div>`).join('');
+    if (body) out.push(`<div class="sm-sec s-${k}"><h3 class="sm-part">${title}</h3>${body}</div>`);
   }
   return out.join('');
 }

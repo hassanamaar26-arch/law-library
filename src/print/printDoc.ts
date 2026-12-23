@@ -84,11 +84,40 @@ ${page}.pl-doc { font-family: 'Amiri', Roboto, 'Segoe UI', Arial, sans-serif; fo
 .pl-doc .pq .ans { font-size: 10.5pt; color: #333; margin-top: 2pt; }
 .pl-doc .pc { break-inside: avoid; border: 0.75pt solid #999; border-radius: 4pt; padding: 6pt 9pt; margin: 0 0 8pt; }
 .pl-doc .pc b { display: block; margin-bottom: 2pt; }
-.pl-doc .sm-part { font-size: 12.5pt; color: #1E1B4B; border-bottom: 0.75pt solid #C7CAD9; padding-bottom: 2pt; margin: 10pt 0 5pt; }
-.pl-doc .sm-defs dt { font-weight: 700; margin-top: 5pt; break-after: avoid; }
-.pl-doc .sm-defs dd { margin: 0 0 3pt; }
-.pl-doc .sm-defs dd p, .pl-doc .sm-nums li { margin: 0 0 2pt; }
-.pl-doc .sm h4 { font-size: 11.5pt; margin: 8pt 0 2pt; break-after: avoid; }
+.smx, .pg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.pl-doc .smx { --navy: #1E1B4B; }
+.pl-doc .smx .s-defs { --c: #4338CA; --bg: #F3F4FF; --ln: #C9CCF5; }
+.pl-doc .smx .s-nums { --c: #0F766E; --bg: #EDFAF6; --ln: #B5E3D8; }
+.pl-doc .smx .s-tables { --c: #6D28D9; --bg: #F6F1FF; --ln: #DCCFF5; }
+.pl-doc .smx .s-traps { --c: #B45309; --bg: #FFF6E8; --ln: #F2CF96; }
+.pl-doc .smx h1.smx-cover { display: block; margin: 0 0 1em; padding: 0.9em 1.1em 0.8em; border-radius: 8pt; background: #1E1B4B; background-image: linear-gradient(135deg, #1E1B4B 0%, #3730A3 100%); color: #fff; font-size: 1.55em; line-height: 1.35; }
+.pl-doc .smx .smx-cover .k { display: block; font-size: 0.42em; font-weight: 700; color: #FCD34D; letter-spacing: 0.04em; }
+.pl-doc .smx .smx-cover .t { display: block; font-weight: 700; }
+.pl-doc .smx .smx-cover .lg { display: flex; flex-wrap: wrap; gap: 0.4em 1em; margin-top: 0.45em; font-size: 0.4em; font-weight: 400; color: #E0E7FF; }
+.pl-doc .smx .smx-cover .lg i { font-style: normal; display: inline-flex; align-items: center; gap: 0.35em; }
+.pl-doc .smx .smx-cover .lg i::before { content: ''; width: 0.8em; height: 0.8em; border-radius: 2pt; background: var(--d); }
+.pl-doc .smx .c-defs { --d: #A5B4FC; } .pl-doc .smx .c-nums { --d: #5EEAD4; } .pl-doc .smx .c-tables { --d: #C4B5FD; } .pl-doc .smx .c-traps { --d: #FCD34D; }
+.pl-doc .smx h2.smx-head { display: flex; align-items: baseline; gap: 0.55em; margin: 1.15em 0 0.45em; padding: 0.4em 0.75em; border-radius: 6pt; background: #EEF0FB; border-right: 4pt solid var(--navy); color: var(--navy); font-size: 1.12em; line-height: 1.4; break-after: avoid; }
+.pl-doc .smx h2.smx-head:first-of-type { margin-top: 0; }
+.pl-doc .smx .smx-head .k { flex: none; background: var(--navy); color: #fff; font-size: 0.62em; font-weight: 700; padding: 0.1em 0.75em; border-radius: 1em; }
+.pl-doc .smx .smx-head .t { font-weight: 700; }
+.pl-doc .smx h3.sm-part { display: flex; align-items: center; gap: 0.45em; margin: 0.7em 0 0.35em; color: var(--c); font-size: 0.95em; font-weight: 700; break-after: avoid; }
+.pl-doc .smx h3.sm-part::before { content: ''; flex: none; width: 0.55em; height: 0.55em; background: var(--c); transform: rotate(45deg); }
+.pl-doc .smx h3.sm-part::after { content: ''; flex: 1; height: 0.75pt; background: var(--ln); }
+.pl-doc .smx .sm-def { break-inside: avoid; background: var(--bg); border-right: 2.5pt solid var(--c); border-radius: 4pt; padding: 0.3em 0.7em; margin: 0 0 0.35em; }
+.pl-doc .smx .sm-term { color: var(--c); font-weight: 700; font-size: 0.92em; }
+.pl-doc .smx .sm-def p, .pl-doc .smx .sm-trap p { margin: 0 0 0.15em; }
+.pl-doc .smx .sm-def blockquote { margin: 0; padding: 0; border: 0; }
+.pl-doc .smx ul.sm-nums { list-style: none; margin: 0 0 0.3em; padding: 0; }
+.pl-doc .smx .sm-nums li { position: relative; margin: 0; padding: 0.18em 1.1em 0.18em 0; border-bottom: 0.5pt dashed var(--ln); }
+.pl-doc .smx .sm-nums li:last-child { border-bottom: 0; }
+.pl-doc .smx .sm-nums li::before { content: ''; position: absolute; right: 0.15em; top: 0.72em; width: 0.45em; height: 0.45em; border-radius: 50%; background: var(--c); }
+.pl-doc .smx .sm-tab h4 { margin: 0.45em 0 0.2em; color: var(--c); font-size: 0.9em; break-after: avoid; }
+.pl-doc .smx .sm-tab table { margin: 0 0 0.45em; border: 0.75pt solid var(--ln); }
+.pl-doc .smx .sm-tab th { background: var(--c); color: #fff; border-color: var(--c); }
+.pl-doc .smx .sm-tab td { border-color: var(--ln); }
+.pl-doc .smx .sm-tab tbody tr:nth-child(even) td { background: var(--bg); }
+.pl-doc .smx .sm-trap { break-inside: avoid; background: var(--bg); border: 0.75pt solid var(--ln); border-right: 2.5pt solid var(--c); border-radius: 4pt; padding: 0.3em 0.7em; margin: 0 0 0.35em; }
 .pl-doc .masala-print table { width: auto; min-width: 60%; }
 .pl-doc .masala-print figcaption { font-weight: 700; margin-bottom: 4pt; }
 `;

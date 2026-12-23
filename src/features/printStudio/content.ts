@@ -102,11 +102,14 @@ export function itemChunks(kind: PrintKind, d: SubjectData, from: number, to: nu
     case 'text':
       return lessons.map((l) => `<h1 class="pl-title">${esc(l.num)}: ${esc(l.title)}</h1>${l.meta ? `<p class="pl-meta">${esc(l.meta)}</p>` : ''}${masalaPrintHtml(stripBoxes(l.html, omit))}`);
     case 'summary': {
-      const parts = lessons.flatMap((l) => {
+      const have = lessons.flatMap((l) => {
         const sm = d.summary?.find((x) => x.lesson === l.n);
-        return sm && summaryCount(sm) ? [`${sec(l, 'ملخص')}<div class="sm">${summaryHtml(sm)}</div>`] : [];
+        return sm && summaryCount(sm) ? [{ l, sm }] : [];
       });
-      return parts.length ? [parts.join('')] : [];
+      if (!have.length) return [];
+      const span = have.length === 1 ? esc(have[0]!.l.num) : `${esc(have[0]!.l.num)} – ${esc(have[have.length - 1]!.l.num)}`;
+      const cover = `<h1 class="smx-cover"><span class="k">ملخص ليلة الامتحان</span><span class="t">${span}</span><span class="lg"><i class="c-defs">التعاريف</i><i class="c-nums">المدد والأرقام</i><i class="c-tables">المقارنات</i><i class="c-traps">الفخاخ</i></span></h1>`;
+      return [`<div class="smx">${cover}${have.map(({ l, sm }) => `<h2 class="smx-head"><span class="k">ملخص ${esc(l.num)}</span><span class="t">${esc(l.title)}</span></h2><div class="sm">${summaryHtml(sm)}</div>`).join('')}</div>`];
     }
     case 'questions':
     case 'answers': {

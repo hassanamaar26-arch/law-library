@@ -117,7 +117,8 @@ describe('print list content', () => {
     const [c] = itemChunks('summary', { ...d, summary: [sm(1), { lesson: 2, defs: [], nums: [], tables: [], traps: [] }, sm(3)] }, 1, 2);
     expect(c).toContain('ملخص الدرس 1');
     expect(c).not.toContain('الدرس 2');
-    expect(c).toContain('<dt>تعريف</dt>');
+    expect(c).toContain('<div class="sm-term">تعريف</div>');
+    expect(c).toContain('smx-cover');
     expect(c).toContain('المدد والأرقام');
     expect(c).not.toContain('جداول المقارنة');
     expect(itemChunks('summary', { ...d, summary: [] }, 1, 3)).toEqual([]);

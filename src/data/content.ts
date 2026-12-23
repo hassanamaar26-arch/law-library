@@ -18,6 +18,7 @@ const glob = {
   cards: import.meta.glob('../../content/*/cards.json', { import: 'default' }) as Record<string, Loader>,
   extras: import.meta.glob('../../content/*/extras.json', { import: 'default' }) as Record<string, Loader>,
   essays: import.meta.glob('../../content/*/essays.json', { import: 'default' }) as Record<string, Loader>,
+  summary: import.meta.glob('../../content/*/summary.json', { import: 'default' }) as Record<string, Loader>,
 };
 const cache = new Map<string, Promise<unknown>>();
 
@@ -38,6 +39,7 @@ export const loadLessons = (id: string) => load<Lesson[]>('lessons', id);
 export const loadQuestions = (id: string) => load<Question[]>('questions', id);
 export const loadCards = (id: string) => load<Card[]>('cards', id);
 export const loadEssays = (id: string) => load<Essay[]>('essays', id);
+export const loadSummary = (id: string) => load<import('../../tools/import/summary').LessonSummary[]>('summary', id);
 export const loadExtras = (id: string) => load<Record<string, unknown>>('extras', id);
 
 export interface FaslGroup { fasl: string; lessons: LessonInfo[] }

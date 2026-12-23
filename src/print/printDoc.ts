@@ -84,6 +84,11 @@ ${page}.pl-doc { font-family: 'Amiri', Roboto, 'Segoe UI', Arial, sans-serif; fo
 .pl-doc .pq .ans { font-size: 10.5pt; color: #333; margin-top: 2pt; }
 .pl-doc .pc { break-inside: avoid; border: 0.75pt solid #999; border-radius: 4pt; padding: 6pt 9pt; margin: 0 0 8pt; }
 .pl-doc .pc b { display: block; margin-bottom: 2pt; }
+.pl-doc .sm-part { font-size: 12.5pt; color: #1E1B4B; border-bottom: 0.75pt solid #C7CAD9; padding-bottom: 2pt; margin: 10pt 0 5pt; }
+.pl-doc .sm-defs dt { font-weight: 700; margin-top: 5pt; break-after: avoid; }
+.pl-doc .sm-defs dd { margin: 0 0 3pt; }
+.pl-doc .sm-defs dd p, .pl-doc .sm-nums li { margin: 0 0 2pt; }
+.pl-doc .sm h4 { font-size: 11.5pt; margin: 8pt 0 2pt; break-after: avoid; }
 .pl-doc .masala-print table { width: auto; min-width: 60%; }
 .pl-doc .masala-print figcaption { font-weight: 700; margin-bottom: 4pt; }
 `;

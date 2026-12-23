@@ -1,0 +1,570 @@
+[
+ {
+  "lesson": 1,
+  "defs": [],
+  "nums": [],
+  "tables": [],
+  "traps": []
+ },
+ {
+  "lesson": 2,
+  "defs": [
+   {
+    "term": "❓ الأوراق غير متقنة، فهل هي جريمة؟",
+    "html": "<strong>نعم.</strong> هذا <strong>تقليد</strong>، والجريمة تقع <strong>سواء كان التقليد متقناً أم لا</strong>."
+   }
+  ],
+  "nums": [],
+  "tables": [],
+  "traps": [
+   "<p>⚠️ <strong>فخ امتحاني:</strong> <strong>التزييف</strong> يقع على <strong>المعدنية فقط</strong> ولا يُغيّر النقوش. أما <strong>التزوير</strong> فيقع على <strong>الورقية والمعدنية</strong> ويغيّر النقوش.</p>\n<p>⭐ كل الصور <strong>أفعال إيجابية</strong>، فلا تقع <strong>بالامتناع</strong>.</p>"
+  ]
+ },
+ {
+  "lesson": 3,
+  "defs": [
+   {
+    "term": "❓ التوقيع ليس متقناً، والأب ميت. فهل هو تزوير؟",
+    "html": "<strong>نعم.</strong> وضع إمضاء <strong>لا يخصّ الفاعل</strong>، سواء كان صاحبه <strong>حياً أو متوفى أو خيالياً</strong>، ولا يُشترط الإتقان."
+   },
+   {
+    "term": "1. 🎬 الختم والجار الأمي",
+    "html": "<strong>حجي سالم</strong> رجل مسنّ لا يقرأ، يوقّع بختمه. جاره <strong>ماهر</strong> أخذ الختم من درجه <strong>دون علمه</strong>، وختم به على <strong>سند دين</strong> بمليون دينار لصالحه.\n← <strong>تزوير بوضع ختم صحيح دون رضا صاحبه.</strong> وساوى المشرّع بين <strong>التوقيع والبصمة والختم</strong>."
+   },
+   {
+    "term": "2. 🎬 \"استمارة تحديث بيانات\"",
+    "html": "<strong>ضياء</strong> قال لعمّه: \"وقّع هنا، هذه <strong>استمارة تحديث بيانات</strong> للبطاقة التموينية\". وكانت في الحقيقة <strong>عقد بيع سيارة العم</strong>.\n← <strong>تزوير بالحصول على التوقيع بالغش</strong>. التوقيع <strong>صحيح</strong> وصادر من صاحبه، لكنه <strong>لا يعلم ما الذي يوقّع عليه</strong>."
+   },
+   {
+    "term": "3. ملء الورقة الموقّعة على بياض",
+    "html": "محاسب عنده ورقة <strong>موقّعة على بياض</strong> من صاحب الشركة لاستعمالها في معاملة، فملأها بـ<strong>إقرار دين</strong> لنفسه ← <strong>تزوير</strong>.\nومن صورها <strong>نقل ختم صحيح</strong> من مكانه ولصقه على محرر آخر."
+   }
+  ],
+  "nums": [
+   "<strong>طالب</strong> غيّر درجته في <strong>كشف الدرجات</strong> من <strong>45 إلى 75</strong> ← <strong>تزوير بالتعديل</strong>.\nوشخص أضاف إلى سند دين بعد توقيعه \"<strong>مع فائدة 10% شهرياً</strong>\" ← <strong>تزوير بالإضافة</strong>.\nوشخص <strong>ألصق صورته</strong> على <strong>جواز سفر غيره</strong> ← <strong>تزوير مادي</strong>، لأن الصورة جزء مكمّل لحجية المحرر."
+  ],
+  "tables": [],
+  "traps": [
+   "<p>⚠️ <strong>التوقيع باسم شخص مشهور:</strong> طفل يوقّع على دفتره باسم <strong>لاعب كرة شهير</strong> للتسلية ← <strong>لا تزوير</strong> لانتفاء سوء النية.</p>",
+   "<p>⚠️ <strong>ليس تزويراً:</strong> شخص وقّع عقد بيع <strong>وهو يعلم أنه عقد بيع</strong>، لكنه لم يقرأ بند الثمن <strong>تكاسلاً</strong> ← <strong>غش مدني</strong> لا تزوير.</p>"
+  ]
+ },
+ {
+  "lesson": 4,
+  "defs": [
+   {
+    "term": "رابعاً: القصد",
+    "html": "<strong>عام</strong> (العلم بتغيير الحقيقة وبالضرر + الإرادة) + <strong>خاص: نية الاستعمال</strong>، بنفسه <strong>أو بغيره</strong>."
+   }
+  ],
+  "nums": [],
+  "tables": [],
+  "traps": []
+ },
+ {
+  "lesson": 5,
+  "defs": [
+   {
+    "term": "💡 لماذا يعاقب القانون على هذا؟",
+    "html": "فكّر فيها هكذا: <strong>الوظيفة ليست ملك سالم</strong>. الدولة أعطته الكرسي <strong>أمانةً</strong> ليخدم الناس <strong>مجاناً وبالدور</strong>. فلما أخذ المال:\n- <strong>باع شيئاً لا يملكه</strong> (عمل الدولة).\n- و<strong>ظلم الناس</strong> الذين ينتظرون دورهم ولا يملكون 500 ألف."
+   },
+   {
+    "term": "❓ هل هذه رشوة؟",
+    "html": "<strong>لا!</strong> وهنا أول فكرة مهمة في الفصل."
+   },
+   {
+    "term": "📌 القاعدة: الرشوة \"عقد\" يحتاج طرفين",
+    "html": "القانون العراقي يعامل الرشوة <strong>كعقد واحد</strong>: لا يكتمل إلا إذا <strong>اتفق الطرفان</strong>. وزينب <strong>رفضت</strong>، فلم ينعقد العقد."
+   },
+   {
+    "term": "❓ سالم لم يأخذ ولا دينار، فهل ارتكب جريمة؟",
+    "html": "<strong>نعم! رشوة تامة.</strong>"
+   },
+   {
+    "term": "💡 لماذا يعامل القانون الموظف بقسوة أكبر؟",
+    "html": "لأن الموظف هو <strong>حارس الوظيفة</strong>. عندما يمدّ <strong>الحارس نفسه</strong> يده، فالخيانة أخطر بكثير من شخص من الخارج يحاول الإغراء."
+   },
+   {
+    "term": "❓ المهندس لم يوقّع، ولم يأخذ السيارة، فهل هي رشوة؟",
+    "html": "<strong>نعم، رشوة تامة!</strong>"
+   }
+  ],
+  "nums": [
+   "<strong>أبو أحمد</strong> رجل من الموصل يريد <strong>إفراز أرضه</strong> في دائرة التسجيل العقاري. قالوا له: \"<strong>دورك بعد ثلاثة أشهر</strong>\"."
+  ],
+  "tables": [],
+  "traps": []
+ },
+ {
+  "lesson": 6,
+  "defs": [
+   {
+    "term": "❓ هل هذه رشوة؟",
+    "html": "<strong>لا!</strong> لأن سالم <strong>لم يعد موظفاً</strong> وقت أخذ المال."
+   },
+   {
+    "term": "🎬 والعكس: شخص قبل التعيين",
+    "html": "شاب اسمه <strong>ياسر</strong> نجح في مسابقة التعيين، <strong>ولم يصدر أمر تعيينه بعد</strong>. أخذ مالاً من مراجع \"مقدماً\"، ثم صدر أمر تعيينه بعد أسبوع.\n← <strong>لا رشوة وقت الأخذ</strong>، لأنه <strong>لم يكن موظفاً بعد</strong>."
+   },
+   {
+    "term": "المشهد الأول: الطبيب",
+    "html": "<strong>د. فراس</strong> طبيب في مستشفى حكومي. جاءه رجل مريضه يحتاج <strong>ردهة خاصة</strong>، فقال له فراس كاذباً: \"<strong>أنا مدير المستشفى</strong>، ادفع لي 200 ألف وأدخل مريضك الردهة الخاصة\"."
+   },
+   {
+    "term": "المشهد الثاني: موظف الزراعة",
+    "html": "<strong>جاسم</strong> موظف في <strong>دائرة الزراعة</strong>. قال لامرأة ابنها موقوف: \"أستطيع <strong>إخراج ابنك من السجن</strong>، ادفعي لي مليون\"."
+   },
+   {
+    "term": "⚠️ متى لا يوجد \"زعم\" أصلاً؟",
+    "html": "مواطن دخل الدائرة، <strong>فظنّ من نفسه</strong> أن موظف <strong>الاستعلامات</strong> هو المسؤول عن معاملته، فعرض عليه مالاً. قال الموظف: \"<strong>لا، هذا مو شغلي</strong>\".\n← <strong>لا زعم بالاختصاص</strong>، لأن <strong>الوهم جاء من المواطن</strong>، والموظف لم يدّعِ شيئاً، بل رفض."
+   },
+   {
+    "term": "❓ عباس لم يعد مختصاً، فهل هي رشوة؟",
+    "html": "<strong>نعم</strong>، وهذه الصورة الثالثة: <strong>الاعتقاد الخاطئ بالاختصاص</strong> (م308)."
+   }
+  ],
+  "nums": [],
+  "tables": [
+   {
+    "title": "❓ ما الفرق بين القصتين؟",
+    "html": "<div class=\"tw\"><table>\n<thead>\n<tr>\n<th></th>\n<th>د. فراس</th>\n<th>جاسم</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>وظيفته الحقيقية</strong></td>\n<td>طبيب في <strong>المستشفى نفسه</strong></td>\n<td>موظف في <strong>دائرة الزراعة</strong></td>\n</tr>\n<tr>\n<td><strong>ما ادّعاه</strong></td>\n<td>أنه مدير <strong>المستشفى</strong></td>\n<td>أنه يُخرج متهماً من <strong>السجن</strong></td>\n</tr>\n<tr>\n<td><strong>هل توجد صلة بين وظيفته وادعائه؟</strong></td>\n<td><strong>نعم</strong>، المكان نفسه والمجال نفسه</td>\n<td><strong>لا</strong>، الزراعة لا علاقة لها بالسجون</td>\n</tr>\n<tr>\n<td><strong>التكييف</strong></td>\n<td><strong>رشوة</strong> (اختصاص مزعوم، م308)</td>\n<td><strong>احتيال</strong> (م456)</td>\n</tr>\n</tbody>\n</table></div>"
+   },
+   {
+    "title": "⭐⭐ المقارنة الذهبية: صور الاختصاص الثلاث",
+    "html": "<div class=\"tw\"><table>\n<thead>\n<tr>\n<th></th>\n<th><strong>الحقيقي</strong></th>\n<th><strong>المزعوم</strong></th>\n<th><strong>الاعتقاد الخاطئ</strong></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>هل الموظف مختص فعلاً؟</strong></td>\n<td>✅ نعم</td>\n<td>❌ لا</td>\n<td>❌ لا</td>\n</tr>\n<tr>\n<td><strong>ماذا يعرف؟</strong></td>\n<td>يعرف أنه مختص</td>\n<td>يعرف أنه <strong>غير</strong> مختص <strong>ويكذب</strong></td>\n<td><strong>يظن خطأً</strong> أنه مختص</td>\n</tr>\n<tr>\n<td><strong>من القصص</strong></td>\n<td>كريم (فحص المخطط)</td>\n<td>د. فراس (ادّعى أنه المدير)</td>\n<td>عباس (لم يعلم بنقله)</td>\n</tr>\n<tr>\n<td><strong>المادة</strong></td>\n<td>307</td>\n<td>308</td>\n<td>308</td>\n</tr>\n<tr>\n<td><strong>الشرط الخاص</strong></td>\n<td>يكفي الجزئي</td>\n<td><strong>صلة</strong> بالوظيفة، وإلا فاحتيال</td>\n<td><strong>دليل</strong> + <strong>معاصرة</strong></td>\n</tr>\n</tbody>\n</table></div>"
+   }
+  ],
+  "traps": []
+ },
+ {
+  "lesson": 7,
+  "defs": [
+   {
+    "term": "❓ هل هذه رشوة؟",
+    "html": "<strong>لا</strong>، لأن أبو ليث <strong>لا يعلم</strong> أن جاره صار موظفاً مختصاً بمعاملته. الهدية كانت <strong>تهنئة حقيقية</strong>، لا <strong>مقابلاً لعمل</strong>."
+   },
+   {
+    "term": "⭐ هل يحتاج المرتشي \"نية التنفيذ\"؟",
+    "html": "<strong>لا.</strong> تذكّر المهندس في الحلقة الأولى: قبل السيارة <strong>ثم لم يوقّع</strong>. الرشوة لا تحتاج <strong>قصداً خاصاً</strong>. يكفي أن الموظف <strong>أظهر</strong> للطرف الآخر أنه سيقوم بالعمل، ولا يهم <strong>ما يُضمره في قلبه</strong>."
+   },
+   {
+    "term": "⭐ من يستفيد من الإعفاء؟",
+    "html": "<strong>الراشي والوسيط فقط</strong>، أي أبو أحمد ومهند. <strong>أما المرتشي (سالم) فلا.</strong>"
+   },
+   {
+    "term": "المشهد الأول: الذهب",
+    "html": "جاء مراجع إلى بيت موظف اسمه <strong>حازم</strong>، فلم يجده، فأعطى <strong>زوجته</strong> قطعة ذهب وقال: \"<strong>هذه حتى يمشّي معاملتي</strong>\". قبلتها الزوجة <strong>وهي تعلم</strong> سببها."
+   },
+   {
+    "term": "المشهد الثاني: المحتال",
+    "html": "شخص اسمه <strong>فادي</strong> قال لمراجع: \"<strong>المدير يريد مليون حتى يوقّع معاملتك</strong>\". أخذ المليون <strong>ووضعه في جيبه</strong>، والمدير <strong>لا يعلم شيئاً</strong>."
+   },
+   {
+    "term": "❓ ما وصف الزوجة وفادي؟",
+    "html": "كلاهما <strong>مستفيد</strong> (م312)، وعقوبته <strong>الحبس</strong> (جنحة)."
+   }
+  ],
+  "nums": [
+   "<strong>الغرامة:</strong> لا تقل عن <strong>قيمة ما أُعطي أو وُعد به</strong>، ولا تزيد على <strong>500 دينار</strong>.",
+   "<strong>🧩 مثال على المراقبة:</strong> حُكم على سالم بـ<strong>3 سنوات</strong> ← مراقبة <strong>3 سنوات</strong>. ولو حُكم عليه بـ<strong>8 سنوات</strong> ← مراقبة <strong>5 سنوات فقط</strong>."
+  ],
+  "tables": [
+   {
+    "title": "⚠️ المستفيد والوسيط: لا تخلط بينهما",
+    "html": "<div class=\"tw\"><table>\n<thead>\n<tr>\n<th></th>\n<th><strong>الوسيط (310)</strong></th>\n<th><strong>المستفيد (312)</strong></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>دوره</strong></td>\n<td><strong>يشارك في إبرام الاتفاق</strong> بين الطرفين</td>\n<td><strong>يأخذ فقط</strong></td>\n</tr>\n<tr>\n<td><strong>عقوبته</strong></td>\n<td><strong>عقوبة المرتشي نفسها</strong></td>\n<td><strong>الحبس</strong></td>\n</tr>\n<tr>\n<td><strong>من القصص</strong></td>\n<td><strong>مهند</strong> المعقّب</td>\n<td><strong>زوجة حازم</strong> و<strong>فادي</strong></td>\n</tr>\n</tbody>\n</table></div>"
+   }
+  ],
+  "traps": []
+ },
+ {
+  "lesson": 8,
+  "defs": [
+   {
+    "term": "⚠️ المال قد يكون خاصاً لا حكومياً!",
+    "html": "<strong>ضابط</strong> في مركز شرطة، عنده <strong>أموال ومضبوطات</strong> أُخذت من المتهمين وأُودعت في المركز. أخذ منها لنفسه ← <strong>اختلاس</strong>.\nوكذلك <strong>أمانات المسافرين</strong> في المطار، و<strong>أمانات الأفراد</strong> في دائرة التنفيذ."
+   },
+   {
+    "term": "❓ أعاد المال، فهل انتهت المشكلة؟",
+    "html": "<strong>لا! الجريمة تامة.</strong>"
+   },
+   {
+    "term": "⭐ لماذا لا يوجد شروع في الاختلاس؟",
+    "html": "لأن المال <strong>في يد الموظف أصلاً</strong>. لا توجد مرحلة \"<strong>محاولة الوصول إلى المال</strong>\". فإما أن يغيّر نيته ويتصرف (جريمة تامة)، وإما لا (لا جريمة)."
+   },
+   {
+    "term": "❓ المال لم يدخل السجلات أصلاً، فهل هو \"في عهدته\"؟",
+    "html": "<strong>نعم، اختلاس.</strong> و<strong>عدم التسجيل</strong> هو <strong>وسيلة</strong> الاختلاس نفسها."
+   },
+   {
+    "term": "📌 القاعدة: لا يهم كيف سُلّم المال",
+    "html": "تقع الجريمة سواء سُلّم المال:\n- <strong>طوعاً أو كرهاً.</strong>\n- <strong>بإيصال رسمي أو عادي.</strong>\n- <strong>أُدرج في السجلات أم لا.</strong>"
+   },
+   {
+    "term": "2. المدير والمدرسة",
+    "html": "<strong>مدير دائرة</strong> صرف <strong>مخصصات الضيافة</strong> على <strong>ترميم مدرسة</strong> تابعة للدائرة.\n← <strong>ليس اختلاساً</strong>، لأنه لم يأخذ شيئاً لنفسه، بل صرف المال في <strong>منفعة عامة</strong>. يُسأل <strong>تأديبياً فقط</strong>."
+   },
+   {
+    "term": "3. الصرّاف الهارب",
+    "html": "<strong>صرّاف</strong> نقصت خزينته، <strong>فهرب خارج البلد</strong>.\n← <strong>هروبه دليل</strong> على نية التملك."
+   },
+   {
+    "term": "⭐ قيود المادة 321: لا مهرب من إعادة المال",
+    "html": "المختلس:\n- <strong>لا يشمله العفو العام.</strong>\n- <strong>لا يستفيد من الإفراج الشرطي.</strong>\n- <strong>لا يُطلق سراحه</strong> حتى لو انتهت مدة الحكم، <strong>ما لم يُعِد الأموال كاملة!</strong>"
+   },
+   {
+    "term": "⭐ التخفيف (م317)",
+    "html": "إذا كانت قيمة المال <strong>أقل من 5 دنانير</strong> ← يجوز للمحكمة الحكم <strong>بالحبس</strong> بدل السجن، <strong>وتبقى الجريمة جناية</strong>."
+   }
+  ],
+  "nums": [
+   "<strong>أمين مخزن</strong> أخذ <strong>حاسوب الدائرة</strong> إلى بيته ليستعمله <strong>يومين</strong> ثم <strong>أعاده</strong>.\n← <strong>ليس اختلاساً</strong>، لأنه لم ينوِ <strong>التملك</strong>، بل <strong>الانتفاع المؤقت</strong>. (قد يُسأل وفق <strong>م335</strong>، وسنراها في الحلقة القادمة.)"
+  ],
+  "tables": [
+   {
+    "title": "❓ الفعل نفسه تماماً، فما الفرق؟",
+    "html": "<div class=\"tw\"><table>\n<thead>\n<tr>\n<th></th>\n<th>حيدر</th>\n<th>أيمن</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>صفته</strong></td>\n<td><strong>موظف</strong> حكومي</td>\n<td><strong>ليس موظفاً</strong> عاماً</td>\n</tr>\n<tr>\n<td><strong>الجريمة</strong></td>\n<td><strong>اختلاس</strong> (315)</td>\n<td><strong>خيانة أمانة</strong> (453)</td>\n</tr>\n</tbody>\n</table></div>"
+   }
+  ],
+  "traps": []
+ },
+ {
+  "lesson": 9,
+  "defs": [
+   {
+    "term": "⚠️ الاستيلاء والسرقة",
+    "html": "لو أن <strong>شخصاً عادياً من الشارع</strong> دخل الغرفة وأخذ المال ← <strong>سرقة</strong>.\nأما رامي <strong>فموظف</strong>، فالجريمة <strong>استيلاء</strong>."
+   },
+   {
+    "term": "1. نادر: يأخذ خلسة",
+    "html": "<strong>نادر</strong> موظف في <strong>قسم التسجيل</strong>. دخل غرفة <strong>قسم الحسابات</strong> في الاستراحة، فوجد أموالاً تركها موظف الحسابات على المكتب، فأخذها.\n← <strong>استيلاء بفعل الاختلاس</strong> (يسميه البعض \"<strong>السرقة الوظيفية</strong>\").\n<strong>الشروع:</strong> ✅ <strong>ممكن</strong>. لو أُمسك بيده وهو يمدها إلى المال ← <strong>شروع</strong>."
+   },
+   {
+    "term": "2. باسل: يحتال",
+    "html": "<strong>باسل</strong> قدّم <strong>استمارة وهمية</strong> يدّعي فيها أنه عمل <strong>ساعات إضافية</strong>، فصُرفت له مكافأة لا يستحقها.\n← <strong>استيلاء بفعل التدليس</strong> (يسميه البعض \"<strong>الاحتيال الوظيفي</strong>\").\n<strong>الشروع:</strong> ✅ <strong>ممكن</strong>. لو اكتُشفت الاستمارة قبل الصرف ← <strong>شروع</strong>."
+   },
+   {
+    "term": "3. المفتش: يستغل دخوله",
+    "html": "<strong>مفتش</strong> جاء لتفتيش <strong>مخزن الدائرة</strong>، فاستغل دخوله وأخذ <strong>أوراقاً وأمتعة</strong> من المخزن.\n← <strong>استيلاء بفعل التصرف</strong>: المال وصل إلى يده <strong>بمناسبة</strong> وظيفته.\n<strong>الشروع:</strong> ❌ <strong>لا يُتصوّر</strong> (المال صار في يده أثناء التفتيش)."
+   },
+   {
+    "term": "4. وسام: يستعير ثم يُعيد (المادة 335)",
+    "html": "<strong>وسام</strong> موظف عنده <strong>سيارة الدائرة بعهدته</strong> لأغراض العمل. أخذها <strong>في عطلة نهاية الأسبوع</strong> لـ<strong>سفرة عائلية</strong>، ثم <strong>أعادها</strong> يوم الأحد.\n← <strong>ليست اختلاساً</strong> (لم ينوِ التملك)، بل <strong>انتفاع مؤقت</strong> (م335).\n<strong>الشروع:</strong> ❌ <strong>لا يُتصوّر</strong> (السيارة في عهدته)."
+   },
+   {
+    "term": "💡 وسام واختلاس ليث: ما الفرق؟",
+    "html": "الاثنان عندهما المال <strong>بسبب الوظيفة</strong>. <strong>الفاصل الوحيد هو النية:</strong>\n- <strong>ليث</strong> نوى <strong>التملّك</strong> ← <strong>اختلاس</strong> (315).\n- <strong>وسام</strong> نوى <strong>الانتفاع ثم الإعادة</strong> ← <strong>انتفاع مؤقت</strong> (335)."
+   },
+   {
+    "term": "المشهد الأول",
+    "html": "<strong>أبو علي</strong> حارس <strong>مخزن حكومي</strong> فيه أكياس إسمنت. ترك الباب <strong>مفتوحاً عمداً</strong> في الليل، ليأتي صديقه <strong>خالد</strong> (شخص عادي، ليس موظفاً) ويأخذ الأكياس."
+   },
+   {
+    "term": "المشهد الثاني",
+    "html": "<strong>مروان</strong> موظف أعطى <strong>مفتاح الخزينة</strong> لزميله <strong>الموظف</strong> <strong>صفاء</strong>، فأخذ صفاء المال."
+   },
+   {
+    "term": "💡 لماذا ينقلب الجواب؟",
+    "html": "لأن الاستيلاء <strong>جريمة صفة</strong>: <strong>لا بد أن يكون الفاعل الأصلي موظفاً</strong>.\n- في المشهد الأول، <strong>خالد ليس موظفاً</strong>، فلا يصلح فاعلاً أصلياً، فيصبح <strong>أبو علي</strong> هو الفاعل.\n- في المشهد الثاني، <strong>صفاء موظفة</strong>، فهي التي ارتكبت الجريمة بيدها، ومروان <strong>ساعدها</strong>."
+   },
+   {
+    "term": "1. المدير والمولّدة",
+    "html": "<strong>مدير</strong> نقل مخصصات <strong>القرطاسية</strong> إلى <strong>صيانة المولّدة</strong> في الدائرة نفسها، دون أن يأخذ شيئاً لنفسه.\n← <strong>لا جريمة</strong>، يُسأل <strong>تأديبياً فقط</strong>."
+   },
+   {
+    "term": "2. الحاسوب المسروق",
+    "html": "موظف ترك <strong>حاسوب الدائرة</strong> في سيارته <strong>مفتوحة</strong>، فسُرق.\n← <strong>ليس استيلاء</strong> (لم يقصد)، بل <strong>جريمة إهمال</strong> (م341)."
+   },
+   {
+    "term": "3. أخذ بإذن القانون",
+    "html": "موظف أخذ مالاً <strong>مأذوناً له قانوناً</strong> بأخذه.\n← <strong>لا جريمة</strong>. يجب أن يكون الاستيلاء <strong>بغير حق</strong>."
+   },
+   {
+    "term": "1. \"أمسكها لحظة\"",
+    "html": "مسافر قال لشخص بجانبه: \"<strong>امسك حقيبتي لحظة</strong>، أذهب للحمام\"، فهرب بها.\n← <strong>سرقة</strong>. التسليم كان <strong>يداً عارضة</strong> (لحظة، وتحت النظر)، فهو لم يسلّمه الحيازة."
+   },
+   {
+    "term": "2. \"احفظها عندك\"",
+    "html": "مسافر ترك الحقيبة عند <strong>صديقه</strong> <strong>وديعةً</strong> حتى يعود من السفر، فلما عاد <strong>أنكرها</strong> الصديق.\n← <strong>خيانة أمانة</strong>. التسليم كان <strong>بعقد أمانة</strong> (وديعة)، والصديق <strong>ليس موظفاً</strong>."
+   },
+   {
+    "term": "3. عامل النظافة",
+    "html": "<strong>عامل نظافة حكومي</strong> في المطار رأى الحقيبة في <strong>مكتب الأمانات</strong> أثناء التنظيف، فأخذها.\n← <strong>استيلاء</strong> (316). هو موظف، والحقيبة <strong>ليست بعهدته</strong>، لكن وظيفته <strong>أدخلته</strong> المكتب."
+   },
+   {
+    "term": "4. مكلّف بصفقة",
+    "html": "موظف <strong>مكلّف بصفقة</strong> شراء معدات للمطار، اتفق مع الشركة على سعر أعلى ليأخذ نصيباً.\n← <strong>الإضرار بالمصلحة العامة للمنفعة</strong> (318)، وهذا موضوع الحلقة القادمة."
+   },
+   {
+    "term": "5. أمين الودائع يأخذها لنفسه",
+    "html": "<strong>أمين الودائع</strong> في المطار <strong>سُلّمت إليه الحقيبة رسمياً</strong>، فأخذ ما فيها لنفسه.\n← <strong>اختلاس مشدد</strong> (315). الحقيبة <strong>بعهدته بسبب وظيفته</strong>، وهو من <strong>الأربعة الخطرين</strong> (أمين ودائع)."
+   },
+   {
+    "term": "6. أمين الودائع يستعير ويُعيد",
+    "html": "<strong>أمين الودائع نفسه</strong> أخذ منها مبلغاً <strong>لحاجة طارئة</strong>، ثم <strong>أعاده</strong> كاملاً.\n← <strong>انتفاع مؤقت</strong> (335). الحيازة <strong>بسبب الوظيفة</strong>، لكن <strong>النية إعادة</strong> لا تملّك."
+   }
+  ],
+  "nums": [],
+  "tables": [],
+  "traps": []
+ },
+ {
+  "lesson": 10,
+  "defs": [
+   {
+    "term": "❓ لماذا هذه جريمة خاصة وليست اختلاساً؟",
+    "html": "لأن سعد <strong>لم يأخذ من صندوق</strong>. سعد كان <strong>مكلّفاً بحماية مصلحة البلدية في صفقة محددة</strong>، <strong>فأضرّ بها</strong> لينتفع."
+   },
+   {
+    "term": "⭐ علّة التجريم: \"الرقيب والخاضع للرقابة\"",
+    "html": "سعد كان <strong>رقيباً</strong> على المقاول. فلما دخل <strong>شريكاً</strong> معه، صار <strong>رقيباً على نفسه</strong>. ولن يحاسب المقاول على الغش، لأنه <strong>يربح منه</strong>."
+   },
+   {
+    "term": "❓ الدولة لم تخسر شيئاً، فالعرض كان الأفضل والسعر عادل. فهل هي جريمة؟",
+    "html": "<strong>نعم، جريمة 319!</strong>"
+   },
+   {
+    "term": "⭐ ما معنى \"له شأن\"؟",
+    "html": "حتى لو كان دوره فقط <strong>إعداد شروط المقاولة</strong>."
+   },
+   {
+    "term": "🎬 المهندس الصامت (319 بالامتناع)",
+    "html": "<strong>مهندس</strong> يملك <strong>سراً معمل طابوق</strong> مسجّلاً <strong>باسم زوجته</strong>. كُلّف رسمياً بالإشراف على <strong>مشروع</strong> يشتري الطابوق من <strong>معمله</strong>.\nلم يفعل شيئاً، فقط <strong>سكت</strong>: لم يُفصح ولم ينسحب.\n← <strong>جريمة 319 بطريق الامتناع</strong>."
+   },
+   {
+    "term": "المشهد 1: نصف الأجر",
+    "html": "أعطى <strong>20 عاملاً نصف أجورهم</strong> بعد انتهاء عملهم، واحتفظ بالباقي.\n← <strong>احتجاز الأجور</strong>. <strong>سلبي</strong> (امتناع عن الدفع)، و<strong>لا شروع</strong> فيه."
+   },
+   {
+    "term": "المشهد 2: بيت المدير",
+    "html": "<strong>أجبر العمال</strong> على العمل في <strong>بناء بيته</strong> دون أجر.\n← <strong>السخرة</strong>. <strong>إيجابي</strong>، و<strong>الشروع ممكن</strong>، ولا يُشترط إتمام العمل."
+   },
+   {
+    "term": "المشهد 3: الأسماء الوهمية",
+    "html": "أدرج في كشف الرواتب <strong>10 أسماء لا وجود لأصحابها</strong>، وقبض رواتبهم.\n← <strong>تزوير</strong> (كتب أسماء وهمية) + <strong>اختلاس</strong> (قبض الرواتب) = <strong>تعدد حقيقي</strong> مرتبط بوحدة الغرض (م142) ← <strong>العقوبة الأشد</strong>. <strong>الشروع ممكن</strong>."
+   },
+   {
+    "term": "المشهد 4: الأقارب في البيوت",
+    "html": "أدرج <strong>أقاربه</strong> (أشخاص حقيقيين) في الكشف، فقبضوا الرواتب <strong>وهم جالسون في بيوتهم</strong>.\n← <strong>تسهيل الاستيلاء للغير</strong> (316). تذكّر الحلقة الخامسة!"
+   }
+  ],
+  "nums": [
+   "بعد الإحالة، أخذ د. نبيل من الشركة <strong>5% عمولة</strong>."
+  ],
+  "tables": [
+   {
+    "title": "⭐ الفرق الكبير عن 318",
+    "html": "<div class=\"tw\"><table>\n<thead>\n<tr>\n<th></th>\n<th><strong>318 (سعد)</strong></th>\n<th><strong>319 (د. نبيل)</strong></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>صفة الموظف</strong></td>\n<td><strong>مكلّف بصفقة</strong> محددة</td>\n<td><strong>له شأن</strong> بمقاولة أو توريد</td>\n</tr>\n<tr>\n<td><strong>الضرر</strong></td>\n<td>يجب أن يكون <strong>فعلياً</strong></td>\n<td>يكفي <strong>الاحتمالي</strong></td>\n</tr>\n<tr>\n<td><strong>إرادة الإضرار</strong></td>\n<td><strong>لازمة</strong> (قصد مزدوج)</td>\n<td><strong>لا تلزم</strong>، يكفي قصد <strong>المنفعة</strong></td>\n</tr>\n<tr>\n<td><strong>الشروع</strong></td>\n<td>ممكن</td>\n<td>ممكن</td>\n</tr>\n<tr>\n<td><strong>العقوبة</strong></td>\n<td>سجن ≤ 10 أو حبس + 321</td>\n<td>سجن ≤ 10 أو حبس + 321</td>\n</tr>\n</tbody>\n</table></div>"
+   }
+  ],
+  "traps": []
+ },
+ {
+  "lesson": 11,
+  "defs": [
+   {
+    "term": "📁 الملف الأول: المريضة في العيادة (الاغتصاب، م393)",
+    "html": "قدّمت امرأة شكوى ضد شخص <strong>استغل لحظة فحص طبي</strong> ليعتدي عليها <strong>دون أن تتمكن من الرفض</strong>. قال المتهم: \"<strong>لم تقاوم ولم تصرخ</strong>\"."
+   },
+   {
+    "term": "⭐ هل تكون المرأة فاعلاً أصلياً في الاغتصاب؟",
+    "html": "<strong>نعم!</strong> إذا <strong>أمسكت</strong> المجني عليها، أو <strong>سلّطت</strong> شخصاً مجنوناً عليها (فاعل معنوي). لأن <strong>الإكراه نفسه جزء من الركن المادي</strong>، ومن قام بأي جزء منه فهو فاعل أصلي. أما من <strong>أجّر المكان وهو يعلم</strong> ← <strong>شريك</strong>."
+   },
+   {
+    "term": "📁 الملف الثاني: الصرخة في الليل (الشروع أم هتك العرض؟)",
+    "html": "دخل شخص على امرأة نائمة وبدأ بالاعتداء عليها، <strong>فصرخت</strong> واستيقظ أهل البيت ومنعوه."
+   },
+   {
+    "term": "⚖️ عقوبة الاغتصاب",
+    "html": "<strong>السجن المؤبد أو المؤقت</strong>. إذا أفضى إلى <strong>الموت</strong> ← <strong>المؤبد حتماً</strong>. وإذا كانت <strong>بكراً</strong> ← <strong>تعويض وجوبي</strong>."
+   }
+  ],
+  "nums": [
+   "شاب ارتبط بفتاة عمرها <strong>16 سنة</strong> بعلاقة <strong>برضاها الكامل</strong>. قال محاميه: \"<strong>كانت راضية تماماً</strong>\".",
+   "<strong>ليث</strong> وعد <strong>سارة</strong> (عمرها <strong>22 سنة</strong>) <strong>صراحةً</strong> بالزواج، فوافقت على العلاقة <strong>لأنها صدّقت الوعد</strong>. بعدها <strong>رفض الزواج صراحةً</strong>."
+  ],
+  "tables": [],
+  "traps": []
+ },
+ {
+  "lesson": 12,
+  "defs": [
+   {
+    "term": "📁 الملف الأول: هتك العرض بالإكراه (م396)",
+    "html": "قدّمت موظفة شكوى ضد زميل <strong>مزّق جزءاً من ملابسها بالقوة</strong> في مخزن الدائرة ليكشف جسدها، دون أي محاولة مواقعة.\n← <strong>هتك عرض</strong> (396)."
+   },
+   {
+    "term": "📌 الأركان",
+    "html": "<strong>التعريف:</strong> إخلال عمدي <strong>جسيم</strong> بحياء ذكر أو أنثى، <strong>بفعل على جسمه</strong>، يمسّ في الغالب <strong>عورة</strong> فيه، <strong>دون مواقعة</strong>."
+   },
+   {
+    "term": "⭐ الشروع في 396",
+    "html": "<strong>عقوبة الشروع = عقوبة الجريمة التامة.</strong> وله صورتان:\n1. أفعال <strong>غير مخجلة</strong> تمهّد للهتك (كإعطاء <strong>مادة منوّمة</strong>).\n2. أفعال مخجلة <strong>يسيرة</strong> تمهّد لما هو أجسم (الإمساك بيد امرأة <strong>قسراً</strong>)."
+   },
+   {
+    "term": "⭐ القصد الاحتمالي",
+    "html": "<strong>الإمساك بيد امرأة وتقبيلها</strong> ← <strong>فعل فاضح</strong> في الأصل. لكن إذا امتدت يده إلى <strong>عورتها</strong> وكان قد <strong>توقّع ذلك وقبِله</strong> ← <strong>هتك عرض</strong> بالقصد الاحتمالي."
+   },
+   {
+    "term": "📁 الملف الثالث: الزواج بعد الجريمة (م398)",
+    "html": "<strong>الجاني</strong> في قضية هتك عرض <strong>تزوّج المجني عليها</strong> بموافقتها وموافقة وليّها."
+   },
+   {
+    "term": "📁 الملف الخامس: الحافلة (الفعل الفاضح غير العلني، م400)",
+    "html": "في مكتب مغلق، <strong>لمس</strong> موظف يد زميلته وكتفها بطريقة مخلة <strong>بغير رضاها</strong>، دون أن يبلغ الجسامة.\n← <strong>فعل فاضح غير علني (400)</strong>."
+   }
+  ],
+  "nums": [
+   "رجل في الثلاثين أقام علاقة <strong>برضا</strong> مع شاب <strong>عمره 17 سنة</strong> (بأفعال دون المواقعة). قال: \"<strong>لم أكن أعرف عمره</strong>\".\n← <strong>هتك عرض من لم يتم 18 (397)</strong>. و<strong>جهل السن لا يُقبل</strong>، إلا إذا أثبت <strong>ظروفاً قاهرة ومحققة</strong> منعته من معرفته.",
+   "<strong>العقوبة:</strong> حبس ≤ <strong>6 أشهر</strong> و/أو غرامة ≤ <strong>50</strong> ديناراً.",
+   "<strong>العقوبة:</strong> حبس ≤ <strong>سنة</strong> و/أو غرامة ≤ <strong>100</strong> دينار."
+  ],
+  "tables": [],
+  "traps": []
+ },
+ {
+  "lesson": 13,
+  "defs": [
+   {
+    "term": "❓ مؤيد كان ميتاً أصلاً، فهل جاسم قاتل؟",
+    "html": "<strong>لا قتل تام، بل شروع في قتل</strong> بصورة <strong>الجريمة المستحيلة</strong> (استحالة الموضوع)."
+   }
+  ],
+  "nums": [],
+  "tables": [
+   {
+    "title": "الشروع والمساهمة",
+    "html": "<div class=\"tw\"><table>\n<thead>\n<tr>\n<th>تعدد الضاربين</th>\n<th>الحكم</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>مع تعاون</strong></td>\n<td>كلٌّ بحسب قصده</td>\n</tr>\n<tr>\n<td><strong>دون تعاون + تعذّر تعيين الضربة القاتلة</strong></td>\n<td>الجميع: <strong>شروع في قتل</strong> (القدر المتيقّن)</td>\n</tr>\n<tr>\n<td><strong>دون تعاون + تحديد صاحب الضربة</strong></td>\n<td>يتحمّلها <strong>وحده</strong></td>\n</tr>\n</tbody>\n</table></div>"
+   }
+  ],
+  "traps": [
+   "<p>⚠️ <strong>لكن لو كان جاسم يعلم أنه ميت</strong> وأطلق عليه ← <strong>انتهاك حرمة ميت</strong> (374)، لا شروع.</p>"
+  ]
+ },
+ {
+  "lesson": 14,
+  "defs": [
+   {
+    "term": "⭐ ضابط المادة السامة",
+    "html": "المواد التي تقل <strong>جرعتها العظمى</strong> عن <strong>نصف غرام</strong> في أي <strong>دستور أدوية</strong> معترف به في العراق، وتكون <strong>سامة بطبيعتها</strong>."
+   }
+  ],
+  "nums": [],
+  "tables": [],
+  "traps": [
+   "<p>⚠️ <strong>الخطأ في الصفة:</strong> أراد قتل <strong>ضابط</strong> فأخطأ وقتل <strong>جاره المدني</strong> ← <strong>قتل بسيط للجار</strong> + <strong>شروع مشدد</strong> في قتل الضابط. وإذا <strong>جهل</strong> أن المجني عليه <strong>أبوه</strong> ← <strong>قتل بسيط</strong>.</p>\n<p>📌 الملزمة متناقضة في توزيع العقوبة بين الفقرتين 1 و2 من 406 (الإعدام أم الإعدام أو المؤبد). راجع الأستاذ.</p>"
+  ]
+ },
+ {
+  "lesson": 15,
+  "defs": [],
+  "nums": [
+   "<strong>العقوبة:</strong> حبس ≤ <strong>سنتين</strong> و/أو غرامة ≤ <strong>200</strong> دينار (جنحة)."
+  ],
+  "tables": [
+   {
+    "title": "⭐ مقارنة الجرائم الماسة بالحياة",
+    "html": "<div class=\"tw\"><table>\n<thead>\n<tr>\n<th></th>\n<th><strong>القتل العمد</strong></th>\n<th><strong>الانتحار</strong></th>\n<th><strong>المفضي إلى الموت</strong></th>\n<th><strong>القتل الخطأ</strong></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>إرادة الوفاة</strong></td>\n<td>نعم</td>\n<td>نعم</td>\n<td><strong>لا (الأذى)</strong></td>\n<td>لا</td>\n</tr>\n<tr>\n<td><strong>القصد</strong></td>\n<td>عام</td>\n<td>عام</td>\n<td><strong>متعدٍّ</strong></td>\n<td><strong>خطأ</strong></td>\n</tr>\n<tr>\n<td><strong>الشروع</strong></td>\n<td>✅</td>\n<td>✅</td>\n<td>❌</td>\n<td>❌</td>\n</tr>\n<tr>\n<td><strong>انقطاع السببية</strong></td>\n<td>شروع</td>\n<td>—</td>\n<td>إيذاء عمد</td>\n<td>لا مسؤولية</td>\n</tr>\n<tr>\n<td><strong>العقوبة</strong></td>\n<td>مؤبد أو مؤقت</td>\n<td>≤ 7</td>\n<td>≤ 15</td>\n<td>حبس + غرامة</td>\n</tr>\n</tbody>\n</table></div>"
+   }
+  ],
+  "traps": [
+   "<p>⚠️ <strong>الضحية تنفّذ الفعل الأخير بنفسها.</strong> فإذا قام المساعد <strong>بالفعل المميت نفسه</strong> ← <strong>قاتل</strong>.</p>"
+  ]
+ },
+ {
+  "lesson": 16,
+  "defs": [
+   {
+    "term": "الظروف القضائية المشددة (414)",
+    "html": "<strong>جوازية</strong> لتشديد 412 و413: \"<strong>إصرار، جماعة (3+)، أصل، موظف، تمهيد</strong>\"."
+   }
+  ],
+  "nums": [
+   "في طابور الفرن، <strong>دفع</strong> شخص آخر <strong>دفعة يسيرة</strong> دون أن يترك أثراً ← <strong>415</strong>.\n- <strong>المخالفة الوحيدة</strong> في هذا الباب.\n- <strong>العقوبة:</strong> حبس ≤ <strong>شهر</strong> أو غرامة ≤ <strong>30</strong> ديناراً.\n- <strong>لا شروع</strong> في المخالفات.",
+   "<strong>العقوبة العادية:</strong> حبس ≤ <strong>6 أشهر</strong> و/أو غرامة ≤ <strong>50</strong>."
+  ],
+  "tables": [],
+  "traps": []
+ },
+ {
+  "lesson": 17,
+  "defs": [],
+  "nums": [
+   "<strong>الظروف الستة (عينية تسري على الجميع):</strong> \"<strong>زيّ، تعذيب، جماعة، مدة، باعث، موظف</strong>\"\n1. <strong>زيّ رسمي</strong> أو علامة كاذبة أو <strong>أمر مزوّر</strong>.\n2. <strong>تهديد بالقتل</strong> أو <strong>تعذيب</strong>.\n3. <strong>شخصان فأكثر</strong>، أو شخص يحمل <strong>سلاحاً ظاهراً</strong>.\n4. <strong>أكثر من 15 يوماً</strong>.\n5. <strong>الباعث:</strong> الكسب، أو <strong>العرض</strong>، أو الانتقام.\n6. المجني عليه <strong>موظف</strong> أثناء الوظيفة أو بسببها.",
+   "شاب أقنع فتاة <strong>عمرها 16 سنة</strong> بأن <strong>تهرب معه</strong> من بيت أهلها، <strong>برضاها الكامل</strong>.\n← <strong>خطف حدث (422)</strong>.",
+   "<strong>التشديد (المؤبد أو الإعدام):</strong> <strong>فدية</strong>، أو <strong>الفاحشة</strong>، أو <strong>الانتقام</strong>، أو <strong>أكثر من 15 يوماً</strong>، أو <strong>تعذيب</strong>، أو <strong>إرهاب</strong> (قانون مكافحة الإرهاب 13 لسنة 2005: <strong>إعدام حتماً</strong>)."
+  ],
+  "tables": [],
+  "traps": [
+   "<p>⚠️ 🎬 <strong>مواطن قبض على لص متلبس</strong> ← <strong>مباح</strong>. لكن إذا <strong>أبقاه عنده</strong> ولم يسلّمه <strong>فوراً</strong> إلى أقرب مركز شرطة ← يتحول إلى <strong>حجز غير مشروع</strong>.</p>"
+  ]
+ },
+ {
+  "lesson": 18,
+  "defs": [],
+  "nums": [],
+  "tables": [],
+  "traps": [
+   "<p>⚠️ <strong>الغلط في الواقع</strong> (ظنّ المال ماله) ← <strong>ينفي القصد</strong>. <strong>الغلط في القانون العقابي</strong> ← <strong>لا يُعفي</strong>.</p>"
+  ]
+ },
+ {
+  "lesson": 19,
+  "defs": [],
+  "nums": [
+   "<strong>شروط الصلة:</strong> <strong>سببية</strong> (الإكراه لتهيئة السرقة أو الفرار) + <strong>معاصرة</strong>.\n🎬 لص سرق محفظة، و<strong>بعد ثلاثة أيام</strong> رأى صاحبها في السوق <strong>فضربه</strong> لأنه اشتكى عليه ← <strong>سرقة بسيطة + إيذاء</strong> (جريمتان)، لا سرقة بإكراه."
+  ],
+  "tables": [],
+  "traps": []
+ },
+ {
+  "lesson": 20,
+  "defs": [
+   {
+    "term": "📌 التعريف",
+    "html": "استيلاء شخص على <strong>الحيازة الكاملة</strong> لمال <strong>منقول</strong> موجود بحوزته <strong>على سبيل الحيازة الناقصة</strong>، بتحويل نيته من <strong>حائز لحساب المالك</strong> إلى <strong>مدّعٍ لملكيته</strong>."
+   },
+   {
+    "term": "🎬 السائق والتاجر",
+    "html": "<strong>سائق</strong> يعمل عند تاجر، أعطاه التاجر مالاً <strong>ليدفع فاتورة الشركة</strong> فأخذه ← <strong>454 المشددة</strong> (بحكم عمله).\nلو <strong>أقرضه</strong> التاجر عُدّة <strong>كصديق</strong> يوم عطلته فلم يردّها ← <strong>453 الأصل</strong> (خارج نطاق العمل)."
+   }
+  ],
+  "nums": [],
+  "tables": [
+   {
+    "title": "⭐⭐ المقارنة الجامعة",
+    "html": "<div class=\"tw\"><table>\n<thead>\n<tr>\n<th></th>\n<th><strong>السرقة</strong></th>\n<th><strong>خيانة الأمانة</strong></th>\n<th><strong>الاحتيال</strong></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>الأسلوب</strong></td>\n<td><strong>انتزاع</strong></td>\n<td><strong>استغلال ثقة</strong></td>\n<td><strong>تدليس ومكر</strong></td>\n</tr>\n<tr>\n<td><strong>الجهد</strong></td>\n<td>عضلي ومادي</td>\n<td>لاحق لتبديل النية</td>\n<td><strong>نفسي ومعنوي</strong></td>\n</tr>\n<tr>\n<td><strong>التسليم</strong></td>\n<td><strong>ينفيها</strong> (إلا اليد العارضة)</td>\n<td><strong>سابق وشرط مفترض</strong></td>\n<td><strong>نتيجة</strong></td>\n</tr>\n</tbody>\n</table></div>"
+   }
+  ],
+  "traps": [
+   "<p>⚠️ <strong>الاستعمال وحده لا يكفي</strong> إلا إذا كان <strong>قاطعاً</strong> يكشف تغيير النية. فمن استعار سيارة <strong>فتأخر ساعة</strong> ← ليس خائناً.</p>"
+  ]
+ },
+ {
+  "lesson": 21,
+  "defs": [
+   {
+    "term": "⭐⭐ الاستثناء الكبير: الاسم الكاذب والصفة غير الصحيحة",
+    "html": "<strong>يكفي فيهما الكذب المجرد الشفاهي</strong> دون مظاهر خارجية، لأنها <strong>تخلق ثقة تلقائية</strong>."
+   }
+  ],
+  "nums": [],
+  "tables": [],
+  "traps": [
+   "<p>⚠️ <strong>\"اتخاذ\" لا \"سلب\":</strong> إذا انخدع الضحية <strong>تلقائياً</strong> بصفة الجاني <strong>الحقيقية</strong> دون ادعاء منه ← لا احتيال.\n⭐ شخص <strong>أجنبي</strong> زعم أنه <strong>موظف</strong> ليأخذ مالاً ← <strong>احتيال لا رشوة</strong>.</p>"
+  ]
+ },
+ {
+  "lesson": 22,
+  "defs": [
+   {
+    "term": "🎬 المستفيد الذي ظهّر الشيك",
+    "html": "(أ) أعطى (ب) شيكاً بلا رصيد. <strong>علم</strong> (ب) بذلك، <strong>فظهّره</strong> لـ(ج) ليتخلص منه.\n← <strong>(أ) ساحب (459/1)، و(ب) مظهِّر عالم (459/2) فاعل أصلي مستقل.</strong>\n⚠️ <strong>المستفيد الأول لا يُعاقب كشريك</strong> للساحب، لأنه <strong>مجني عليه</strong>، ولا تجتمع الصفتان."
+   }
+  ],
+  "nums": [
+   "<strong>تاجر سيارات</strong> رأى شاباً <strong>عمره 16 سنة</strong> ورث مالاً، <strong>فاستغل طيشه</strong> وشغفه بالسيارات وأقنعه بشراء سيارة <strong>بثلاثة أضعاف ثمنها</strong>، <strong>دون أي كذب</strong>.\n← <strong>استغلال القاصر (458)</strong>."
+  ],
+  "tables": [],
+  "traps": []
+ }
+]

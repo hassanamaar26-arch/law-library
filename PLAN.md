@@ -83,3 +83,7 @@ Search: first tap loads the 12 per-subject indexes in the background, merges res
 1. Daily case source: mahkama lessons' stories rotated by date (no new content) — recommended; or new hand-written cases (later).
 2. Infographic pages (qada, sharikat): keep as images inside their own «ملخص بالصور» chapter (as now) — recommended.
 3. Credit line: «إعداد: محمد الزمو» on every subject page and in print headers — recommended.
+
+## M13 — exam-night summary (Dec 2026)
+Hasan: «خانة الملخص … حتى يقوم الطالب بتدرستها في ليلة الامتحان». His choices: a summary per lesson; definitions + legal articles, periods and numbers, comparison tables, exam traps; a card on the subject page and in printing; all 13 subjects at once.
+Done: extracted verbatim from the lessons (tools/import/summary.ts), screen #/s/:id/summary with part chips, print kind «الملخص». Tests: summary.test.ts, content.test.ts, e2e/summary.mjs.

@@ -14,6 +14,7 @@ import { BottomNav } from '../ui/BottomNav';
 import { PrivacyPage } from '../features/settings/PrivacyPage';
 import { PrintPartEditor, PrintStudio } from '../features/printStudio/PrintStudio';
 import { LessonEssays, MistakeEssays, SubjectEssays } from '../features/essays/pages';
+import { SummaryPage } from '../features/summary/SummaryPage';
 import { ErrorBoundary, NotFound } from '../ui/ErrorBoundary';
 
 function ScrollTop() {
@@ -47,6 +48,7 @@ function Screens() {
         <Route path="/s/:id/l/:n/quiz" element={<LessonQuiz />} />
         <Route path="/s/:id/l/:n/essays" element={<LessonEssays />} />
         <Route path="/s/:id/essays" element={<SubjectEssays />} />
+        <Route path="/s/:id/summary" element={<SummaryPage />} />
         <Route path="/s/:id/questions" element={<SubjectPractice />} />
         <Route path="/mistakes" element={<MistakesPage />} />
         <Route path="/mistakes/practice" element={<MistakesPractice />} />

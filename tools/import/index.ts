@@ -1,4 +1,5 @@
 import { loadEssays } from './essays';
+import { summarize } from './summary';
 import { assertSafeDeep } from './guard';
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -52,6 +53,9 @@ export function runImport(): SubjectMeta[] {
     for (const e of essays) esPer.set(e.lesson, (esPer.get(e.lesson) ?? 0) + 1);
     write('index.json', r.lessons.map(({ html: _html, ...rest }) => ({ ...rest, cards: cardsPer.get(rest.n) ?? 0, questions: qsPer.get(rest.n) ?? 0, essays: esPer.get(rest.n) ?? 0 })));
     write('essays.json', essays);
+    const summary = r.lessons.map(summarize);
+    assertSafeDeep(`${def.id}/summary`, summary);
+    write('summary.json', summary);
     write('questions.json', r.questions);
     write('cards.json', r.cards);
     write('extras.json', r.extras);

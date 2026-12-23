@@ -5,11 +5,13 @@ import { cardsHtml, questionsHtml } from '../../print/printDoc';
 import { masalaPrintHtml } from '../../print/masalaPrint';
 import { imagePaths } from '../offline/offline';
 import type { Density } from '../../print/book';
+import { summaryCount, summaryHtml, type LessonSummary } from '../summary/summaryHtml';
 
-export type PrintKind = 'text' | 'questions' | 'answers' | 'cards' | 'pictures' | 'essays' | 'essays-answers';
+export type PrintKind = 'text' | 'summary' | 'questions' | 'answers' | 'cards' | 'pictures' | 'essays' | 'essays-answers';
 
 export const KIND_LABEL: Record<PrintKind, string> = {
   text: 'نص الدروس',
+  summary: 'الملخص',
   questions: 'الأسئلة',
   answers: 'الأسئلة مع الأجوبة',
   cards: 'بطاقات الفخاخ والحفظ',
@@ -83,7 +85,7 @@ export interface PrintItem {
   pages: number;
 }
 
-export interface SubjectData { lessons: Lesson[]; questions: Question[]; cards: Card[]; extras: unknown; essays?: Essay[] }
+export interface SubjectData { lessons: Lesson[]; questions: Question[]; cards: Card[]; extras: unknown; essays?: Essay[]; summary?: LessonSummary[] }
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const inRange = (n: number, from: number, to: number) => n >= Math.min(from, to) && n <= Math.max(from, to);
@@ -99,6 +101,13 @@ export function itemChunks(kind: PrintKind, d: SubjectData, from: number, to: nu
   switch (kind) {
     case 'text':
       return lessons.map((l) => `<h1 class="pl-title">${esc(l.num)}: ${esc(l.title)}</h1>${l.meta ? `<p class="pl-meta">${esc(l.meta)}</p>` : ''}${masalaPrintHtml(stripBoxes(l.html, omit))}`);
+    case 'summary': {
+      const parts = lessons.flatMap((l) => {
+        const sm = d.summary?.find((x) => x.lesson === l.n);
+        return sm && summaryCount(sm) ? [`${sec(l, 'ملخص')}<div class="sm">${summaryHtml(sm)}</div>`] : [];
+      });
+      return parts.length ? [parts.join('')] : [];
+    }
     case 'questions':
     case 'answers': {
       const parts = lessons.flatMap((l) => {

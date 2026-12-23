@@ -87,3 +87,9 @@
 /* focus mode: bigger margins, nothing else on screen */
 .reader-focus .reader-chrome { opacity: 0; pointer-events: none; }
 .lesson img { cursor: zoom-in; }
+
+/* exam-night summary (#/s/:id/summary) */
+.lesson.sm .sm-part { color: #6EE7B7; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.2em; }
+.lesson.sm .sm-defs dt { font-weight: 700; color: #E2E8F0; margin-top: 0.7em; }
+.lesson.sm .sm-defs dd { margin: 0.15em 0 0; }
+.lesson.sm .sm-defs dd p, .lesson.sm .sm-nums li { margin: 0 0 0.3em; }

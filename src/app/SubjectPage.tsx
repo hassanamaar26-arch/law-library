@@ -82,6 +82,14 @@ export function SubjectPage() {
             <Icon name="clock" size={20} color="#fff" />
             الامتحان الشامل للمادة
           </Link>
+          <Link to={`/s/${id}/summary`} className="col-span-2 flex items-center gap-3 rounded-[18px] border border-[rgba(16,185,129,0.4)] bg-[rgba(16,185,129,0.10)] p-3.5">
+            <Icon name="doc" size={20} color="#6EE7B7" />
+            <span className="flex flex-1 flex-col">
+              <span className="text-sm font-semibold">الملخص</span>
+              <span className="text-xs text-text-2">لليلة الامتحان — تعاريف، مدد وأرقام، مقارنات، فخاخ</span>
+            </span>
+            <Icon name="next" size={18} color="#94A3B8" />
+          </Link>
           {s.counts.essays > 0 && (
             <Link to={`/s/${id}/essays`} className="col-span-2 flex items-center gap-3 rounded-[18px] border border-[rgba(245,158,11,0.4)] bg-[rgba(245,158,11,0.10)] p-3.5">
               <Icon name="pen" size={20} color="#FCD34D" />

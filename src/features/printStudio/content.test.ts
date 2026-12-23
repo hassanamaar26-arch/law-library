@@ -112,6 +112,17 @@ describe('print list content', () => {
     expect(left).toEqual([]);
   });
 
+  it('summary: one section per lesson that has something, in the lesson range', () => {
+    const sm = (lesson: number) => ({ lesson, defs: [{ term: 'تعريف', html: '<p>الإثبات هو إقامة الدليل</p>' }], nums: ['خلال سبعة أيام'], tables: [], traps: ['<p>فخ امتحاني: لا</p>'] });
+    const [c] = itemChunks('summary', { ...d, summary: [sm(1), { lesson: 2, defs: [], nums: [], tables: [], traps: [] }, sm(3)] }, 1, 2);
+    expect(c).toContain('ملخص الدرس 1');
+    expect(c).not.toContain('الدرس 2');
+    expect(c).toContain('<dt>تعريف</dt>');
+    expect(c).toContain('المدد والأرقام');
+    expect(c).not.toContain('جداول المقارنة');
+    expect(itemChunks('summary', { ...d, summary: [] }, 1, 3)).toEqual([]);
+  });
+
   it('essays: an exam sheet grouped by type, numbered, answers only when asked', () => {
     const [q] = itemChunks('essays', d, 1, 3);
     expect(q!.indexOf('التعاريف')).toBeLessThan(q!.indexOf('التعدادات'));

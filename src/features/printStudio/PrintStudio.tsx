@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { db } from '../../data/db';
-import { groupLessons, loadCards, loadEssays, loadExtras, loadIndex, loadLessons, loadQuestions, SUBJECTS, subjectById } from '../../data/content';
+import { groupLessons, loadCards, loadEssays, loadExtras, loadIndex, loadLessons, loadQuestions, loadSummary, SUBJECTS, subjectById } from '../../data/content';
 import { useAsync, useLive } from '../../ui/useLive';
 import { Icon } from '../../ui/Icon';
 import { clearBasket, loadBasket, moveItem, newKey, removeItem, saveItem, totalPages } from './basket';
@@ -9,13 +9,13 @@ import { DENSITIES, DENSITY_LABEL, type Density } from '../../print/density';
 import { BOX_KINDS, BOX_LABEL, clampPages, flowHtml, itemChunks, itemTitle, KIND_LABEL, subjectPictures, type BoxKind, type PrintItem, type PrintKind, type SubjectData } from './content';
 
 const CREDIT = 'إعداد: محمد الزمو';
-const KINDS: PrintKind[] = ['text', 'questions', 'answers', 'essays', 'essays-answers', 'cards', 'pictures'];
+const KINDS: PrintKind[] = ['text', 'summary', 'questions', 'answers', 'essays', 'essays-answers', 'cards', 'pictures'];
 
 // ---- data + layout (cached for the session: the editor and «اطبع الكل» reuse the same pages) ----
 const dataCache = new Map<string, Promise<SubjectData>>();
 function subjectData(id: string): Promise<SubjectData> {
   if (!dataCache.has(id))
-    dataCache.set(id, Promise.all([loadLessons(id), loadQuestions(id), loadCards(id), loadExtras(id).catch(() => null), loadEssays(id).catch(() => [])]).then(([lessons, questions, cards, extras, essays]) => ({ lessons, questions, cards, extras, essays })));
+    dataCache.set(id, Promise.all([loadLessons(id), loadQuestions(id), loadCards(id), loadExtras(id).catch(() => null), loadEssays(id).catch(() => []), loadSummary(id).catch(() => [])]).then(([lessons, questions, cards, extras, essays, summary]) => ({ lessons, questions, cards, extras, essays, summary })));
   return dataCache.get(id)!;
 }
 const pageCache = new Map<string, Promise<string[]>>();
@@ -150,8 +150,9 @@ export function PrintPartEditor() {
   const { key } = useParams();
   const navigate = useNavigate();
   const existing = useAsync(async () => (key ? (await loadBasket(db)).find((x) => x.key === key) ?? null : null), [key]).data;
-  const [subject, setSubject] = useState(SUBJECTS[0]!.id);
-  const [kind, setKind] = useState<PrintKind>('text');
+  const [sp] = useSearchParams();
+  const [subject, setSubject] = useState(subjectById(sp.get('s') ?? '') ? sp.get('s')! : SUBJECTS[0]!.id);
+  const [kind, setKind] = useState<PrintKind>(KINDS.includes(sp.get('k') as PrintKind) ? (sp.get('k') as PrintKind) : 'text');
   const [density, setDensity] = useState<Density>('compact');
   const [omit, setOmit] = useState<BoxKind[]>([]);
   const [from, setFrom] = useState(1);
@@ -181,7 +182,7 @@ export function PrintPartEditor() {
   const { data: pics } = useAsync(async () => subjectPictures(await subjectData(subject)).length, [subject]);
   const s = subjectById(subject)!;
   const babs = useMemo(() => (idx ? groupLessons(idx) : []), [idx]);
-  const available: Record<PrintKind, boolean> = { text: true, questions: s.counts.questions > 0, answers: s.counts.questions > 0, essays: s.counts.essays > 0, 'essays-answers': s.counts.essays > 0, cards: s.counts.cards > 0, pictures: (pics ?? 0) > 0 };
+  const available: Record<PrintKind, boolean> = { text: true, summary: true, questions: s.counts.questions > 0, answers: s.counts.questions > 0, essays: s.counts.essays > 0, 'essays-answers': s.counts.essays > 0, cards: s.counts.cards > 0, pictures: (pics ?? 0) > 0 };
   const units = kind === 'pictures' ? Array.from({ length: pics ?? 0 }, (_, i) => ({ n: i + 1, label: `صورة ${i + 1}` })) : (idx ?? []).map((l) => ({ n: l.n, label: `${l.num}: ${l.title}` }));
 
   // a new subject/kind: whole range by default (unless we are loading the edited entry)

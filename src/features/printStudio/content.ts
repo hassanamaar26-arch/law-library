@@ -23,28 +23,44 @@ export const BOX_KINDS = ['ex', 'anal', 'link', 'mnem', 'trap', 'note', 'big'] a
 export type BoxKind = (typeof BOX_KINDS)[number];
 export const BOX_LABEL: Record<BoxKind, string> = { ex: 'الأمثلة', anal: 'التشبيهات', link: 'الربط', mnem: 'التحفيظ', trap: 'الفخاخ', note: 'الملاحظات', big: 'الصورة الكبيرة' };
 
-/** Removes whole `<div class="box KIND">…</div>` blocks (nested divs included) for the given kinds. */
+/** uqubat writes its boxes as `<blockquote class="…">` with other names. */
+const QUOTE_KIND: Record<string, string> = { idea: 'anal', mem: 'mnem', warn: 'trap', link: 'link', note: 'note' };
+
+/** End index of the element opened at `at` (nested tags of the same name counted). */
+function closeOf(html: string, at: number, name: string): number {
+  const tag = new RegExp(`<${name}\\b|</${name}>`, 'g');
+  tag.lastIndex = at;
+  let depth = 0;
+  for (let t = tag.exec(html); t; t = tag.exec(html)) {
+    depth += t[0].startsWith('</') ? -1 : 1;
+    if (depth === 0) return tag.lastIndex;
+  }
+  return html.length;
+}
+
+/**
+ * Removes the parts of a lesson that the print chips leave out:
+ * `<div class="box KIND">` blocks, uqubat's `<blockquote class="…">` boxes, the «الصورة الكبيرة» section
+ * when it is a heading (up to the next `<h2`), and qada's unboxed «فكر فيها هكذا» paragraphs.
+ */
 export function stripBoxes(html: string, omit: readonly string[]): string {
   if (!omit.length) return html;
-  const want = new RegExp(`<div class="box (?:${omit.join('|')})(?: [^"]*)?"`, 'g');
+  const kinds = new Set(omit);
+  const cuts: [number, number][] = [];
+  const add = (re: RegExp, close: (m: RegExpExecArray) => number, keep: (m: RegExpExecArray) => boolean = () => true) => {
+    for (let m = re.exec(html); m; m = re.exec(html)) if (keep(m)) cuts.push([m.index, close(m)]);
+  };
+  add(/<div class="box ([a-z]+)(?: [^"]*)?"/g, (m) => closeOf(html, m.index, 'div'), (m) => kinds.has(m[1]!));
+  add(/<blockquote class="([a-z]+)"/g, (m) => closeOf(html, m.index, 'blockquote'), (m) => kinds.has(QUOTE_KIND[m[1]!] ?? ''));
+  if (kinds.has('anal')) add(/<p>[^<]*فك(?:ّ)?ر فيها[^]*?<\/p>/g, (m) => m.index + m[0].length);
+  if (kinds.has('big')) add(/<h2[^>]*>[^<]*الصورة الكبيرة[^<]*<\/h2>/g, (m) => { const n = html.indexOf('<h2', m.index + m[0].length); return n < 0 ? html.length : n; });
+  cuts.sort((a, b) => a[0] - b[0]);
   let out = '';
   let from = 0;
-  for (let m = want.exec(html); m; m = want.exec(html)) {
-    if (m.index < from) continue;
-    let depth = 0;
-    const tag = /<div\b|<\/div>/g;
-    tag.lastIndex = m.index;
-    let end = html.length;
-    for (let t = tag.exec(html); t; t = tag.exec(html)) {
-      depth += t[0] === '</div>' ? -1 : 1;
-      if (depth === 0) {
-        end = tag.lastIndex;
-        break;
-      }
-    }
-    out += html.slice(from, m.index);
-    from = end;
-    want.lastIndex = end;
+  for (const [a, b] of cuts) {
+    if (a < from) continue;
+    out += html.slice(from, a);
+    from = b;
   }
   return out + html.slice(from);
 }

@@ -20,7 +20,7 @@ const shot = (n) => page.screenshot({ path: `${out}/${n}.png` });
 await go('#/s/ithbat');
 ok((await text()).includes('الأسئلة المقالية') && (await text()).includes('168 سؤالاً'), 'subject page: essay card with 168 questions');
 await go('#/s/murafaat');
-ok(!(await text()).includes('الأسئلة المقالية'), 'a subject without essays shows no card');
+ok((await text()).includes('الأسئلة المقالية') && (await text()).includes('409 سؤالاً'), 'murafaat (last subject written) shows its 409 essays');
 await go('#/s/ithbat/l/17', 2000);
 const card = page.getByRole('link', { name: /الأسئلة المقالية لهذا الدرس/ });
 await card.scrollIntoViewIfNeeded();

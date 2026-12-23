@@ -83,6 +83,35 @@ describe('print list content', () => {
     }
   });
 
+  it('every chip really removes its kind, whatever the subject writes it as (Hasan, Dec 2026)', () => {
+    const h = '<h2 id="s0">الصورة الكبيرة</h2><p>ملخص</p><h3>فرع</h3><p>تابع</p><h2 id="s1">أولاً</h2><p>متن</p>'
+      + '<blockquote class="idea"><p>💡 فكّر فيها هكذا: تشبيه</p></blockquote><blockquote class="mem"><p>🧠 احفظ</p></blockquote>'
+      + '<blockquote class="warn"><p>⚠️ فخ</p></blockquote><blockquote class="star"><p>⭐ مهم</p></blockquote>'
+      + '<p>فكر فيها هكذا: الحاكم مثل لاعب</p><p>نص أخير</p>';
+    const big = stripBoxes(h, ['big']);
+    expect(big).not.toContain('ملخص');
+    expect(big).not.toContain('تابع');
+    expect(big).toContain('<h2 id="s1">أولاً</h2><p>متن</p>');
+    const r = stripBoxes(h, ['anal', 'mnem', 'trap']);
+    expect(r).not.toMatch(/تشبيه|احفظ|فخ|الحاكم/);
+    expect(r).toContain('⭐ مهم');
+    expect(r).toContain('نص أخير');
+  });
+
+  it('with every chip off, no labelled box of any subject is left on paper (all subjects)', async () => {
+    const { readFileSync, readdirSync } = await import('node:fs');
+    const left: string[] = [];
+    for (const id of readdirSync('content', { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)) {
+      for (const l of JSON.parse(readFileSync(`content/${id}/lessons.json`, 'utf8')) as { id: string; html: string }[]) {
+        const all = stripBoxes(l.html, ['ex', 'anal', 'link', 'mnem', 'trap', 'note', 'big']);
+        if (/<h2[^>]*>[^<]*الصورة الكبيرة/.test(all)) left.push(`${l.id} big`);
+        if (/<blockquote class="(idea|mem|warn|link|note)"/.test(all)) left.push(`${l.id} blockquote`);
+        if (/<p>[^<]*فك(ّ)?ر فيها/.test(all)) left.push(`${l.id} anal`);
+      }
+    }
+    expect(left).toEqual([]);
+  });
+
   it('essays: an exam sheet grouped by type, numbered, answers only when asked', () => {
     const [q] = itemChunks('essays', d, 1, 3);
     expect(q!.indexOf('التعاريف')).toBeLessThan(q!.indexOf('التعدادات'));

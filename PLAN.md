@@ -87,3 +87,7 @@ Search: first tap loads the 12 per-subject indexes in the background, merges res
 ## M13 — exam-night summary (Dec 2026)
 Hasan: «خانة الملخص … حتى يقوم الطالب بتدرستها في ليلة الامتحان». His choices: a summary per lesson; definitions + legal articles, periods and numbers, comparison tables, exam traps; a card on the subject page and in printing; all 13 subjects at once.
 Done: extracted verbatim from the lessons (tools/import/summary.ts), screen #/s/:id/summary with part chips, print kind «الملخص». Tests: summary.test.ts, content.test.ts, e2e/summary.mjs.
+
+## M14 — essays by lesson + ministerial MCQs (Dec 2026)
+Hasan: «ترتيب الاسئلة مقالية حسب دروس … في خانة درس تابع لها» and «اسئلة العقود المسماة والعقوبات … غالبية اسئلة اختيارات لان هذا مواد تقويمية وزارية واجعلها بنمط اسئلة وزارية».
+Done: essays screen opens on a by-lesson list (mixed test kept as a second tab); essay print grouped by lesson. Ministerial-style bank (stem ending «:», five options أ–هـ, «جميع ما ذكر»/«غير ما تم ذكره» last — format of the ministry's model papers) for uqud (294) and uqubat (264), every right answer grounded in a verbatim lesson quote; by-lesson practice, mock exam, lesson-end card, print paper with key. Existing essays of those subjects kept. Tests: wizari.test.ts, verify.test.ts, quiz.test.ts, content.test.ts, e2e/wizari.mjs, e2e/essays.mjs.

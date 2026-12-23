@@ -1,4 +1,5 @@
 import { loadEssays } from './essays';
+import { loadWizari } from './wizari';
 import { summarize } from './summary';
 import { assertSafeDeep } from './guard';
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -34,6 +35,8 @@ export function runImport(): SubjectMeta[] {
   const allLessons: Record<string, import('./schema').Lesson[]> = {};
   for (const def of SUBJECTS) {
     const r = importSubject(def.id);
+    const wizari = loadWizari(ROOT, def.id, r.lessons);
+    r.questions = [...r.questions, ...wizari];
     allLessons[def.id] = r.lessons;
     const dir = join(out, def.id);
     mkdirSync(dir, { recursive: true });
@@ -51,7 +54,7 @@ export function runImport(): SubjectMeta[] {
     for (const q of r.questions) if (q.lesson !== null) qsPer.set(q.lesson, (qsPer.get(q.lesson) ?? 0) + 1);
     const esPer = new Map<number, number>();
     for (const e of essays) esPer.set(e.lesson, (esPer.get(e.lesson) ?? 0) + 1);
-    write('index.json', r.lessons.map(({ html: _html, ...rest }) => ({ ...rest, cards: cardsPer.get(rest.n) ?? 0, questions: qsPer.get(rest.n) ?? 0, essays: esPer.get(rest.n) ?? 0 })));
+    write('index.json', r.lessons.map(({ html: _html, ...rest }) => ({ ...rest, cards: cardsPer.get(rest.n) ?? 0, questions: qsPer.get(rest.n) ?? 0, essays: esPer.get(rest.n) ?? 0, ...(wizari.length ? { wizari: wizari.filter((q) => q.lesson === rest.n).length } : {}) })));
     write('essays.json', essays);
     const summary = r.lessons.map(summarize);
     assertSafeDeep(`${def.id}/summary`, summary);
@@ -65,7 +68,7 @@ export function runImport(): SubjectMeta[] {
       mkdirSync(dirname(to), { recursive: true });
       cpSync(img.from, to);
     }
-    metas.push({ ...def, credit: 'إعداد: محمد الزمو', source: source(def.id), counts: { lessons: r.lessons.length, questions: r.questions.length, cards: r.cards.length, essays: essays.length } });
+    metas.push({ ...def, credit: 'إعداد: محمد الزمو', source: source(def.id), counts: { lessons: r.lessons.length, questions: r.questions.length, cards: r.cards.length, essays: essays.length, ...(wizari.length ? { wizari: wizari.length } : {}) } });
   }
   writeFileSync(join(out, 'subjects.json'), JSON.stringify(metas, null, 1) + '\n');
   // cross-subject links: candidates for review, and the reviewed ones that ship

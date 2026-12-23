@@ -80,4 +80,13 @@ describe('answering', () => {
   it('rejects impossible scores', async () => {
     await expect(finishLessonQuiz(db, 'ithbat:3', 101)).rejects.toThrow();
   });
+  it('ministerial questions: options shuffle but «جميع ما ذكر» / «غير ما تم ذكره» stay last, answer follows its text', () => {
+    const w: Question = { id: 'uqud:1:w1', lesson: 1, prompt: 'من خصائص البيع :', options: ['رضائي', 'ملزم', 'معاوضة', 'جميع ما ذكر', 'غير ما تم ذكره'], answer: 3, explain: '', wizari: true };
+    for (let seed = 0; seed < 50; seed++) {
+      const p = prepare(w, seed);
+      expect(p.options.slice(3)).toEqual(['جميع ما ذكر', 'غير ما تم ذكره']);
+      expect(p.options[p.answer]).toBe('جميع ما ذكر');
+      expect(p.order.map((i) => w.options[i])).toEqual(p.options);
+    }
+  });
 });

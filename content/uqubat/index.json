@@ -17,8 +17,9 @@
    "🗺️ خريطة المادة: خمسة فصول"
   ],
   "cards": 3,
-  "questions": 5,
-  "essays": 6
+  "questions": 17,
+  "essays": 6,
+  "wizari": 12
  },
  {
   "id": "uqubat:2",
@@ -38,8 +39,9 @@
    "🗺️ خريطة الذاكرة"
   ],
   "cards": 6,
-  "questions": 7,
-  "essays": 7
+  "questions": 19,
+  "essays": 7,
+  "wizari": 12
  },
  {
   "id": "uqubat:3",
@@ -58,8 +60,9 @@
    "⭐ ثالثاً: الطرق المادية الخمس (287/1)"
   ],
   "cards": 5,
-  "questions": 7,
-  "essays": 8
+  "questions": 19,
+  "essays": 8,
+  "wizari": 12
  },
  {
   "id": "uqubat:4",
@@ -80,8 +83,9 @@
    "🎬 القصة الثالثة: الشهادة المزوّرة والتعيين (استعمال المحرر المزور، م298)"
   ],
   "cards": 7,
-  "questions": 8,
-  "essays": 8
+  "questions": 20,
+  "essays": 8,
+  "wizari": 12
  },
  {
   "id": "uqubat:5",
@@ -101,8 +105,9 @@
    "🗺️ ملخص الحلقة الأولى"
   ],
   "cards": 4,
-  "questions": 5,
-  "essays": 6
+  "questions": 17,
+  "essays": 6,
+  "wizari": 12
  },
  {
   "id": "uqubat:6",
@@ -125,8 +130,9 @@
    "🗺️ ملخص الحلقة الثانية"
   ],
   "cards": 5,
-  "questions": 6,
-  "essays": 8
+  "questions": 18,
+  "essays": 8,
+  "wizari": 12
  },
  {
   "id": "uqubat:7",
@@ -148,8 +154,9 @@
    "🗺️ ملخص الحلقة الثالثة"
   ],
   "cards": 6,
-  "questions": 7,
-  "essays": 9
+  "questions": 19,
+  "essays": 9,
+  "wizari": 12
  },
  {
   "id": "uqubat:8",
@@ -172,8 +179,9 @@
    "🗺️ ملخص الحلقة الرابعة"
   ],
   "cards": 6,
-  "questions": 7,
-  "essays": 9
+  "questions": 19,
+  "essays": 9,
+  "wizari": 12
  },
  {
   "id": "uqubat:9",
@@ -195,8 +203,9 @@
    "🗺️ ملخص الحلقة الخامسة"
   ],
   "cards": 5,
-  "questions": 7,
-  "essays": 9
+  "questions": 19,
+  "essays": 9,
+  "wizari": 12
  },
  {
   "id": "uqubat:10",
@@ -215,8 +224,9 @@
    "⭐⭐ خلاصة الفصل الثاني كله"
   ],
   "cards": 5,
-  "questions": 8,
-  "essays": 8
+  "questions": 20,
+  "essays": 8,
+  "wizari": 12
  },
  {
   "id": "uqubat:11",
@@ -239,8 +249,9 @@
    "🗺️ خريطة الذاكرة"
   ],
   "cards": 7,
-  "questions": 8,
-  "essays": 9
+  "questions": 20,
+  "essays": 9,
+  "wizari": 12
  },
  {
   "id": "uqubat:12",
@@ -262,8 +273,9 @@
    "🗺️ خريطة الذاكرة"
   ],
   "cards": 6,
-  "questions": 8,
-  "essays": 8
+  "questions": 20,
+  "essays": 8,
+  "wizari": 12
  },
  {
   "id": "uqubat:13",
@@ -284,8 +296,9 @@
    "الشروع والمساهمة"
   ],
   "cards": 7,
-  "questions": 8,
-  "essays": 9
+  "questions": 20,
+  "essays": 9,
+  "wizari": 12
  },
  {
   "id": "uqubat:14",
@@ -306,8 +319,9 @@
    "🎬 القصة الخامسة: المفاجأة بالزنا (م409)"
   ],
   "cards": 7,
-  "questions": 8,
-  "essays": 7
+  "questions": 20,
+  "essays": 7,
+  "wizari": 12
  },
  {
   "id": "uqubat:15",
@@ -327,8 +341,9 @@
    "⭐ مقارنة الجرائم الماسة بالحياة"
   ],
   "cards": 7,
-  "questions": 8,
-  "essays": 9
+  "questions": 20,
+  "essays": 9,
+  "wizari": 12
  },
  {
   "id": "uqubat:16",
@@ -350,8 +365,9 @@
    "🎬 القصة الخامسة: الكرة الطائشة (الإيذاء الخطأ، م416)"
   ],
   "cards": 7,
-  "questions": 8,
-  "essays": 6
+  "questions": 20,
+  "essays": 6,
+  "wizari": 12
  },
  {
   "id": "uqubat:17",
@@ -370,8 +386,9 @@
    "🎬 القصة الثالثة: خطف البالغة (م423) وإعارة المحل (م425)"
   ],
   "cards": 6,
-  "questions": 8,
-  "essays": 7
+  "questions": 20,
+  "essays": 7,
+  "wizari": 12
  },
  {
   "id": "uqubat:18",
@@ -394,8 +411,9 @@
    "الجرائم الملحقة بالسرقة (447 – 450)"
   ],
   "cards": 7,
-  "questions": 8,
-  "essays": 9
+  "questions": 20,
+  "essays": 9,
+  "wizari": 12
  },
  {
   "id": "uqubat:19",
@@ -417,8 +435,9 @@
    "⭐ نصاب التعدد"
   ],
   "cards": 7,
-  "questions": 8,
-  "essays": 8
+  "questions": 20,
+  "essays": 8,
+  "wizari": 12
  },
  {
   "id": "uqubat:20",
@@ -441,8 +460,9 @@
    "⭐⭐ المقارنة الجامعة"
   ],
   "cards": 7,
-  "questions": 7,
-  "essays": 9
+  "questions": 19,
+  "essays": 9,
+  "wizari": 12
  },
  {
   "id": "uqubat:21",
@@ -463,8 +483,9 @@
    "الشروع والعقوبة"
   ],
   "cards": 8,
-  "questions": 8,
-  "essays": 7
+  "questions": 20,
+  "essays": 7,
+  "wizari": 12
  },
  {
   "id": "uqubat:22",
@@ -483,7 +504,8 @@
    "ملحق: التوسع التشريعي في جرائم الأموال"
   ],
   "cards": 8,
-  "questions": 8,
-  "essays": 9
+  "questions": 20,
+  "essays": 9,
+  "wizari": 12
  }
 ]

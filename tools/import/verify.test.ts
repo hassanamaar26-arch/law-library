@@ -1,4 +1,5 @@
 import { loadEssays } from './essays';
+import { loadWizari } from './wizari';
 // Verifies content/ against the original sources, counted independently of the importer.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -41,8 +42,18 @@ describe('content import', () => {
   it('subjects.json counts match the files', () => {
     for (const s of subjects) {
       const d = data[s.id]!;
-      expect(s.counts, s.id).toEqual({ lessons: d.lessons.length, questions: d.questions.length, cards: d.cards.length, essays: read<unknown[]>(`content/${s.id}/essays.json`).length });
+      expect(s.counts, s.id).toEqual({ lessons: d.lessons.length, questions: d.questions.length, cards: d.cards.length, essays: read<unknown[]>(`content/${s.id}/essays.json`).length, ...(s.counts.wizari ? { wizari: d.questions.filter((q) => q.wizari).length } : {}) });
     }
+  });
+
+  it('ministerial (وزاري) MCQs equal a fresh check of sources/wizari (right answers grounded in lesson text, 5 options)', () => {
+    for (const s of subjects) {
+      const fromSource = loadWizari(ROOT, s.id, data[s.id]!.lessons);
+      expect(data[s.id]!.questions.filter((q) => q.wizari), s.id).toEqual(fromSource);
+      for (const q of fromSource) expect(q.id.startsWith(`${s.id}:${q.lesson}:w`) && q.options.length === 5).toBe(true);
+    }
+    const WIZARI: Record<string, number> = { uqud: 294, uqubat: 264 };
+    for (const [id, n] of Object.entries(WIZARI)) expect(data[id]!.questions.filter((q) => q.wizari), id).toHaveLength(n);
   });
 
   it('essay questions equal a fresh check of sources/essays against the lessons (answers grounded in lesson text)', () => {
@@ -85,7 +96,7 @@ describe('content import', () => {
     const ls = D.chapters.flatMap((c: any) => c.lessons);
     const d = data.uqubat!;
     expect(d.lessons).toHaveLength(ls.length);
-    expect(d.questions).toHaveLength(ls.reduce((n: number, l: any) => n + l.quiz.length, 0) + D.exampool.length);
+    expect(d.questions.filter((q) => !q.wizari)).toHaveLength(ls.reduce((n: number, l: any) => n + l.quiz.length, 0) + D.exampool.length);
     expect(d.cards).toHaveLength(ls.reduce((n: number, l: any) => n + l.cards.length, 0));
     expect(d.extras.cases).toHaveLength(ls.reduce((n: number, l: any) => n + (l.cases?.length ?? 0), 0));
     const srcQ = ls.flatMap((l: any) => l.quiz);
@@ -120,9 +131,9 @@ describe('content import', () => {
 
   it('index.json is lessons.json without the text, plus each lesson\'s card and question counts', () => {
     for (const s of subjects) {
-      const idx = read<(Omit<Lesson, 'html'> & { cards: number; questions: number; essays: number })[]>(`content/${s.id}/index.json`);
+      const idx = read<(Omit<Lesson, 'html'> & { cards: number; questions: number; essays: number; wizari?: number })[]>(`content/${s.id}/index.json`);
       const { cards, questions } = data[s.id]!;
-      expect(idx).toEqual(data[s.id]!.lessons.map(({ html: _h, ...rest }) => ({ ...rest, cards: cards.filter((c) => c.lesson === rest.n).length, questions: questions.filter((q) => q.lesson === rest.n).length, essays: read<{ lesson: number }[]>(`content/${s.id}/essays.json`).filter((e) => e.lesson === rest.n).length })));
+      expect(idx).toEqual(data[s.id]!.lessons.map(({ html: _h, ...rest }) => ({ ...rest, cards: cards.filter((c) => c.lesson === rest.n).length, questions: questions.filter((q) => q.lesson === rest.n).length, essays: read<{ lesson: number }[]>(`content/${s.id}/essays.json`).filter((e) => e.lesson === rest.n).length, ...(s.counts.wizari ? { wizari: questions.filter((q) => q.wizari && q.lesson === rest.n).length } : {}) })));
       expect(idx.reduce((n, l) => n + l.cards, 0)).toBe(cards.length);
       expect(idx.reduce((n, l) => n + l.questions, 0)).toBe(questions.filter((q) => q.lesson !== null).length);
     }

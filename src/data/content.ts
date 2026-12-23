@@ -3,7 +3,7 @@ import subjectsJson from '../../content/subjects.json';
 import type { Lesson, Question, Card, SubjectMeta, Essay, EssayType } from '../../tools/import/schema';
 
 export type { Lesson, Question, Card, SubjectMeta, Essay, EssayType };
-export type LessonInfo = Omit<Lesson, 'html'> & { cards: number; questions: number; essays: number };
+export type LessonInfo = Omit<Lesson, 'html'> & { cards: number; questions: number; essays: number; wizari?: number };
 
 export const SUBJECTS = subjectsJson as SubjectMeta[];
 const byId = new Map(SUBJECTS.map((s) => [s.id, s]));

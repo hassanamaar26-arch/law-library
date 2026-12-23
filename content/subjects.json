@@ -176,9 +176,10 @@
   "source": "penal-special @ 7c17574",
   "counts": {
    "lessons": 22,
-   "questions": 196,
+   "questions": 460,
    "cards": 136,
-   "essays": 175
+   "essays": 175,
+   "wizari": 264
   }
  },
  {
@@ -192,9 +193,10 @@
   "source": "uqud-study @ a8cf617",
   "counts": {
    "lessons": 49,
-   "questions": 678,
+   "questions": 972,
    "cards": 764,
-   "essays": 231
+   "essays": 231,
+   "wizari": 294
   }
  },
  {

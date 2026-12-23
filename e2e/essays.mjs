@@ -63,8 +63,19 @@ ok(await mb.isVisible(), 'mistakes page offers the essay mistake');
 await mb.click(); await page.waitForTimeout(1200);
 ok((await text()).includes('1/1'), 'mistakes essay runner has that one question');
 
-// 4. subject practice by type
+// 4. subject screen: by lesson (default), then a mixed test by type
 await go('#/s/ithbat/essays');
+await shot('5-subject-lessons');
+const rowsL = page.locator('ol[aria-label="الأسئلة المقالية حسب الدروس"] > li');
+const nL = await rowsL.count();
+const firstT = await rowsL.first().innerText();
+ok(nL >= 25 && /الدرس 1\b|^1/.test(firstT) && /سؤالاً/.test(firstT), `by-lesson list: ${nL} lessons, first is lesson 1 with its count`);
+const sum = await page.evaluate(() => [...document.querySelectorAll('ol[aria-label="الأسئلة المقالية حسب الدروس"] > li')].reduce((a, li) => a + Number(/(\d+) سؤالاً/.exec(li.textContent)?.[1] ?? 0), 0));
+ok(sum === 168, `lesson counts add up to all 168 essays (${sum})`);
+await rowsL.nth(16).locator('a').click(); await page.waitForTimeout(1200);
+ok(page.url().includes('/l/17/essays') && (await text()).includes('الدرس 17'), 'tapping a lesson opens that lesson\'s essays');
+await go('#/s/ithbat/essays');
+await page.getByRole('tab', { name: 'امتحان تجريبي' }).click(); await page.waitForTimeout(400);
 await shot('5-subject');
 for (const t of ['التعدادات', 'التوضيح', 'المقارنات', 'التكلّم', 'ملء الفراغات']) await page.getByRole('button', { name: new RegExp(t) }).click();
 await page.getByRole('button', { name: /^ابدأ/ }).click(); await page.waitForTimeout(1000);
@@ -83,7 +94,8 @@ await page.evaluate(() => { window.__printSink = (h) => { window.__book = h; }; 
 await page.getByRole('button', { name: /اطبع الكل/ }).click();
 await page.waitForFunction(() => !!window.__book, null, { timeout: 60000 });
 const book = await page.evaluate(() => window.__book);
-ok(book.includes('التعاريف') && book.includes('التعدادات') && book.includes('class="ans"'), 'printed sheet: grouped by type, with model answers');
+ok(book.includes('التعاريف') && book.includes('التعدادات') && book.includes('class="ans"'), 'printed sheet: types and model answers');
+ok(book.indexOf('الأسئلة المقالية — الدرس 1') > -1 && book.indexOf('الأسئلة المقالية — الدرس 1') < book.indexOf('الأسئلة المقالية — الدرس 2') && book.indexOf('الأسئلة المقالية — الدرس 2') < book.indexOf('الأسئلة المقالية — الدرس 3'), 'printed sheet: grouped by lesson, in order');
 const p2 = await ctx.newPage();
 await p2.setContent(book, { waitUntil: 'load' });
 await p2.evaluate(() => document.fonts.ready);

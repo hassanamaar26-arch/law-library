@@ -124,10 +124,12 @@ describe('print list content', () => {
     expect(itemChunks('summary', { ...d, summary: [] }, 1, 3)).toEqual([]);
   });
 
-  it('essays: an exam sheet grouped by type, numbered, answers only when asked', () => {
+  it('essays: a sheet grouped by lesson (in order), types inside each lesson, answers only when asked', () => {
     const [q] = itemChunks('essays', d, 1, 3);
-    expect(q!.indexOf('التعاريف')).toBeLessThan(q!.indexOf('التعدادات'));
-    expect(q).toMatch(/<b>1\.<\/b> سؤال 1e1[\s\S]*<b>2\.<\/b> سؤال 2e1[\s\S]*<b>3\.<\/b> سؤال 1e2/);
+    const at = (t: string) => q!.indexOf(t);
+    expect(at('الأسئلة المقالية — الدرس 1')).toBeLessThan(at('الأسئلة المقالية — الدرس 2'));
+    expect(at('الأسئلة المقالية — الدرس 2')).toBeLessThan(at('الأسئلة المقالية — الدرس 3'));
+    expect(q).toMatch(/الدرس 1[\s\S]*التعاريف[\s\S]*<b>1\.<\/b> سؤال 1e1[\s\S]*التعدادات[\s\S]*<b>2\.<\/b> سؤال 1e2[\s\S]*الدرس 2[\s\S]*<b>1\.<\/b> سؤال 2e1/);
     expect(q).toContain('الإثبات هو ........ الدليل');
     expect(q).not.toContain('جواب');
     const [a] = itemChunks('essays-answers', d, 1, 1);
@@ -135,5 +137,18 @@ describe('print list content', () => {
     expect(a).toContain('<li>أولى</li>');
     expect(a).not.toContain('سؤال 2e1');
     expect(itemTitle({ kind: 'essays-answers', from: 1, to: 3 })).toBe('الأسئلة المقالية مع الأجوبة — الدروس 1–3');
+  });
+  it('wizari: a ministerial paper per lesson, options أ–هـ in order, key only with answers; not mixed into «الأسئلة»', () => {
+    const W = (lesson: number, k: number, answer: number): Question => ({ id: `s:${lesson}:w${k}`, lesson, prompt: `سؤال وزاري ${lesson}w${k} :`, options: ['ألف', 'باء', 'جيم', 'جميع ما ذكر', 'غير ما تم ذكره'], answer, explain: '', wizari: true });
+    const dw = { ...d, questions: [...d.questions, W(2, 1, 3), W(1, 1, 0), W(1, 2, 4)] };
+    const [p] = itemChunks('wizari', dw, 1, 3);
+    expect(p!.indexOf('الأسئلة الوزارية — الدرس 1')).toBeLessThan(p!.indexOf('الأسئلة الوزارية — الدرس 2'));
+    expect(p).toMatch(/<b>أ-<\/b> ألف[\s\S]*<b>هـ-<\/b> غير ما تم ذكره/);
+    expect(p).not.toContain('مفتاح الأجوبة');
+    const [a] = itemChunks('wizari-answers', dw, 1, 1);
+    expect(a).toContain('مفتاح الأجوبة:</b> 1-أ  ·  2-هـ');
+    expect(a).not.toContain('2w1');
+    expect(itemChunks('questions', dw, 1, 3)[0]).not.toContain('سؤال وزاري');
+    expect(itemChunks('wizari', d, 1, 3)).toEqual([]);
   });
 });

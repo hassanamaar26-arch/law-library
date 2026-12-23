@@ -1,3 +1,4 @@
+import { isCatchAll } from '../../lib/catchAll';
 import type { Question } from '../../data/content';
 import type { LawDB, Attempt } from '../../data/db';
 import { bump } from '../progress/progress';
@@ -31,7 +32,10 @@ export const pickQuestions = (all: Question[], n: number, seed: number): Questio
 export interface Prepared extends Question { order: number[] }
 /** Shuffles the options; `answer` points at the same text as before. */
 export function prepare(q: Question, seed: number): Prepared {
-  const order = shuffle(q.options.map((_, i) => i), rng(seed ^ hash(q.id)));
+  // «جميع ما ذكر» and the like only make sense after the other options, so they keep their place at the end.
+  const idx = q.options.map((_, i) => i);
+  const tail = idx.filter((i) => isCatchAll(q.options[i]!));
+  const order = [...shuffle(idx.filter((i) => !tail.includes(i)), rng(seed ^ hash(q.id))), ...tail];
   return { ...q, options: order.map((i) => q.options[i]!), answer: order.indexOf(q.answer), order };
 }
 function hash(s: string) {

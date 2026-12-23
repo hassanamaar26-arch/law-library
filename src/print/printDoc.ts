@@ -84,6 +84,12 @@ ${page}.pl-doc { font-family: 'Amiri', Roboto, 'Segoe UI', Arial, sans-serif; fo
 .pl-doc .pq .ans { font-size: 10.5pt; color: #333; margin-top: 2pt; }
 .pl-doc .pc { break-inside: avoid; border: 0.75pt solid #999; border-radius: 4pt; padding: 6pt 9pt; margin: 0 0 8pt; }
 .pl-doc .pc b { display: block; margin-bottom: 2pt; }
+.pl-doc h3.es-type { margin: 0.6em 0 0.25em; font-size: 0.95em; font-weight: 700; color: #92400E; break-after: avoid; }
+.pl-doc ul.wz-o { list-style: none; margin: 0; padding: 0 12pt 0 0; display: flex; flex-wrap: wrap; gap: 1pt 16pt; }
+.pl-doc ul.wz-o li { margin: 0; }
+.pl-doc ul.wz-o li b { color: #0369A1; }
+.pl-doc ul.wz-o li.ok { font-weight: 700; text-decoration: underline; }
+.pl-doc .wz-key { break-inside: avoid; margin: 6pt 0 10pt; padding: 4pt 8pt; border: 0.75pt solid #BAE6FD; border-right: 3pt solid #0369A1; background: #F0F9FF; font-size: 0.92em; }
 .smx, .pg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .pl-doc .smx { --navy: #1E1B4B; }
 .pl-doc .smx .s-defs { --c: #4338CA; --bg: #F3F4FF; --ln: #C9CCF5; }

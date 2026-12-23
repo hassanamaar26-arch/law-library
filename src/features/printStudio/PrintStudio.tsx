@@ -9,7 +9,7 @@ import { DENSITIES, DENSITY_LABEL, type Density } from '../../print/density';
 import { BOX_KINDS, BOX_LABEL, clampPages, flowHtml, itemChunks, itemTitle, KIND_LABEL, subjectPictures, type BoxKind, type PrintItem, type PrintKind, type SubjectData } from './content';
 
 const CREDIT = 'إعداد: محمد الزمو';
-const KINDS: PrintKind[] = ['text', 'summary', 'questions', 'answers', 'essays', 'essays-answers', 'cards', 'pictures'];
+const KINDS: PrintKind[] = ['text', 'summary', 'questions', 'answers', 'wizari', 'wizari-answers', 'essays', 'essays-answers', 'cards', 'pictures'];
 
 // ---- data + layout (cached for the session: the editor and «اطبع الكل» reuse the same pages) ----
 const dataCache = new Map<string, Promise<SubjectData>>();
@@ -182,7 +182,7 @@ export function PrintPartEditor() {
   const { data: pics } = useAsync(async () => subjectPictures(await subjectData(subject)).length, [subject]);
   const s = subjectById(subject)!;
   const babs = useMemo(() => (idx ? groupLessons(idx) : []), [idx]);
-  const available: Record<PrintKind, boolean> = { text: true, summary: true, questions: s.counts.questions > 0, answers: s.counts.questions > 0, essays: s.counts.essays > 0, 'essays-answers': s.counts.essays > 0, cards: s.counts.cards > 0, pictures: (pics ?? 0) > 0 };
+  const available: Record<PrintKind, boolean> = { text: true, summary: true, questions: s.counts.questions > 0, answers: s.counts.questions > 0, essays: s.counts.essays > 0, 'essays-answers': s.counts.essays > 0, wizari: (s.counts.wizari ?? 0) > 0, 'wizari-answers': (s.counts.wizari ?? 0) > 0, cards: s.counts.cards > 0, pictures: (pics ?? 0) > 0 };
   const units = kind === 'pictures' ? Array.from({ length: pics ?? 0 }, (_, i) => ({ n: i + 1, label: `صورة ${i + 1}` })) : (idx ?? []).map((l) => ({ n: l.n, label: `${l.num}: ${l.title}` }));
 
   // a new subject/kind: whole range by default (unless we are loading the edited entry)

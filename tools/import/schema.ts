@@ -11,7 +11,7 @@ export interface SubjectMeta {
   icon: string; // key of the icon set
   credit: string;
   source: string; // repo @ commit
-  counts: { lessons: number; questions: number; cards: number; essays: number };
+  counts: { lessons: number; questions: number; cards: number; essays: number; wizari?: number };
 }
 
 export interface Lesson {
@@ -36,6 +36,7 @@ export interface Question {
   options: string[];
   answer: number; // index into options (app shuffles)
   explain: string;
+  wizari?: true; // ministerial-style MCQ (sources/wizari), five options, catch-alls last
 }
 
 /** Essay-style question types of the written exam (Dec 2026): تعريف، تعداد، توضيح، تكلّم، ملء فراغ. */

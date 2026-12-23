@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 import { db } from '../../data/db';
-import { loadEssays, subjectById, SUBJECTS, type Essay, type EssayType } from '../../data/content';
+import { loadEssays, loadIndex, subjectById, SUBJECTS, type Essay, type EssayType } from '../../data/content';
 import { useAsync } from '../../ui/useLive';
 import { Icon } from '../../ui/Icon';
 import { mistakesToPractice } from '../quiz/quiz';
@@ -20,25 +20,28 @@ export function LessonEssays() {
   const lessonId = `${id}:${n}`;
   const guided = useGuided(id);
   const { data } = useAsync(() => loadEssays(id), [id]);
-  const list = useMemo(() => data?.filter((e) => e.lesson === Number(n)) ?? null, [data, n]);
+  const list = useMemo(() => data?.filter((e) => e.lesson === Number(n)).sort((a, b) => TYPES.indexOf(a.type) - TYPES.indexOf(b.type)) ?? null, [data, n]);
   if (!list) return <Loading />;
   if (guided.ready && guided.locked.has(lessonId)) return <LockedLesson subject={id} before={guided.before(lessonId)} />;
   return <EssayRunner essays={list} title={`أسئلة مقالية — الدرس ${n} · ${subjectById(id)?.short ?? ''}`} backTo={`/s/${id}/l/${n}`} lessonLink={lessonLink} />;
 }
 
-/** #/s/:id/essays — a subject's essay questions, by type (like the written exam). */
+/** #/s/:id/essays — a subject's essay questions: by lesson (default) or a mixed test by type (like the written exam). */
 export function SubjectEssays() {
   const { id = '' } = useParams();
   const [sp, setSp] = useSearchParams();
   const s = subjectById(id);
   const { data } = useAsync(() => loadEssays(id), [id]);
+  const { data: index } = useAsync(() => loadIndex(id), [id]);
+  const guided = useGuided(id);
+  const view = sp.get('v') === 'test' ? 'test' : 'lessons';
   const [types, setTypes] = useState<EssayType[]>(TYPES);
   const [count, setCount] = useState(15);
   const started = sp.get('go') === '1';
   const pool = useMemo(() => data?.filter((e) => types.includes(e.type)) ?? [], [data, types]);
   const picked = useMemo(() => [...pool].sort(() => Math.random() - 0.5).slice(0, count), [pool, count, started]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!data || !s) return <Loading />;
-  if (started) return <EssayRunner essays={picked} title={`أسئلة مقالية — ${s.short}`} backTo={`/s/${id}/essays`} lessonLink={lessonLink} />;
+  if (started) return <EssayRunner essays={picked} title={`أسئلة مقالية — ${s.short}`} backTo={`/s/${id}/essays?v=test`} lessonLink={lessonLink} />;
   return (
     <main className="relative min-h-dvh">
       <div className="mx-auto flex max-w-xl flex-col gap-4 px-[18px] pt-14 pb-36">
@@ -53,6 +56,35 @@ export function SubjectEssays() {
           <div className="glass rounded-[22px] p-5 text-sm leading-relaxed text-text-2">أسئلة هذي المادة المقالية بعدها تنكتب. موجودة هسه بـ: {SUBJECTS.filter((x) => x.counts.essays).map((x) => x.short).join('، ') || '—'}.</div>
         ) : (
           <>
+            <div role="tablist" aria-label="طريقة العرض" className="grid grid-cols-2 gap-1 rounded-2xl border border-white/10 bg-white/5 p-1">
+              {([['lessons', 'حسب الدروس'], ['test', 'امتحان تجريبي']] as const).map(([v, label]) => (
+                <button key={v} role="tab" aria-selected={view === v} onClick={() => setSp(v === 'test' ? { v } : {}, { replace: true })}
+                  className={`h-10 rounded-xl text-sm ${view === v ? 'bg-[rgba(245,158,11,0.18)] font-bold text-text' : 'text-muted'}`}>{label}</button>
+              ))}
+            </div>
+            {view === 'lessons' ? (
+              <ol aria-label="الأسئلة المقالية حسب الدروس" className="flex flex-col gap-2">
+                {(index ?? []).flatMap((l) => {
+                  const qs = data.filter((e) => e.lesson === l.n);
+                  if (!qs.length) return [];
+                  const locked = guided.ready && guided.locked.has(l.id);
+                  const kinds = TYPES.filter((t) => qs.some((e) => e.type === t));
+                  return [
+                    <li key={l.n}>
+                      <Link to={`/s/${id}/l/${l.n}/essays`} className={`glass flex items-center gap-3 rounded-[18px] p-3.5 ${locked ? 'opacity-50' : ''}`}>
+                        <span className="flex h-10 w-10 flex-none items-center justify-center rounded-[13px] bg-[rgba(245,158,11,0.14)] text-sm font-bold text-amber">{l.n}</span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-xs text-muted">{l.num}</span>
+                          <span className="block truncate text-[15px] font-semibold">{l.title}</span>
+                          <span className="block text-xs text-text-2">{qs.length} سؤالاً · {kinds.map((t) => TYPE_NAME[t]).join('، ')}</span>
+                        </span>
+                        {locked ? <span className="text-xs text-muted">مقفول</span> : <Icon name="back" size={18} className="rotate-180 text-muted" />}
+                      </Link>
+                    </li>,
+                  ];
+                })}
+              </ol>
+            ) : (<>
             <p className="text-[13px] leading-relaxed text-text-2">مثل الامتحان: تعاريف، تعدادات، توضيح، مقارنات، تكلّم، وملء فراغات. كل جواب نموذجي مأخوذ من نص الدرس.</p>
             <fieldset className="flex flex-col gap-2">
               <legend className="mb-1.5 text-sm font-semibold">الأنواع</legend>
@@ -80,7 +112,8 @@ export function SubjectEssays() {
                 ))}
               </div>
             </fieldset>
-            <button disabled={!pool.length} onClick={() => setSp({ go: '1' })} className="btn-primary h-13 disabled:opacity-40">ابدأ ({Math.min(count, pool.length)} سؤالاً)</button>
+            <button disabled={!pool.length} onClick={() => setSp({ v: 'test', go: '1' })} className="btn-primary h-13 disabled:opacity-40">ابدأ ({Math.min(count, pool.length)} سؤالاً)</button>
+            </>)}
           </>
         )}
       </div>

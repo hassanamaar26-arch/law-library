@@ -236,6 +236,16 @@ export function LessonReader() {
                 seg.kind === 'html' ? <div key={i} dangerouslySetInnerHTML={{ __html: seg.html }} /> : <Masala key={i} title={seg.title} data={seg.data} />,
               )}
             </div>
+            {(index?.find((l) => l.n === n)?.wizari ?? 0) > 0 && (
+              <Link to={`/s/${id}/l/${n}/wizari`} className="mt-8 flex min-h-14 items-center gap-3 rounded-[20px] border border-[rgba(56,189,248,0.45)] bg-[rgba(56,189,248,0.10)] px-4 py-3">
+                <Icon name="check" size={20} color="#7DD3FC" />
+                <span className="flex flex-1 flex-col">
+                  <span className="text-sm font-bold">الأسئلة الوزارية لهذا الدرس</span>
+                  <span className="text-xs text-text-2">{index!.find((l) => l.n === n)!.wizari} أسئلة اختيار بنمط الامتحان الوزاري</span>
+                </span>
+                <Icon name="next" size={18} color="#7DD3FC" />
+              </Link>
+            )}
             {(index?.find((l) => l.n === n)?.essays ?? 0) > 0 && (
               <Link to={`/s/${id}/l/${n}/essays`} className="mt-8 flex min-h-14 items-center gap-3 rounded-[20px] border border-[rgba(245,158,11,0.4)] bg-[rgba(245,158,11,0.10)] px-4 py-3">
                 <Icon name="pen" size={20} color="#FCD34D" />

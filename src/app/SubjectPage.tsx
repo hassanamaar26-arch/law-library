@@ -90,6 +90,16 @@ export function SubjectPage() {
             </span>
             <Icon name="next" size={18} color="#94A3B8" />
           </Link>
+          {(s.counts.wizari ?? 0) > 0 && (
+            <Link to={`/s/${id}/wizari`} className="col-span-2 flex items-center gap-3 rounded-[18px] border border-[rgba(56,189,248,0.45)] bg-[rgba(56,189,248,0.10)] p-3.5">
+              <Icon name="check" size={20} color="#7DD3FC" />
+              <span className="flex flex-1 flex-col">
+                <span className="text-sm font-semibold">الأسئلة الوزارية</span>
+                <span className="text-xs text-text-2">{s.counts.wizari} سؤالاً بنمط الامتحان الوزاري التقويمي — خمس خيارات</span>
+              </span>
+              <Icon name="next" size={18} color="#94A3B8" />
+            </Link>
+          )}
           {s.counts.essays > 0 && (
             <Link to={`/s/${id}/essays`} className="col-span-2 flex items-center gap-3 rounded-[18px] border border-[rgba(245,158,11,0.4)] bg-[rgba(245,158,11,0.10)] p-3.5">
               <Icon name="pen" size={20} color="#FCD34D" />

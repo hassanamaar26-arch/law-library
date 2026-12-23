@@ -14,6 +14,7 @@ import { BottomNav } from '../ui/BottomNav';
 import { PrivacyPage } from '../features/settings/PrivacyPage';
 import { PrintPartEditor, PrintStudio } from '../features/printStudio/PrintStudio';
 import { LessonEssays, MistakeEssays, SubjectEssays } from '../features/essays/pages';
+import { LessonWizari, SubjectWizari } from '../features/wizari/pages';
 import { SummaryPage } from '../features/summary/SummaryPage';
 import { ErrorBoundary, NotFound } from '../ui/ErrorBoundary';
 
@@ -48,6 +49,8 @@ function Screens() {
         <Route path="/s/:id/l/:n/quiz" element={<LessonQuiz />} />
         <Route path="/s/:id/l/:n/essays" element={<LessonEssays />} />
         <Route path="/s/:id/essays" element={<SubjectEssays />} />
+        <Route path="/s/:id/l/:n/wizari" element={<LessonWizari />} />
+        <Route path="/s/:id/wizari" element={<SubjectWizari />} />
         <Route path="/s/:id/summary" element={<SummaryPage />} />
         <Route path="/s/:id/questions" element={<SubjectPractice />} />
         <Route path="/mistakes" element={<MistakesPage />} />

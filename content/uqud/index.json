@@ -13,8 +13,9 @@
    "خصائص عقد البيع"
   ],
   "cards": 23,
-  "questions": 22,
-  "essays": 5
+  "questions": 28,
+  "essays": 5,
+  "wizari": 6
  },
  {
   "id": "uqud:2",
@@ -28,8 +29,9 @@
   "minutes": 3,
   "sections": [],
   "cards": 11,
-  "questions": 10,
-  "essays": 6
+  "questions": 16,
+  "essays": 6,
+  "wizari": 6
  },
  {
   "id": "uqud:3",
@@ -46,8 +48,9 @@
    "الإيجاب الموجّه للجمهور (م80)"
   ],
   "cards": 22,
-  "questions": 18,
-  "essays": 6
+  "questions": 24,
+  "essays": 6,
+  "wizari": 6
  },
  {
   "id": "uqud:4",
@@ -63,8 +66,9 @@
    "خيار الرؤية (م517)"
   ],
   "cards": 24,
-  "questions": 14,
-  "essays": 6
+  "questions": 20,
+  "essays": 6,
+  "wizari": 6
  },
  {
   "id": "uqud:5",
@@ -81,8 +85,9 @@
    "المرحلة الثانية: البيع التام"
   ],
   "cards": 17,
-  "questions": 15,
-  "essays": 6
+  "questions": 21,
+  "essays": 6,
+  "wizari": 6
  },
  {
   "id": "uqud:6",
@@ -98,8 +103,9 @@
    "البيع بشرط الخيار (م509)"
   ],
   "cards": 11,
-  "questions": 9,
-  "essays": 5
+  "questions": 15,
+  "essays": 5,
+  "wizari": 6
  },
  {
   "id": "uqud:7",
@@ -115,8 +121,9 @@
    "البيع بالعربون (م92)"
   ],
   "cards": 34,
-  "questions": 36,
-  "essays": 5
+  "questions": 42,
+  "essays": 5,
+  "wizari": 6
  },
  {
   "id": "uqud:8",
@@ -133,8 +140,9 @@
    "الأشياء المستقبلية والتركة"
   ],
   "cards": 19,
-  "questions": 10,
-  "essays": 5
+  "questions": 16,
+  "essays": 5,
+  "wizari": 6
  },
  {
   "id": "uqud:9",
@@ -152,8 +160,9 @@
    "3. الثمن الجدّي"
   ],
   "cards": 17,
-  "questions": 21,
-  "essays": 6
+  "questions": 27,
+  "essays": 6,
+  "wizari": 6
  },
  {
   "id": "uqud:10",
@@ -170,8 +179,9 @@
    "المنقول المعيّن بالنوع (م531)"
   ],
   "cards": 7,
-  "questions": 7,
-  "essays": 5
+  "questions": 13,
+  "essays": 5,
+  "wizari": 6
  },
  {
   "id": "uqud:11",
@@ -188,8 +198,9 @@
    "بعد التسجيل"
   ],
   "cards": 12,
-  "questions": 7,
-  "essays": 5
+  "questions": 13,
+  "essays": 5,
+  "wizari": 6
  },
  {
   "id": "uqud:12",
@@ -205,8 +216,9 @@
    "النقص والزيادة (م546)"
   ],
   "cards": 19,
-  "questions": 21,
-  "essays": 5
+  "questions": 27,
+  "essays": 5,
+  "wizari": 6
  },
  {
   "id": "uqud:13",
@@ -222,8 +234,9 @@
    "الهلاك قبل التسليم"
   ],
   "cards": 18,
-  "questions": 19,
-  "essays": 5
+  "questions": 25,
+  "essays": 5,
+  "wizari": 6
  },
  {
   "id": "uqud:14",
@@ -240,8 +253,9 @@
    "2. تعرض الغير"
   ],
   "cards": 14,
-  "questions": 10,
-  "essays": 5
+  "questions": 16,
+  "essays": 5,
+  "wizari": 6
  },
  {
   "id": "uqud:15",
@@ -258,8 +272,9 @@
    "تعديل الضمان باتفاق (م556)"
   ],
   "cards": 21,
-  "questions": 24,
-  "essays": 6
+  "questions": 30,
+  "essays": 6,
+  "wizari": 6
  },
  {
   "id": "uqud:16",
@@ -275,8 +290,9 @@
    "العيب الخفي × الغلط"
   ],
   "cards": 22,
-  "questions": 19,
-  "essays": 4
+  "questions": 25,
+  "essays": 4,
+  "wizari": 6
  },
  {
   "id": "uqud:17",
@@ -292,8 +308,9 @@
    "متى يمتنع الرد ويبقى نقصان الثمن فقط؟"
   ],
   "cards": 16,
-  "questions": 11,
-  "essays": 5
+  "questions": 17,
+  "essays": 5,
+  "wizari": 6
  },
  {
   "id": "uqud:18",
@@ -309,8 +326,9 @@
    "1. دفع الثمن"
   ],
   "cards": 12,
-  "questions": 17,
-  "essays": 5
+  "questions": 23,
+  "essays": 5,
+  "wizari": 6
  },
  {
   "id": "uqud:19",
@@ -328,8 +346,9 @@
    "الوكلاء والنواب (م592)"
   ],
   "cards": 16,
-  "questions": 11,
-  "essays": 4
+  "questions": 17,
+  "essays": 4,
+  "wizari": 6
  },
  {
   "id": "uqud:20",
@@ -346,8 +365,9 @@
    "منع عمال القضاء والمحامين"
   ],
   "cards": 11,
-  "questions": 9,
-  "essays": 5
+  "questions": 15,
+  "essays": 5,
+  "wizari": 6
  },
  {
   "id": "uqud:21",
@@ -364,8 +384,9 @@
    "بيع ملك الغير"
   ],
   "cards": 24,
-  "questions": 27,
-  "essays": 5
+  "questions": 33,
+  "essays": 5,
+  "wizari": 6
  },
  {
   "id": "uqud:22",
@@ -381,8 +402,9 @@
    "الخصائص"
   ],
   "cards": 15,
-  "questions": 11,
-  "essays": 5
+  "questions": 17,
+  "essays": 5,
+  "wizari": 6
  },
  {
   "id": "uqud:23",
@@ -398,8 +420,9 @@
    "5. حق الانتفاع"
   ],
   "cards": 26,
-  "questions": 24,
-  "essays": 5
+  "questions": 30,
+  "essays": 5,
+  "wizari": 6
  },
  {
   "id": "uqud:24",
@@ -416,8 +439,9 @@
    "من له حق الإيجار؟"
   ],
   "cards": 8,
-  "questions": 7,
-  "essays": 4
+  "questions": 13,
+  "essays": 4,
+  "wizari": 6
  },
  {
   "id": "uqud:25",
@@ -434,8 +458,9 @@
    "ثانياً: العقار السكني الخالي (م20)"
   ],
   "cards": 9,
-  "questions": 11,
-  "essays": 4
+  "questions": 17,
+  "essays": 4,
+  "wizari": 6
  },
  {
   "id": "uqud:26",
@@ -452,8 +477,9 @@
    "نطاق قانون إيجار العقار"
   ],
   "cards": 17,
-  "questions": 14,
-  "essays": 4
+  "questions": 20,
+  "essays": 4,
+  "wizari": 6
  },
  {
   "id": "uqud:27",
@@ -470,8 +496,9 @@
    "الأجرة في قانون إيجار العقار"
   ],
   "cards": 9,
-  "questions": 14,
-  "essays": 5
+  "questions": 20,
+  "essays": 5,
+  "wizari": 6
  },
  {
   "id": "uqud:28",
@@ -489,8 +516,9 @@
    "3. هلاك المأجور (م751)"
   ],
   "cards": 17,
-  "questions": 19,
-  "essays": 4
+  "questions": 25,
+  "essays": 4,
+  "wizari": 6
  },
  {
   "id": "uqud:29",
@@ -508,8 +536,9 @@
    "6. الإخبار والإيداع"
   ],
   "cards": 10,
-  "questions": 8,
-  "essays": 4
+  "questions": 14,
+  "essays": 4,
+  "wizari": 6
  },
  {
   "id": "uqud:30",
@@ -526,8 +555,9 @@
    "امتياز المؤجر"
   ],
   "cards": 16,
-  "questions": 12,
-  "essays": 4
+  "questions": 18,
+  "essays": 4,
+  "wizari": 6
  },
  {
   "id": "uqud:31",
@@ -545,8 +575,9 @@
    "المصروفات والمحدثات"
   ],
   "cards": 13,
-  "questions": 13,
-  "essays": 5
+  "questions": 19,
+  "essays": 5,
+  "wizari": 6
  },
  {
   "id": "uqud:32",
@@ -563,8 +594,9 @@
    "الإيجار من الباطن والتنازل"
   ],
   "cards": 17,
-  "questions": 11,
-  "essays": 5
+  "questions": 17,
+  "essays": 5,
+  "wizari": 6
  },
  {
   "id": "uqud:33",
@@ -581,8 +613,9 @@
    "آثار التنازل"
   ],
   "cards": 8,
-  "questions": 7,
-  "essays": 4
+  "questions": 13,
+  "essays": 4,
+  "wizari": 6
  },
  {
   "id": "uqud:34",
@@ -599,8 +632,9 @@
    "الأسباب الطارئة"
   ],
   "cards": 26,
-  "questions": 28,
-  "essays": 5
+  "questions": 34,
+  "essays": 5,
+  "wizari": 6
  },
  {
   "id": "uqud:35",
@@ -617,8 +651,9 @@
    "في قانون إيجار العقار"
   ],
   "cards": 12,
-  "questions": 6,
-  "essays": 4
+  "questions": 12,
+  "essays": 4,
+  "wizari": 6
  },
  {
   "id": "uqud:36",
@@ -634,8 +669,9 @@
    "1. عدم دفع الأجرة (م17/1/أ)"
   ],
   "cards": 11,
-  "questions": 6,
-  "essays": 4
+  "questions": 12,
+  "essays": 4,
+  "wizari": 6
  },
  {
   "id": "uqud:37",
@@ -652,8 +688,9 @@
    "7. الضرورة الملجئة (م17/ك)"
   ],
   "cards": 6,
-  "questions": 7,
-  "essays": 4
+  "questions": 13,
+  "essays": 4,
+  "wizari": 6
  },
  {
   "id": "uqud:38",
@@ -670,8 +707,9 @@
    "التكييف القانوني"
   ],
   "cards": 14,
-  "questions": 10,
-  "essays": 4
+  "questions": 16,
+  "essays": 4,
+  "wizari": 6
  },
  {
   "id": "uqud:39",
@@ -685,8 +723,9 @@
   "minutes": 3,
   "sections": [],
   "cards": 23,
-  "questions": 16,
-  "essays": 4
+  "questions": 22,
+  "essays": 4,
+  "wizari": 6
  },
  {
   "id": "uqud:40",
@@ -703,8 +742,9 @@
    "المحل"
   ],
   "cards": 21,
-  "questions": 22,
-  "essays": 4
+  "questions": 28,
+  "essays": 4,
+  "wizari": 6
  },
  {
   "id": "uqud:41",
@@ -721,8 +761,9 @@
    "جزاء الإخلال بالإنجاز (م868)"
   ],
   "cards": 15,
-  "questions": 7,
-  "essays": 4
+  "questions": 13,
+  "essays": 4,
+  "wizari": 6
  },
  {
   "id": "uqud:42",
@@ -740,8 +781,9 @@
    "الضمان العادي (م875)"
   ],
   "cards": 16,
-  "questions": 14,
-  "essays": 4
+  "questions": 20,
+  "essays": 4,
+  "wizari": 6
  },
  {
   "id": "uqud:43",
@@ -759,8 +801,9 @@
    "العيوب القديمة والطارئة"
   ],
   "cards": 16,
-  "questions": 11,
-  "essays": 5
+  "questions": 17,
+  "essays": 5,
+  "wizari": 6
  },
  {
   "id": "uqud:44",
@@ -777,8 +820,9 @@
    "التضامن والتوزيع الداخلي"
   ],
   "cards": 20,
-  "questions": 19,
-  "essays": 5
+  "questions": 25,
+  "essays": 5,
+  "wizari": 6
  },
  {
   "id": "uqud:45",
@@ -795,8 +839,9 @@
    "2. التسلّم والقبول"
   ],
   "cards": 9,
-  "questions": 6,
-  "essays": 5
+  "questions": 12,
+  "essays": 5,
+  "wizari": 6
  },
  {
   "id": "uqud:46",
@@ -810,8 +855,9 @@
   "minutes": 3,
   "sections": [],
   "cards": 12,
-  "questions": 11,
-  "essays": 4
+  "questions": 17,
+  "essays": 4,
+  "wizari": 6
  },
  {
   "id": "uqud:47",
@@ -829,8 +875,9 @@
    "الاستثناء الثاني: الظروف الطارئة (م878، م146/2)"
   ],
   "cards": 9,
-  "questions": 7,
-  "essays": 4
+  "questions": 13,
+  "essays": 4,
+  "wizari": 6
  },
  {
   "id": "uqud:48",
@@ -847,8 +894,9 @@
    "التنازل عن المقاولة"
   ],
   "cards": 8,
-  "questions": 7,
-  "essays": 4
+  "questions": 13,
+  "essays": 4,
+  "wizari": 6
  },
  {
   "id": "uqud:49",
@@ -865,7 +913,8 @@
    "مقارنة حالات تحلّل رب العمل"
   ],
   "cards": 11,
-  "questions": 13,
-  "essays": 5
+  "questions": 19,
+  "essays": 5,
+  "wizari": 6
  }
 ]

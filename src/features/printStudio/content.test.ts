@@ -25,9 +25,10 @@ describe('print list content', () => {
 
   it('questions: lessons with questions only, exam-pool questions left out; answers marked only when asked', () => {
     const [q] = itemChunks('questions', d, 1, 3);
-    expect(q).toContain('أسئلة الدرس 1');
-    expect(q).toContain('أسئلة الدرس 3');
-    expect(q).not.toContain('أسئلة الدرس 2');
+    expect(q).toContain('<h1 class="qx-cover"><span class="k">أسئلة الاختيارات</span><span class="t">الدرس 1 – الدرس 3</span><span class="m">3 سؤالاً</span>');
+    expect(q).toContain('<span class="k">الدرس 1</span>');
+    expect(q).toContain('<span class="k">الدرس 3</span>');
+    expect(q).not.toContain('<span class="k">الدرس 2</span>');
     expect(q).not.toContain('سؤال null');
     expect(q).not.toContain('class="ok"');
     expect(itemChunks('answers', d, 1, 1)[0]).toContain('class="ok"');
@@ -127,9 +128,12 @@ describe('print list content', () => {
   it('essays: a sheet grouped by lesson (in order), types inside each lesson, answers only when asked', () => {
     const [q] = itemChunks('essays', d, 1, 3);
     const at = (t: string) => q!.indexOf(t);
-    expect(at('الأسئلة المقالية — الدرس 1')).toBeLessThan(at('الأسئلة المقالية — الدرس 2'));
-    expect(at('الأسئلة المقالية — الدرس 2')).toBeLessThan(at('الأسئلة المقالية — الدرس 3'));
-    expect(q).toMatch(/الدرس 1[\s\S]*التعاريف[\s\S]*<b>1\.<\/b> سؤال 1e1[\s\S]*التعدادات[\s\S]*<b>2\.<\/b> سؤال 1e2[\s\S]*الدرس 2[\s\S]*<b>1\.<\/b> سؤال 2e1/);
+    const band = (n: number) => `<span class="k">الدرس ${n}</span>`;
+    expect(q).toContain('qx-cover');
+    expect(at(band(1))).toBeGreaterThan(-1);
+    expect(at(band(1))).toBeLessThan(at(band(2)));
+    expect(at(band(2))).toBeLessThan(at(band(3)));
+    expect(q).toMatch(/الدرس 1[\s\S]*التعاريف[\s\S]*<b class="n">1<\/b> سؤال 1e1[\s\S]*التعدادات[\s\S]*<b class="n">2<\/b> سؤال 1e2[\s\S]*الدرس 2[\s\S]*<b class="n">1<\/b> سؤال 2e1/);
     expect(q).toContain('الإثبات هو ........ الدليل');
     expect(q).not.toContain('جواب');
     const [a] = itemChunks('essays-answers', d, 1, 1);
@@ -142,7 +146,9 @@ describe('print list content', () => {
     const W = (lesson: number, k: number, answer: number): Question => ({ id: `s:${lesson}:w${k}`, lesson, prompt: `سؤال وزاري ${lesson}w${k} :`, options: ['ألف', 'باء', 'جيم', 'جميع ما ذكر', 'غير ما تم ذكره'], answer, explain: '', wizari: true });
     const dw = { ...d, questions: [...d.questions, W(2, 1, 3), W(1, 1, 0), W(1, 2, 4)] };
     const [p] = itemChunks('wizari', dw, 1, 3);
-    expect(p!.indexOf('الأسئلة الوزارية — الدرس 1')).toBeLessThan(p!.indexOf('الأسئلة الوزارية — الدرس 2'));
+    expect(p).toContain('class="qx t-w"');
+    expect(p!.indexOf('<span class="k">الدرس 1</span>')).toBeGreaterThan(-1);
+    expect(p!.indexOf('<span class="k">الدرس 1</span>')).toBeLessThan(p!.indexOf('<span class="k">الدرس 2</span>'));
     expect(p).toMatch(/<b>أ-<\/b> ألف[\s\S]*<b>هـ-<\/b> غير ما تم ذكره/);
     expect(p).not.toContain('مفتاح الأجوبة');
     const [a] = itemChunks('wizari-answers', dw, 1, 1);

@@ -75,21 +75,42 @@ ${page}.pl-doc { font-family: 'Amiri', Roboto, 'Segoe UI', Arial, sans-serif; fo
 .pl-doc .box.ex { border-right-color: #047857; background: #F0FAF5; }
 .pl-doc .hy::before { content: '★'; color: #B45309; }
 .pl-doc img { max-width: 100%; break-inside: avoid; }
-.pl-doc .pq { break-inside: avoid; margin: 0 0 10pt; }
-.pl-doc .pq p { margin: 0 0 3pt; font-weight: 700; }
+.pl-doc .pq { break-inside: avoid; margin: 0 0 7pt; padding: 5pt 9pt 5pt 8pt; border: 0.75pt solid #D9DCEB; border-right: 3pt solid var(--qc, #4338CA); border-radius: 5pt; background: #fff; }
+.pl-doc .pq > p { margin: 0 0 3pt; font-weight: 700; line-height: 1.7; }
+.pl-doc .pq b.n { display: inline-block; min-width: 1.55em; height: 1.55em; line-height: 1.55em; margin-left: 0.35em; padding: 0 0.3em; border-radius: 0.8em; background: var(--qc, #4338CA); color: #fff; font-size: 0.78em; text-align: center; vertical-align: 0.1em; }
 .pl-doc .pq ol { margin: 0; padding-inline-start: 22pt; list-style: arabic-indic; }
-.pl-doc .pq li.ok { font-weight: 700; text-decoration: underline; }
-.pl-doc .pq .ans { font-weight: 400; margin: 3pt 0 0; padding: 4pt 8pt; border-right: 2pt solid #10B981; background: #F1FAF5; }
-.pl-doc .pq ol.ans { padding-inline-start: 24pt; }
-.pl-doc .pq .ans { font-size: 10.5pt; color: #333; margin-top: 2pt; }
+.pl-doc .pq ol.qo { list-style: none; padding: 0 0.4em 0 0; display: flex; flex-wrap: wrap; gap: 1pt 14pt; }
+.pl-doc .pq ol.qo li b { color: var(--qc, #4338CA); margin-left: 0.2em; }
+.pl-doc .pq li.ok { font-weight: 700; color: #047857; text-decoration: underline; }
+.pl-doc .pq li.ok b { color: #047857; }
+.pl-doc .pq .ans { font-weight: 400; margin: 4pt 0 0; padding: 3pt 8pt; border-right: 2.5pt solid #059669; border-radius: 3pt; background: #ECFDF5; font-size: 10.5pt; color: #1F2937; }
+.pl-doc .pq .ans b { color: #047857; }
+.pl-doc .pq ol.ans { padding-inline-start: 24pt; list-style: arabic-indic; display: block; }
 .pl-doc .pc { break-inside: avoid; border: 0.75pt solid #999; border-radius: 4pt; padding: 6pt 9pt; margin: 0 0 8pt; }
 .pl-doc .pc b { display: block; margin-bottom: 2pt; }
-.pl-doc h3.es-type { margin: 0.6em 0 0.25em; font-size: 0.95em; font-weight: 700; color: #92400E; break-after: avoid; }
 .pl-doc ul.wz-o { list-style: none; margin: 0; padding: 0 12pt 0 0; display: flex; flex-wrap: wrap; gap: 1pt 16pt; }
 .pl-doc ul.wz-o li { margin: 0; }
-.pl-doc ul.wz-o li b { color: #0369A1; }
-.pl-doc ul.wz-o li.ok { font-weight: 700; text-decoration: underline; }
+.pl-doc ul.wz-o li b { color: var(--qc, #0369A1); }
+.pl-doc ul.wz-o li.ok { font-weight: 700; color: #047857; text-decoration: underline; }
+.pl-doc ul.wz-o li.ok b { color: #047857; }
 .pl-doc .wz-key { break-inside: avoid; margin: 6pt 0 10pt; padding: 4pt 8pt; border: 0.75pt solid #BAE6FD; border-right: 3pt solid #0369A1; background: #F0F9FF; font-size: 0.92em; }
+.pl-doc .qx.t-q { --qc: #4338CA; --qbg: #EEF0FB; --qln: #C9CCF5; --g1: #1E1B4B; --g2: #3730A3; }
+.pl-doc .qx.t-w { --qc: #0369A1; --qbg: #E8F4FB; --qln: #BAE6FD; --g1: #0C2D48; --g2: #0369A1; }
+.pl-doc .qx.t-e { --qc: #B45309; --qbg: #FEF3E2; --qln: #F2CF96; --g1: #3B1F0B; --g2: #9A3412; }
+.pl-doc .qx h1.qx-cover { display: block; margin: 0 0 0.9em; padding: 0.8em 1.1em 0.7em; border-radius: 8pt; background: var(--g1); background-image: linear-gradient(135deg, var(--g1) 0%, var(--g2) 100%); color: #fff; font-size: 1.5em; line-height: 1.35; }
+.pl-doc .qx .qx-cover .k { display: block; font-size: 0.42em; font-weight: 700; color: #FCD34D; }
+.pl-doc .qx .qx-cover .t { display: block; font-weight: 700; }
+.pl-doc .qx .qx-cover .m { display: block; margin-top: 0.3em; font-size: 0.42em; font-weight: 400; color: #E5E7EB; }
+.pl-doc .qx h2.qx-head { display: flex; align-items: baseline; gap: 0.55em; margin: 1.1em 0 0.5em; padding: 0.4em 0.75em; border-radius: 6pt; background: var(--qbg); border-right: 4pt solid var(--qc); color: var(--g1); font-size: 1.1em; line-height: 1.4; break-after: avoid; }
+.pl-doc .qx h2.qx-head:first-of-type { margin-top: 0; }
+.pl-doc .qx .qx-head .k { flex: none; background: var(--qc); color: #fff; font-size: 0.62em; font-weight: 700; padding: 0.1em 0.75em; border-radius: 1em; }
+.pl-doc .qx .qx-head .t { font-weight: 700; }
+.pl-doc .qx h3.es-type { display: flex; align-items: center; gap: 0.45em; margin: 0.65em 0 0.35em; color: var(--qc); font-size: 0.95em; font-weight: 700; break-after: avoid; }
+.pl-doc .qx h3.es-type::before { content: ''; flex: none; width: 0.55em; height: 0.55em; background: var(--qc); transform: rotate(45deg); }
+.pl-doc .qx h3.es-type::after { content: ''; flex: 1; height: 0.75pt; background: var(--qln); }
+.pl-doc .qx .pq { border-color: var(--qln); border-right-color: var(--qc); }
+.pl-doc .qx.t-e .pq .ans::before { content: 'الجواب النموذجي'; display: block; font-weight: 700; color: #047857; font-size: 0.92em; }
+.pl-doc .qx .wz-key { border-color: var(--qln); border-right-color: var(--qc); background: var(--qbg); }
 .smx, .pg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .pl-doc .smx { --navy: #1E1B4B; }
 .pl-doc .smx .s-defs { --c: #4338CA; --bg: #F3F4FF; --ln: #C9CCF5; }
@@ -177,12 +198,13 @@ export function printChunks(opts: Omit<PrintOptions, 'fonts'>): string[] {
 }
 
 /** Lesson questions as a numbered list; with answers the right option is marked and explained. */
+const Q_LETTERS = ['أ', 'ب', 'ج', 'د', 'هـ', 'و', 'ز', 'ح'];
 export function questionsHtml(qs: { prompt: string; options: string[]; answer: number; explain: string }[], withAnswers: boolean): string {
   return qs
     .map((q, i) => {
-      const opts = q.options.map((o, k) => `<li${withAnswers && k === q.answer ? ' class="ok"' : ''}>${esc(o)}</li>`).join('');
-      const ans = withAnswers ? `<div class="ans">الجواب: ${esc(q.options[q.answer] ?? '')}${q.explain ? ` — ${esc(q.explain)}` : ''}</div>` : '';
-      return `<div class="pq"><p>${i + 1}. ${esc(q.prompt)}</p><ol>${opts}</ol>${ans}</div>`;
+      const opts = q.options.map((o, k) => `<li${withAnswers && k === q.answer ? ' class="ok"' : ''}><b>${Q_LETTERS[k] ?? k + 1}</b> ${esc(o)}</li>`).join('');
+      const ans = withAnswers ? `<div class="ans"><b>الجواب: ${esc(q.options[q.answer] ?? '')}</b>${q.explain ? ` — ${esc(q.explain)}` : ''}</div>` : '';
+      return `<div class="pq"><p><b class="n">${i + 1}</b> ${esc(q.prompt)}</p><ol class="qo">${opts}</ol>${ans}</div>`;
     })
     .join('\n');
 }

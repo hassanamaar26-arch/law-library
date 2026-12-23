@@ -33,7 +33,7 @@ export const DENSITY_CSS = `
 .pl-doc.d-dense th, .pl-doc.d-dense td { padding: 1pt 3pt; }
 .pl-doc.d-compact .box, .pl-doc.d-compact .pc { padding: 3pt 6pt; margin: 4pt 0; }
 .pl-doc.d-dense .box, .pl-doc.d-dense .pc { padding: 2pt 5pt; margin: 3pt 0; border-right-width: 2pt; }
-.pl-doc.d-compact .pq { margin-bottom: 5pt; }
-.pl-doc.d-dense .pq { margin-bottom: 3pt; }
+.pl-doc.d-compact .pq { margin-bottom: 5pt; padding: 3pt 7pt; }
+.pl-doc.d-dense .pq { margin-bottom: 3pt; padding: 2pt 6pt; border-right-width: 2pt; }
 .pl-doc.d-compact .pq .ans, .pl-doc.d-dense .pq .ans { font-size: 0.9em; }
 `;

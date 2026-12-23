@@ -96,6 +96,14 @@ const BREAK = '<div class="pg-break"></div>';
 /** Local pictures of a subject (summary pages), in order. */
 export const subjectPictures = (d: Pick<SubjectData, 'lessons' | 'extras'>) => imagePaths([d.lessons.map((l) => l.html), d.extras]);
 
+/** Lesson band of the styled question papers: «الدرس N» pill + title. */
+const band = (l: Pick<Lesson, 'num' | 'title'>) => `<h2 class="qx-head"><span class="k">${esc(l.num)}</span><span class="t">${esc(l.title)}</span></h2>`;
+/** Cover of a styled question paper: kind, lesson span, count. */
+function cover(kind: string, ls: Pick<Lesson, 'num'>[], count: number): string {
+  const span = !ls.length ? '' : ls.length === 1 ? esc(ls[0]!.num) : `${esc(ls[0]!.num)} – ${esc(ls[ls.length - 1]!.num)}`;
+  return `<h1 class="qx-cover"><span class="k">${esc(kind)}</span><span class="t">${span}</span><span class="m">${count} سؤالاً</span></h1>`;
+}
+
 /** HTML chunks for an entry; each chunk starts a new page. Empty when the range has nothing of that kind. */
 export function itemChunks(kind: PrintKind, d: SubjectData, from: number, to: number, omit: readonly string[] = []): string[] {
   const lessons = d.lessons.filter((l) => inRange(l.n, from, to));
@@ -117,9 +125,10 @@ export function itemChunks(kind: PrintKind, d: SubjectData, from: number, to: nu
     case 'answers': {
       const parts = lessons.flatMap((l) => {
         const qs = d.questions.filter((q) => q.lesson === l.n && !q.wizari);
-        return qs.length ? [`${sec(l, 'أسئلة')}<div class="qs">${questionsHtml(qs, kind === 'answers')}</div>`] : [];
+        return qs.length ? [{ l, n: qs.length, html: `${band(l)}<div class="qs">${questionsHtml(qs, kind === 'answers')}</div>` }] : [];
       });
-      return parts.length ? [parts.join('')] : [];
+      if (!parts.length) return [];
+      return [`<div class="qx t-q">${cover(kind === 'answers' ? 'أسئلة الاختيارات مع الأجوبة' : 'أسئلة الاختيارات', parts.map((p) => p.l), parts.reduce((a, p) => a + p.n, 0))}${parts.map((p) => p.html).join('')}</div>`];
     }
     case 'cards': {
       const parts = lessons.flatMap((l) => {
@@ -130,13 +139,15 @@ export function itemChunks(kind: PrintKind, d: SubjectData, from: number, to: nu
     }
     case 'essays':
     case 'essays-answers': {
-      const html = essaySheet((d.essays ?? []).filter((e) => inRange(e.lesson, from, to)), kind === 'essays-answers', d.lessons);
-      return html ? [html] : [];
+      const list = (d.essays ?? []).filter((e) => inRange(e.lesson, from, to));
+      const html = essaySheet(list, kind === 'essays-answers', d.lessons);
+      return html ? [`<div class="qx t-e">${cover(kind === 'essays-answers' ? 'الأسئلة المقالية مع الأجوبة النموذجية' : 'الأسئلة المقالية', d.lessons.filter((l) => list.some((e) => e.lesson === l.n)), list.length)}${html}</div>`] : [];
     }
     case 'wizari':
     case 'wizari-answers': {
-      const html = wizariSheet(d.questions.filter((q) => q.wizari && q.lesson !== null && inRange(q.lesson, from, to)), kind === 'wizari-answers', d.lessons);
-      return html ? [html] : [];
+      const list = d.questions.filter((q) => q.wizari && q.lesson !== null && inRange(q.lesson, from, to));
+      const html = wizariSheet(list, kind === 'wizari-answers', d.lessons);
+      return html ? [`<div class="qx t-w">${cover(kind === 'wizari-answers' ? 'الأسئلة الوزارية مع مفتاح الأجوبة' : 'الأسئلة الوزارية', d.lessons.filter((l) => list.some((q) => q.lesson === l.n)), list.length)}${html}</div>`] : [];
     }
     case 'pictures':
       return subjectPictures(d)
@@ -155,10 +166,9 @@ export function wizariSheet(list: Question[], answers: boolean, lessons: Lesson[
   return ns.map((n) => {
     const l = lessons.find((x) => x.n === n);
     const qs = list.filter((q) => q.lesson === n);
-    const items = qs.map((q, i) => `<div class="pq wz"><p><b>${i + 1}.</b> ${esc(q.prompt)}</p><ul class="wz-o">${q.options.map((o, k) => `<li${answers && k === q.answer ? ' class="ok"' : ''}><b>${WZ_LETTERS[k]}-</b> ${esc(o)}</li>`).join('')}</ul></div>`);
+    const items = qs.map((q, i) => `<div class="pq wz"><p><b class="n">${i + 1}</b> ${esc(q.prompt)}</p><ul class="wz-o">${q.options.map((o, k) => `<li${answers && k === q.answer ? ' class="ok"' : ''}><b>${WZ_LETTERS[k]}-</b> ${esc(o)}</li>`).join('')}</ul></div>`);
     const key = answers ? `<p class="wz-key"><b>مفتاح الأجوبة:</b> ${qs.map((q, i) => `${i + 1}-${WZ_LETTERS[q.answer]}`).join('  ·  ')}</p>` : '';
-    const head = l ? `${esc(l.num)}: ${esc(l.title)}` : `الدرس ${n}`;
-    return `<h2 class="pl-sec">الأسئلة الوزارية — ${head}</h2>${items.join('')}${key}`;
+    return `${band(l ?? { num: `الدرس ${n}`, title: '' })}${items.join('')}${key}`;
   }).join('');
 }
 
@@ -173,12 +183,11 @@ export function essaySheet(list: Essay[], answers: boolean, lessons: Lesson[] = 
       const items = qs.map((e) => {
         const prompt = e.type === 'blank' ? esc(e.text!).replace(/_{3,}/g, '........') : esc(e.prompt);
         const ans = !answers ? '' : e.type === 'enum' ? `<ol class="ans">${e.points!.map((p) => `<li>${esc(p)}</li>`).join('')}</ol>` : `<p class="ans">${esc(e.answer).replace(/\n/g, '<br>')}</p>`;
-        return `<div class="pq"><p><b>${++k}.</b> ${prompt}</p>${ans}</div>`;
+        return `<div class="pq"><p><b class="n">${++k}</b> ${prompt}</p>${ans}</div>`;
       });
       return [`<h3 class="es-type">${title}</h3>${items.join('')}`];
     });
-    const head = l ? `${esc(l.num)}: ${esc(l.title)}` : `الدرس ${n}`;
-    return `<h2 class="pl-sec">الأسئلة المقالية — ${head}</h2>${groups.join('')}`;
+    return `${band(l ?? { num: `الدرس ${n}`, title: '' })}${groups.join('')}`;
   }).join('');
 }
 

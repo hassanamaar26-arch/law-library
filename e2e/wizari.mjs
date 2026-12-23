@@ -73,7 +73,7 @@ await page.evaluate(() => { window.__printSink = (h) => { window.__book = h; }; 
 await page.getByRole('button', { name: /اطبع الكل/ }).click();
 await page.waitForFunction(() => !!window.__book, null, { timeout: 60000 });
 const book = await page.evaluate(() => window.__book);
-ok(book.includes('الأسئلة الوزارية — الدرس 1') && book.includes('<b>هـ-</b>') && book.includes('مفتاح الأجوبة'), 'printed paper: per lesson, options أ–هـ, answer key');
+ok(book.includes('qx-cover') && book.includes('<span class="k">الدرس 1</span>') && book.includes('<b>هـ-</b>') && book.includes('مفتاح الأجوبة'), 'printed paper: per lesson, options أ–هـ, answer key');
 const p2 = await ctx.newPage();
 await p2.setContent(book, { waitUntil: 'load' });
 await p2.evaluate(() => document.fonts.ready);

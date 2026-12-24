@@ -32,6 +32,7 @@ await go('#/s/umada'); ok((await text()).includes('الأسئلة الوزاري
 await go('#/s/sharikat'); ok((await text()).includes('الأسئلة الوزارية') && (await text()).includes('541 سؤالاً'), 'sharikat: ministerial card with 541 questions');
 await go('#/s/muhamat'); ok((await text()).includes('الأسئلة الوزارية') && (await text()).includes('614 سؤالاً'), 'muhamat: ministerial card with 614 questions');
 await go('#/s/dawli'); ok((await text()).includes('الأسئلة الوزارية') && (await text()).includes('767 سؤالاً'), 'dawli: ministerial card with 767 questions');
+await go('#/s/mahkama'); ok((await text()).includes('الأسئلة الوزارية') && (await text()).includes('491 سؤالاً'), 'mahkama: ministerial card with 491 questions');
 
 // 2. by-lesson list
 await go('#/s/uqubat/wizari');

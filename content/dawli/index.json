@@ -21,8 +21,9 @@
    "التعريف المختار"
   ],
   "cards": 5,
-  "questions": 10,
-  "essays": 6
+  "questions": 31,
+  "essays": 6,
+  "wizari": 21
  },
  {
   "id": "dawli:2",
@@ -44,8 +45,9 @@
    "الخلاصة المهمة"
   ],
   "cards": 3,
-  "questions": 10,
-  "essays": 6
+  "questions": 30,
+  "essays": 6,
+  "wizari": 20
  },
  {
   "id": "dawli:3",
@@ -67,8 +69,9 @@
    "أدلة ثبوت الصفة القانونية"
   ],
   "cards": 5,
-  "questions": 10,
-  "essays": 4
+  "questions": 30,
+  "essays": 4,
+  "wizari": 20
  },
  {
   "id": "dawli:4",
@@ -93,8 +96,9 @@
    "خريطة ذاكرة الفصل"
   ],
   "cards": 5,
-  "questions": 11,
-  "essays": 8
+  "questions": 33,
+  "essays": 8,
+  "wizari": 22
  },
  {
   "id": "dawli:5",
@@ -117,8 +121,9 @@
    "الخلاصة التوفيقية (الرأي الراجح)"
   ],
   "cards": 4,
-  "questions": 10,
-  "essays": 7
+  "questions": 31,
+  "essays": 7,
+  "wizari": 21
  },
  {
   "id": "dawli:6",
@@ -140,8 +145,9 @@
    "ثالثاً: التطبيق العملي يرجّح علوية القانون الدولي"
   ],
   "cards": 4,
-  "questions": 10,
-  "essays": 7
+  "questions": 31,
+  "essays": 7,
+  "wizari": 21
  },
  {
   "id": "dawli:7",
@@ -166,8 +172,9 @@
    "خريطة ذاكرة الفصل"
   ],
   "cards": 4,
-  "questions": 9,
-  "essays": 6
+  "questions": 30,
+  "essays": 6,
+  "wizari": 21
  },
  {
   "id": "dawli:8",
@@ -189,8 +196,9 @@
    "تصنيف المعاهدات"
   ],
   "cards": 3,
-  "questions": 9,
-  "essays": 5
+  "questions": 30,
+  "essays": 5,
+  "wizari": 21
  },
  {
   "id": "dawli:9",
@@ -212,8 +220,9 @@
    "ثالثاً: التوقيع"
   ],
   "cards": 3,
-  "questions": 9,
-  "essays": 6
+  "questions": 30,
+  "essays": 6,
+  "wizari": 21
  },
  {
   "id": "dawli:10",
@@ -237,8 +246,9 @@
    "التسجيل"
   ],
   "cards": 4,
-  "questions": 11,
-  "essays": 7
+  "questions": 33,
+  "essays": 7,
+  "wizari": 22
  },
  {
   "id": "dawli:11",
@@ -262,8 +272,9 @@
    "خريطة ذاكرة الفصل"
   ],
   "cards": 3,
-  "questions": 10,
-  "essays": 8
+  "questions": 32,
+  "essays": 8,
+  "wizari": 22
  },
  {
   "id": "dawli:12",
@@ -286,8 +297,9 @@
    "رابعاً: التنازع بين المعاهدة والتشريع الداخلي"
   ],
   "cards": 3,
-  "questions": 10,
-  "essays": 6
+  "questions": 31,
+  "essays": 6,
+  "wizari": 21
  },
  {
   "id": "dawli:13",
@@ -308,8 +320,9 @@
    "ثانياً: أثرها على الغير"
   ],
   "cards": 4,
-  "questions": 10,
-  "essays": 7
+  "questions": 31,
+  "essays": 7,
+  "wizari": 21
  },
  {
   "id": "dawli:14",
@@ -331,8 +344,9 @@
    "التعديل"
   ],
   "cards": 3,
-  "questions": 10,
-  "essays": 7
+  "questions": 32,
+  "essays": 7,
+  "wizari": 22
  },
  {
   "id": "dawli:15",
@@ -356,8 +370,9 @@
    "خريطة ذاكرة الفصل"
   ],
   "cards": 4,
-  "questions": 9,
-  "essays": 7
+  "questions": 30,
+  "essays": 7,
+  "wizari": 21
  },
  {
   "id": "dawli:16",
@@ -377,8 +392,9 @@
    "منين ينشأ العرف؟ (التصرفات المنشئة)"
   ],
   "cards": 3,
-  "questions": 9,
-  "essays": 6
+  "questions": 30,
+  "essays": 6,
+  "wizari": 21
  },
  {
   "id": "dawli:17",
@@ -400,8 +416,9 @@
    "مبادئ العدل والإنصاف (م٣٨ ف٢)"
   ],
   "cards": 4,
-  "questions": 11,
-  "essays": 7
+  "questions": 32,
+  "essays": 7,
+  "wizari": 21
  },
  {
   "id": "dawli:18",
@@ -420,8 +437,9 @@
    "القصة"
   ],
   "cards": 5,
-  "questions": 10,
-  "essays": 6
+  "questions": 31,
+  "essays": 6,
+  "wizari": 21
  },
  {
   "id": "dawli:19",
@@ -444,8 +462,9 @@
    "خريطة ذاكرة الفصل"
   ],
   "cards": 3,
-  "questions": 9,
-  "essays": 7
+  "questions": 30,
+  "essays": 7,
+  "wizari": 21
  },
  {
   "id": "dawli:20",
@@ -469,8 +488,9 @@
    "حق تقرير المصير"
   ],
   "cards": 4,
-  "questions": 11,
-  "essays": 7
+  "questions": 33,
+  "essays": 7,
+  "wizari": 22
  },
  {
   "id": "dawli:21",
@@ -492,8 +512,9 @@
    "الحدود الدولية"
   ],
   "cards": 3,
-  "questions": 9,
-  "essays": 5
+  "questions": 30,
+  "essays": 5,
+  "wizari": 21
  },
  {
   "id": "dawli:22",
@@ -516,8 +537,9 @@
    "خريطة ذاكرة الفصل"
   ],
   "cards": 4,
-  "questions": 10,
-  "essays": 7
+  "questions": 32,
+  "essays": 7,
+  "wizari": 22
  },
  {
   "id": "dawli:23",
@@ -539,8 +561,9 @@
    "المضايق الدولية"
   ],
   "cards": 4,
-  "questions": 11,
-  "essays": 7
+  "questions": 32,
+  "essays": 7,
+  "wizari": 21
  },
  {
   "id": "dawli:24",
@@ -563,8 +586,9 @@
    "رابعاً: الجرف القاري"
   ],
   "cards": 4,
-  "questions": 12,
-  "essays": 7
+  "questions": 34,
+  "essays": 7,
+  "wizari": 22
  },
  {
   "id": "dawli:25",
@@ -586,8 +610,9 @@
    "خريطة ذاكرة الفصل"
   ],
   "cards": 5,
-  "questions": 10,
-  "essays": 7
+  "questions": 32,
+  "essays": 7,
+  "wizari": 22
  },
  {
   "id": "dawli:26",
@@ -608,8 +633,9 @@
    "من السيادة المطلقة للمعيار الحديث"
   ],
   "cards": 5,
-  "questions": 9,
-  "essays": 6
+  "questions": 30,
+  "essays": 6,
+  "wizari": 21
  },
  {
   "id": "dawli:27",
@@ -631,8 +657,9 @@
    "الحياد الدائم"
   ],
   "cards": 4,
-  "questions": 11,
-  "essays": 7
+  "questions": 33,
+  "essays": 7,
+  "wizari": 22
  },
  {
   "id": "dawli:28",
@@ -654,8 +681,9 @@
    "أشكال الاعتراف"
   ],
   "cards": 4,
-  "questions": 11,
-  "essays": 7
+  "questions": 33,
+  "essays": 7,
+  "wizari": 22
  },
  {
   "id": "dawli:29",
@@ -678,8 +706,9 @@
    "خريطة ذاكرة الفصل"
   ],
   "cards": 4,
-  "questions": 9,
-  "essays": 7
+  "questions": 31,
+  "essays": 7,
+  "wizari": 22
  },
  {
   "id": "dawli:30",
@@ -702,8 +731,9 @@
    "أساس المسؤولية وشروطها"
   ],
   "cards": 3,
-  "questions": 9,
-  "essays": 7
+  "questions": 30,
+  "essays": 7,
+  "wizari": 21
  },
  {
   "id": "dawli:31",
@@ -725,8 +755,9 @@
    "الثورات والحروب الأهلية"
   ],
   "cards": 4,
-  "questions": 11,
-  "essays": 6
+  "questions": 33,
+  "essays": 6,
+  "wizari": 22
  },
  {
   "id": "dawli:32",
@@ -749,8 +780,9 @@
    "خريطة ذاكرة الفصل"
   ],
   "cards": 4,
-  "questions": 10,
-  "essays": 7
+  "questions": 31,
+  "essays": 7,
+  "wizari": 21
  },
  {
   "id": "dawli:33",
@@ -772,8 +804,9 @@
    "مركز الفرد"
   ],
   "cards": 4,
-  "questions": 10,
-  "essays": 6
+  "questions": 31,
+  "essays": 6,
+  "wizari": 21
  },
  {
   "id": "dawli:34",
@@ -795,8 +828,9 @@
    "التسوية السياسية"
   ],
   "cards": 4,
-  "questions": 10,
-  "essays": 6
+  "questions": 31,
+  "essays": 6,
+  "wizari": 21
  },
  {
   "id": "dawli:35",
@@ -818,8 +852,9 @@
    "الإجراءات والقرار"
   ],
   "cards": 4,
-  "questions": 9,
-  "essays": 7
+  "questions": 30,
+  "essays": 7,
+  "wizari": 21
  },
  {
   "id": "dawli:36",
@@ -842,7 +877,8 @@
    "خريطة ذاكرة الفصل"
   ],
   "cards": 5,
-  "questions": 10,
-  "essays": 7
+  "questions": 32,
+  "essays": 7,
+  "wizari": 22
  }
 ]

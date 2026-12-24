@@ -19,7 +19,7 @@ const wide = () => page.evaluate(() => document.documentElement.scrollWidth > 36
 
 // 1. subject cards: only the two ministry-assessed subjects
 await go('#/s/uqud');
-ok((await text()).includes('الأسئلة الوزارية') && (await text()).includes('294 سؤالاً'), 'uqud: ministerial card with 294 questions');
+ok((await text()).includes('الأسئلة الوزارية') && (await text()).includes('1291 سؤالاً'), 'uqud: ministerial card with 1291 questions');
 await go('#/s/uqubat');
 ok((await text()).includes('الأسئلة الوزارية') && (await text()).includes('264 سؤالاً'), 'uqubat: ministerial card with 264 questions');
 await go('#/s/ithbat');

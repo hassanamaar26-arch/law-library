@@ -91,3 +91,7 @@ Done: extracted verbatim from the lessons (tools/import/summary.ts), screen #/s/
 ## M14 — essays by lesson + ministerial MCQs (Dec 2026)
 Hasan: «ترتيب الاسئلة مقالية حسب دروس … في خانة درس تابع لها» and «اسئلة العقود المسماة والعقوبات … غالبية اسئلة اختيارات لان هذا مواد تقويمية وزارية واجعلها بنمط اسئلة وزارية».
 Done: essays screen opens on a by-lesson list (mixed test kept as a second tab); essay print grouped by lesson. Ministerial-style bank (stem ending «:», five options أ–هـ, «جميع ما ذكر»/«غير ما تم ذكره» last — format of the ministry's model papers) for uqud (294) and uqubat (264), every right answer grounded in a verbatim lesson quote; by-lesson practice, mock exam, lesson-end card, print paper with key. Existing essays of those subjects kept. Tests: wizari.test.ts, verify.test.ts, quiz.test.ts, content.test.ts, e2e/wizari.mjs, e2e/essays.mjs.
+
+## M15 — many more ministerial MCQs, every subject (Dec 2026 →)
+Hasan: «زيادة عدد اسئلة الاختيارات لكل مواد ولكل دروس بشرط ان يستوفي جميع متطلبات الدرس … كلما زاد عدد كان احسن». His choices: ministerial style (5 options) for all subjects; uqud and uqubat first; at least 20 new questions per lesson covering all its information. Same sources/wizari pipeline and checker; working batches in /home/claude/wz (build.py merges b/<id>_*.json in file order, so existing keys never move).
+Progress: uqud 294 → 1291 (26–28 per lesson).

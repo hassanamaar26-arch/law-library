@@ -94,4 +94,4 @@ Done: essays screen opens on a by-lesson list (mixed test kept as a second tab);
 
 ## M15 — many more ministerial MCQs, every subject (Dec 2026 →)
 Hasan: «زيادة عدد اسئلة الاختيارات لكل مواد ولكل دروس بشرط ان يستوفي جميع متطلبات الدرس … كلما زاد عدد كان احسن». His choices: ministerial style (5 options) for all subjects; uqud and uqubat first; at least 20 new questions per lesson covering all its information. Same sources/wizari pipeline and checker; working batches in /home/claude/wz (build.py merges b/<id>_*.json in file order, so existing keys never move).
-Progress: uqud 294 → 1291 (26–28 per lesson); uqubat 264 → 788 (32–40 per lesson); ithbat 0 → 710 (20–30 per lesson).
+Progress: uqud 294 → 1291 (26–28 per lesson); uqubat 264 → 788 (32–40 per lesson); ithbat 0 → 710 (20–30 per lesson); murafaat 0 → 1211 (22–40 per lesson).

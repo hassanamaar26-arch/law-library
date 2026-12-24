@@ -20,8 +20,9 @@
    "رابعاً: نطاق تطبيق قانون الأصول"
   ],
   "cards": 3,
-  "questions": 9,
-  "essays": 10
+  "questions": 39,
+  "essays": 10,
+  "wizari": 30
  },
  {
   "id": "usul:2",
@@ -44,8 +45,9 @@
    "رابعاً: تقسيم الدراسة"
   ],
   "cards": 1,
-  "questions": 10,
-  "essays": 10
+  "questions": 40,
+  "essays": 10,
+  "wizari": 30
  },
  {
   "id": "usul:3",
@@ -67,8 +69,9 @@
    "المبحث الأول: تحريك الدعوى الجزائية"
   ],
   "cards": 5,
-  "questions": 9,
-  "essays": 10
+  "questions": 39,
+  "essays": 10,
+  "wizari": 30
  },
  {
   "id": "usul:4",
@@ -91,8 +94,9 @@
    "التنازل عن الشكوى (م 8، 9)"
   ],
   "cards": 7,
-  "questions": 10,
-  "essays": 10
+  "questions": 40,
+  "essays": 10,
+  "wizari": 30
  },
  {
   "id": "usul:5",
@@ -113,8 +117,9 @@
    "الفرع السادس: الجرائم التي لا تتحرك إلا بطلب"
   ],
   "cards": 5,
-  "questions": 9,
-  "essays": 10
+  "questions": 37,
+  "essays": 10,
+  "wizari": 28
  },
  {
   "id": "usul:6",
@@ -134,8 +139,9 @@
    "الفرع الأول: الطرق العامة لانقضاء الدعوى الجزائية"
   ],
   "cards": 5,
-  "questions": 10,
-  "essays": 10
+  "questions": 38,
+  "essays": 10,
+  "wizari": 28
  },
  {
   "id": "usul:7",
@@ -156,8 +162,9 @@
    "الفرع الثاني: الطرق الخاصة لانقضاء الدعوى الجزائية"
   ],
   "cards": 5,
-  "questions": 13,
-  "essays": 10
+  "questions": 42,
+  "essays": 10,
+  "wizari": 29
  },
  {
   "id": "usul:8",
@@ -179,8 +186,9 @@
    "المبحث الثاني: موضوع الدعوى المدنية"
   ],
   "cards": 4,
-  "questions": 10,
-  "essays": 10
+  "questions": 37,
+  "essays": 10,
+  "wizari": 27
  },
  {
   "id": "usul:9",
@@ -201,8 +209,9 @@
    "المبحث الرابع: انقضاء الدعوى المدنية"
   ],
   "cards": 4,
-  "questions": 10,
-  "essays": 9
+  "questions": 38,
+  "essays": 9,
+  "wizari": 28
  },
  {
   "id": "usul:10",
@@ -225,8 +234,9 @@
    "المبحث الثاني: دوره في التحري وجمع الأدلة والتحقيق الابتدائي"
   ],
   "cards": 1,
-  "questions": 9,
-  "essays": 7
+  "questions": 34,
+  "essays": 7,
+  "wizari": 25
  },
  {
   "id": "usul:11",
@@ -249,8 +259,9 @@
    "الفصل الثاني: دوره في الدعوى المدنية واختصاصاته الأخرى"
   ],
   "cards": 3,
-  "questions": 10,
-  "essays": 8
+  "questions": 37,
+  "essays": 8,
+  "wizari": 27
  },
  {
   "id": "usul:12",
@@ -271,8 +282,9 @@
    "المبحث الأول: أعضاء الضبط القضائي وواجباتهم"
   ],
   "cards": 4,
-  "questions": 10,
-  "essays": 9
+  "questions": 35,
+  "essays": 9,
+  "wizari": 25
  },
  {
   "id": "usul:13",
@@ -294,8 +306,9 @@
    "المبحث الثاني: التحقيق الذي تقوم به الشرطة"
   ],
   "cards": 4,
-  "questions": 10,
-  "essays": 9
+  "questions": 36,
+  "essays": 9,
+  "wizari": 26
  },
  {
   "id": "usul:14",
@@ -316,8 +329,9 @@
    "المبحث الأول: القواعد الأساسية في التحقيق الابتدائي"
   ],
   "cards": 1,
-  "questions": 9,
-  "essays": 8
+  "questions": 34,
+  "essays": 8,
+  "wizari": 25
  },
  {
   "id": "usul:15",
@@ -338,8 +352,9 @@
    "الفرع الثاني: الطائفة المختصة استثناءً"
   ],
   "cards": 1,
-  "questions": 8,
-  "essays": 7
+  "questions": 32,
+  "essays": 7,
+  "wizari": 24
  },
  {
   "id": "usul:16",
@@ -362,8 +377,9 @@
    "الفرع الرابع: نقل الدعوى"
   ],
   "cards": 5,
-  "questions": 10,
-  "essays": 9
+  "questions": 35,
+  "essays": 9,
+  "wizari": 25
  },
  {
   "id": "usul:17",
@@ -383,8 +399,9 @@
    "الفرع الأول: الإجراءات الرامية إلى جمع الأدلة وفحصها"
   ],
   "cards": 3,
-  "questions": 10,
-  "essays": 9
+  "questions": 37,
+  "essays": 9,
+  "wizari": 27
  },
  {
   "id": "usul:18",
@@ -405,8 +422,9 @@
    "رابعاً: التفتيش"
   ],
   "cards": 4,
-  "questions": 10,
-  "essays": 9
+  "questions": 38,
+  "essays": 9,
+  "wizari": 28
  },
  {
   "id": "usul:19",
@@ -431,8 +449,9 @@
    "عرض العفو على المتهم (م 129)"
   ],
   "cards": 5,
-  "questions": 10,
-  "essays": 10
+  "questions": 37,
+  "essays": 10,
+  "wizari": 27
  },
  {
   "id": "usul:20",
@@ -453,8 +472,9 @@
    "ثانياً: القبض"
   ],
   "cards": 2,
-  "questions": 10,
-  "essays": 10
+  "questions": 38,
+  "essays": 10,
+  "wizari": 28
  },
  {
   "id": "usul:21",
@@ -475,8 +495,9 @@
    "رابعاً: حجز أموال المتهم الهارب (م 121، 122)"
   ],
   "cards": 3,
-  "questions": 11,
-  "essays": 10
+  "questions": 40,
+  "essays": 10,
+  "wizari": 29
  },
  {
   "id": "usul:22",
@@ -501,8 +522,9 @@
    "الفرع السادس: الطعن في قرارات قاضي التحقيق (م 130/هـ)"
   ],
   "cards": 5,
-  "questions": 11,
-  "essays": 9
+  "questions": 39,
+  "essays": 9,
+  "wizari": 28
  },
  {
   "id": "usul:23",
@@ -524,8 +546,9 @@
    "المبحث الثاني: المحاكم الجزائية العادية"
   ],
   "cards": 3,
-  "questions": 11,
-  "essays": 9
+  "questions": 39,
+  "essays": 9,
+  "wizari": 28
  },
  {
   "id": "usul:24",
@@ -549,8 +572,9 @@
    "نقل الدعوى (م 142)"
   ],
   "cards": 3,
-  "questions": 11,
-  "essays": 10
+  "questions": 39,
+  "essays": 10,
+  "wizari": 28
  },
  {
   "id": "usul:25",
@@ -574,8 +598,9 @@
    "المبحث الرابع: محاكمة المتهم الغائب أو الهارب"
   ],
   "cards": 4,
-  "questions": 10,
-  "essays": 9
+  "questions": 36,
+  "essays": 9,
+  "wizari": 26
  },
  {
   "id": "usul:26",
@@ -597,8 +622,9 @@
    "المبحث الثالث: ضبط الجلسة وإدارتها"
   ],
   "cards": 4,
-  "questions": 10,
-  "essays": 8
+  "questions": 36,
+  "essays": 8,
+  "wizari": 26
  },
  {
   "id": "usul:27",
@@ -619,8 +645,9 @@
    "المبحث الخامس: حرية المتهم داخل الجلسة"
   ],
   "cards": 2,
-  "questions": 10,
-  "essays": 9
+  "questions": 37,
+  "essays": 9,
+  "wizari": 27
  },
  {
   "id": "usul:28",
@@ -641,8 +668,9 @@
    "المبحث السابع: بقية الإجراءات العامة (م 160 – 166)"
   ],
   "cards": 2,
-  "questions": 10,
-  "essays": 8
+  "questions": 35,
+  "essays": 8,
+  "wizari": 25
  },
  {
   "id": "usul:29",
@@ -662,8 +690,9 @@
    "المبحث الأول: إجراءات الدعوى غير الموجزة (م 167 – 182)"
   ],
   "cards": 4,
-  "questions": 12,
-  "essays": 10
+  "questions": 40,
+  "essays": 10,
+  "wizari": 28
  },
  {
   "id": "usul:30",
@@ -687,8 +716,9 @@
    "الحجز الاحتياطي على أموال المتهم (م 183 – 186)"
   ],
   "cards": 4,
-  "questions": 12,
-  "essays": 10
+  "questions": 39,
+  "essays": 10,
+  "wizari": 27
  },
  {
   "id": "usul:31",
@@ -710,8 +740,9 @@
    "المبحث الرابع: وقف الإجراءات القانونية (م 199 – 200)"
   ],
   "cards": 3,
-  "questions": 13,
-  "essays": 9
+  "questions": 39,
+  "essays": 9,
+  "wizari": 26
  },
  {
   "id": "usul:32",
@@ -732,8 +763,9 @@
    "المبحث الثاني: محاكمة الأحداث"
   ],
   "cards": 8,
-  "questions": 11,
-  "essays": 10
+  "questions": 39,
+  "essays": 10,
+  "wizari": 28
  },
  {
   "id": "usul:33",
@@ -756,8 +788,9 @@
    "الفرع الثاني: شهادة الشهود"
   ],
   "cards": 7,
-  "questions": 12,
-  "essays": 11
+  "questions": 41,
+  "essays": 11,
+  "wizari": 29
  },
  {
   "id": "usul:34",
@@ -780,8 +813,9 @@
    "الفرع السادس: الأدلة الأخرى المقررة قانوناً"
   ],
   "cards": 4,
-  "questions": 10,
-  "essays": 9
+  "questions": 37,
+  "essays": 9,
+  "wizari": 27
  },
  {
   "id": "usul:35",
@@ -805,8 +839,9 @@
    "المبحث الرابع: مشتملات الحكم"
   ],
   "cards": 5,
-  "questions": 12,
-  "essays": 11
+  "questions": 41,
+  "essays": 11,
+  "wizari": 29
  },
  {
   "id": "usul:36",
@@ -827,8 +862,9 @@
    "الفصل الأول: الاعتراض على الحكم الغيابي"
   ],
   "cards": 4,
-  "questions": 10,
-  "essays": 10
+  "questions": 38,
+  "essays": 10,
+  "wizari": 28
  },
  {
   "id": "usul:37",
@@ -851,8 +887,9 @@
    "المبحث الثاني: أسباب الطعن تمييزاً"
   ],
   "cards": 6,
-  "questions": 11,
-  "essays": 9
+  "questions": 43,
+  "essays": 9,
+  "wizari": 32
  },
  {
   "id": "usul:38",
@@ -873,8 +910,9 @@
    "المبحث الرابع: صلاحيات محكمة التمييز (م 259)"
   ],
   "cards": 6,
-  "questions": 10,
-  "essays": 10
+  "questions": 40,
+  "essays": 10,
+  "wizari": 30
  },
  {
   "id": "usul:39",
@@ -897,8 +935,9 @@
    "المبحث الثالث: جهة النظر وآثاره"
   ],
   "cards": 5,
-  "questions": 10,
-  "essays": 8
+  "questions": 37,
+  "essays": 8,
+  "wizari": 27
  },
  {
   "id": "usul:40",
@@ -923,7 +962,8 @@
    "المبحث الخامس: آثار إعادة المحاكمة"
   ],
   "cards": 7,
-  "questions": 11,
-  "essays": 10
+  "questions": 45,
+  "essays": 10,
+  "wizari": 34
  }
 ]

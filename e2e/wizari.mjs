@@ -21,7 +21,7 @@ const wide = () => page.evaluate(() => document.documentElement.scrollWidth > 36
 await go('#/s/uqud');
 ok((await text()).includes('الأسئلة الوزارية') && (await text()).includes('1291 سؤالاً'), 'uqud: ministerial card with 1291 questions');
 await go('#/s/uqubat');
-ok((await text()).includes('الأسئلة الوزارية') && (await text()).includes('264 سؤالاً'), 'uqubat: ministerial card with 264 questions');
+ok((await text()).includes('الأسئلة الوزارية') && (await text()).includes('788 سؤالاً'), 'uqubat: ministerial card with 788 questions');
 await go('#/s/ithbat');
 ok(!(await text()).includes('الأسئلة الوزارية'), 'ithbat: no ministerial card');
 
@@ -31,7 +31,7 @@ await shot('1-lessons');
 const rows = page.locator('ol[aria-label="الأسئلة الوزارية حسب الدروس"] > li');
 ok((await rows.count()) === 22, `uqubat: 22 lessons listed (${await rows.count()})`);
 const sum = await page.evaluate(() => [...document.querySelectorAll('ol[aria-label="الأسئلة الوزارية حسب الدروس"] > li')].reduce((a, li) => a + Number(/(\d+) سؤالاً/.exec(li.textContent)?.[1] ?? 0), 0));
-ok(sum === 264, `lesson counts add up to 264 (${sum})`);
+ok(sum === 788, `lesson counts add up to 788 (${sum})`);
 ok(!(await wide()), 'no sideways scroll on the list');
 
 // 3. lesson quiz: five options, catch-all last

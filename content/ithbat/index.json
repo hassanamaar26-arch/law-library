@@ -20,8 +20,9 @@
    "توزيع القواعد أو جمعها؟"
   ],
   "cards": 2,
-  "questions": 10,
-  "essays": 5
+  "questions": 35,
+  "essays": 5,
+  "wizari": 25
  },
  {
   "id": "ithbat:2",
@@ -46,8 +47,9 @@
    "أهمية الإثبات"
   ],
   "cards": 2,
-  "questions": 10,
-  "essays": 7
+  "questions": 33,
+  "essays": 7,
+  "wizari": 23
  },
  {
   "id": "ithbat:3",
@@ -72,8 +74,9 @@
    "العرف أو العادة؟"
   ],
   "cards": 2,
-  "questions": 10,
-  "essays": 6
+  "questions": 36,
+  "essays": 6,
+  "wizari": 26
  },
  {
   "id": "ithbat:4",
@@ -97,8 +100,9 @@
    "مقارنة الاتجاهين"
   ],
   "cards": 0,
-  "questions": 8,
-  "essays": 5
+  "questions": 30,
+  "essays": 5,
+  "wizari": 22
  },
  {
   "id": "ithbat:5",
@@ -121,8 +125,9 @@
    "مراجعة سريعة"
   ],
   "cards": 2,
-  "questions": 11,
-  "essays": 6
+  "questions": 36,
+  "essays": 6,
+  "wizari": 25
  },
  {
   "id": "ithbat:6",
@@ -147,8 +152,9 @@
    "مظاهر الدور الإيجابي"
   ],
   "cards": 2,
-  "questions": 11,
-  "essays": 6
+  "questions": 35,
+  "essays": 6,
+  "wizari": 24
  },
  {
   "id": "ithbat:7",
@@ -172,8 +178,9 @@
    "رجوع للقصة"
   ],
   "cards": 3,
-  "questions": 9,
-  "essays": 5
+  "questions": 31,
+  "essays": 5,
+  "wizari": 22
  },
  {
   "id": "ithbat:8",
@@ -196,8 +203,9 @@
    "خسارة الدعوى لوحدها ما تكفي"
   ],
   "cards": 2,
-  "questions": 9,
-  "essays": 4
+  "questions": 30,
+  "essays": 4,
+  "wizari": 21
  },
  {
   "id": "ithbat:9",
@@ -221,8 +229,9 @@
    "الأدوار تتبادل"
   ],
   "cards": 2,
-  "questions": 10,
-  "essays": 7
+  "questions": 32,
+  "essays": 7,
+  "wizari": 22
  },
  {
   "id": "ithbat:10",
@@ -244,8 +253,9 @@
    "الاستثناء: الشؤون العامة والوقائع المشهورة"
   ],
   "cards": 1,
-  "questions": 8,
-  "essays": 4
+  "questions": 30,
+  "essays": 4,
+  "wizari": 22
  },
  {
   "id": "ithbat:11",
@@ -268,8 +278,9 @@
    "المقارنة الأساسية"
   ],
   "cards": 3,
-  "questions": 10,
-  "essays": 3
+  "questions": 32,
+  "essays": 3,
+  "wizari": 22
  },
  {
   "id": "ithbat:12",
@@ -293,8 +304,9 @@
    "5. العدول أو عدم الأخذ بالنتيجة"
   ],
   "cards": 2,
-  "questions": 12,
-  "essays": 5
+  "questions": 37,
+  "essays": 5,
+  "wizari": 25
  },
  {
   "id": "ithbat:13",
@@ -319,8 +331,9 @@
    "إذا تخلّف شرط (م21/ثانياً)"
   ],
   "cards": 5,
-  "questions": 11,
-  "essays": 7
+  "questions": 39,
+  "essays": 7,
+  "wizari": 28
  },
  {
   "id": "ithbat:14",
@@ -345,8 +358,9 @@
    "رابعاً: حجية الصور"
   ],
   "cards": 2,
-  "questions": 10,
-  "essays": 5
+  "questions": 34,
+  "essays": 5,
+  "wizari": 24
  },
  {
   "id": "ithbat:15",
@@ -373,8 +387,9 @@
    "الرسائل والبرقيات"
   ],
   "cards": 2,
-  "questions": 13,
-  "essays": 7
+  "questions": 42,
+  "essays": 7,
+  "wizari": 29
  },
  {
   "id": "ithbat:16",
@@ -397,8 +412,9 @@
    "التأشير على سند الدين"
   ],
   "cards": 2,
-  "questions": 12,
-  "essays": 5
+  "questions": 36,
+  "essays": 5,
+  "wizari": 24
  },
  {
   "id": "ithbat:17",
@@ -422,8 +438,9 @@
    "آثار الطعن"
   ],
   "cards": 3,
-  "questions": 12,
-  "essays": 7
+  "questions": 42,
+  "essays": 7,
+  "wizari": 30
  },
  {
   "id": "ithbat:18",
@@ -448,8 +465,9 @@
    "حدود سلطة القاضي"
   ],
   "cards": 2,
-  "questions": 11,
-  "essays": 5
+  "questions": 33,
+  "essays": 5,
+  "wizari": 22
  },
  {
   "id": "ithbat:19",
@@ -474,8 +492,9 @@
    "القبول والردّ"
   ],
   "cards": 1,
-  "questions": 12,
-  "essays": 8
+  "questions": 40,
+  "essays": 8,
+  "wizari": 28
  },
  {
   "id": "ithbat:20",
@@ -500,8 +519,9 @@
    "سلطة القاضي بالتفسير"
   ],
   "cards": 2,
-  "questions": 11,
-  "essays": 6
+  "questions": 36,
+  "essays": 6,
+  "wizari": 25
  },
  {
   "id": "ithbat:21",
@@ -525,8 +545,9 @@
    "النتائج الخمس"
   ],
   "cards": 3,
-  "questions": 12,
-  "essays": 6
+  "questions": 34,
+  "essays": 6,
+  "wizari": 22
  },
  {
   "id": "ithbat:22",
@@ -549,8 +570,9 @@
    "ثالثاً: ما تجوز"
   ],
   "cards": 3,
-  "questions": 13,
-  "essays": 8
+  "questions": 42,
+  "essays": 8,
+  "wizari": 29
  },
  {
   "id": "ithbat:23",
@@ -572,8 +594,9 @@
    "ثالثاً: حجية الشهادة"
   ],
   "cards": 1,
-  "questions": 13,
-  "essays": 6
+  "questions": 38,
+  "essays": 6,
+  "wizari": 25
  },
  {
   "id": "ithbat:24",
@@ -595,8 +618,9 @@
    "القرائن القضائية"
   ],
   "cards": 2,
-  "questions": 12,
-  "essays": 5
+  "questions": 38,
+  "essays": 5,
+  "wizari": 26
  },
  {
   "id": "ithbat:25",
@@ -619,8 +643,9 @@
    "شروط الحجية: الاتحادات الثلاثة"
   ],
   "cards": 2,
-  "questions": 11,
-  "essays": 6
+  "questions": 34,
+  "essays": 6,
+  "wizari": 23
  },
  {
   "id": "ithbat:26",
@@ -644,8 +669,9 @@
    "النتائج"
   ],
   "cards": 2,
-  "questions": 12,
-  "essays": 6
+  "questions": 39,
+  "essays": 6,
+  "wizari": 27
  },
  {
   "id": "ithbat:27",
@@ -668,8 +694,9 @@
    "الحاسمة أم المتممة؟"
   ],
   "cards": 2,
-  "questions": 12,
-  "essays": 7
+  "questions": 34,
+  "essays": 7,
+  "wizari": 22
  },
  {
   "id": "ithbat:28",
@@ -691,8 +718,9 @@
    "حجية المعاينة"
   ],
   "cards": 1,
-  "questions": 11,
-  "essays": 5
+  "questions": 33,
+  "essays": 5,
+  "wizari": 22
  },
  {
   "id": "ithbat:29",
@@ -716,7 +744,8 @@
    "الحجية"
   ],
   "cards": 5,
-  "questions": 13,
-  "essays": 6
+  "questions": 38,
+  "essays": 6,
+  "wizari": 25
  }
 ]

@@ -52,7 +52,7 @@ describe('content import', () => {
       expect(data[s.id]!.questions.filter((q) => q.wizari), s.id).toEqual(fromSource);
       for (const q of fromSource) expect(q.id.startsWith(`${s.id}:${q.lesson}:w`) && q.options.length === 5).toBe(true);
     }
-    const WIZARI: Record<string, number> = { uqud: 1291, uqubat: 788 };
+    const WIZARI: Record<string, number> = { uqud: 1291, uqubat: 788, ithbat: 710 };
     for (const [id, n] of Object.entries(WIZARI)) expect(data[id]!.questions.filter((q) => q.wizari), id).toHaveLength(n);
   });
 
@@ -72,7 +72,8 @@ describe('content import', () => {
     const g = globalsOf(`sources/${id}`);
     const d = data[id]!;
     expect(d.lessons).toHaveLength(g.LESSONS.length);
-    expect(d.questions).toHaveLength(g.QUIZ.length);
+    const quiz = d.questions.filter((q) => !q.wizari); // ministerial MCQs (M15) are checked separately
+    expect(quiz).toHaveLength(g.QUIZ.length);
     expect(d.cards).toHaveLength(g.CARDS.length);
     g.LESSONS.forEach((src: any, i: number) => {
       expect(d.lessons[i]!.html).toBe(src.html.replace(/(src=")img\//g, `$1img/${id}/`));
@@ -85,7 +86,7 @@ describe('content import', () => {
       else expect(c.back.length, `${c.id} recovered`).toBeGreaterThan(src.t.trim().length);
     });
     g.QUIZ.forEach((src: any, i: number) => {
-      const q = d.questions[i]!;
+      const q = quiz[i]!;
       expect(q.prompt).toBe(src.q);
       expect(q.options[q.answer]).toBe(src.o[0]); // right answer stays right
     });

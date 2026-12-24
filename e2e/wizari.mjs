@@ -23,7 +23,7 @@ ok((await text()).includes('الأسئلة الوزارية') && (await text()).
 await go('#/s/uqubat');
 ok((await text()).includes('الأسئلة الوزارية') && (await text()).includes('788 سؤالاً'), 'uqubat: ministerial card with 788 questions');
 await go('#/s/ithbat');
-ok(!(await text()).includes('الأسئلة الوزارية'), 'ithbat: no ministerial card');
+ok((await text()).includes('الأسئلة الوزارية') && (await text()).includes('710 سؤالاً'), 'ithbat: ministerial card with 710 questions');
 
 // 2. by-lesson list
 await go('#/s/uqubat/wizari');

@@ -18,8 +18,9 @@
    "خريطة الذاكرة"
   ],
   "cards": 6,
-  "questions": 10,
-  "essays": 8
+  "questions": 31,
+  "essays": 8,
+  "wizari": 21
  },
  {
   "id": "bahth:2",
@@ -41,8 +42,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 5,
-  "questions": 10,
-  "essays": 7
+  "questions": 30,
+  "essays": 7,
+  "wizari": 20
  },
  {
   "id": "bahth:3",
@@ -62,8 +64,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 9,
-  "questions": 11,
-  "essays": 7
+  "questions": 31,
+  "essays": 7,
+  "wizari": 20
  },
  {
   "id": "bahth:4",
@@ -83,8 +86,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 9,
-  "questions": 11,
-  "essays": 7
+  "questions": 32,
+  "essays": 7,
+  "wizari": 21
  },
  {
   "id": "bahth:5",
@@ -105,8 +109,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 5,
-  "questions": 10,
-  "essays": 6
+  "questions": 30,
+  "essays": 6,
+  "wizari": 20
  },
  {
   "id": "bahth:6",
@@ -126,8 +131,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 8,
-  "questions": 11,
-  "essays": 7
+  "questions": 32,
+  "essays": 7,
+  "wizari": 21
  },
  {
   "id": "bahth:7",
@@ -146,8 +152,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 8,
-  "questions": 10,
-  "essays": 7
+  "questions": 30,
+  "essays": 7,
+  "wizari": 20
  },
  {
   "id": "bahth:8",
@@ -168,8 +175,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 7,
-  "questions": 11,
-  "essays": 6
+  "questions": 31,
+  "essays": 6,
+  "wizari": 20
  },
  {
   "id": "bahth:9",
@@ -193,8 +201,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 6,
-  "questions": 11,
-  "essays": 7
+  "questions": 32,
+  "essays": 7,
+  "wizari": 21
  },
  {
   "id": "bahth:10",
@@ -215,8 +224,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 9,
-  "questions": 11,
-  "essays": 6
+  "questions": 32,
+  "essays": 6,
+  "wizari": 21
  },
  {
   "id": "bahth:11",
@@ -237,8 +247,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 7,
-  "questions": 10,
-  "essays": 5
+  "questions": 30,
+  "essays": 5,
+  "wizari": 20
  },
  {
   "id": "bahth:12",
@@ -260,8 +271,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 8,
-  "questions": 12,
-  "essays": 8
+  "questions": 33,
+  "essays": 8,
+  "wizari": 21
  },
  {
   "id": "bahth:13",
@@ -280,8 +292,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 9,
-  "questions": 12,
-  "essays": 8
+  "questions": 32,
+  "essays": 8,
+  "wizari": 20
  },
  {
   "id": "bahth:14",
@@ -301,8 +314,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 7,
-  "questions": 12,
-  "essays": 7
+  "questions": 33,
+  "essays": 7,
+  "wizari": 21
  },
  {
   "id": "bahth:15",
@@ -324,8 +338,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 6,
-  "questions": 11,
-  "essays": 5
+  "questions": 32,
+  "essays": 5,
+  "wizari": 21
  },
  {
   "id": "bahth:16",
@@ -345,8 +360,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 7,
-  "questions": 11,
-  "essays": 6
+  "questions": 36,
+  "essays": 6,
+  "wizari": 25
  },
  {
   "id": "bahth:17",
@@ -366,8 +382,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 7,
-  "questions": 12,
-  "essays": 8
+  "questions": 35,
+  "essays": 8,
+  "wizari": 23
  },
  {
   "id": "bahth:18",
@@ -386,8 +403,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 7,
-  "questions": 12,
-  "essays": 8
+  "questions": 36,
+  "essays": 8,
+  "wizari": 24
  },
  {
   "id": "bahth:19",
@@ -410,8 +428,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 6,
-  "questions": 10,
-  "essays": 6
+  "questions": 30,
+  "essays": 6,
+  "wizari": 20
  },
  {
   "id": "bahth:20",
@@ -431,8 +450,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 3,
-  "questions": 10,
-  "essays": 4
+  "questions": 33,
+  "essays": 4,
+  "wizari": 23
  },
  {
   "id": "bahth:21",
@@ -452,8 +472,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 3,
-  "questions": 11,
-  "essays": 4
+  "questions": 33,
+  "essays": 4,
+  "wizari": 22
  },
  {
   "id": "bahth:22",
@@ -474,8 +495,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 3,
-  "questions": 10,
-  "essays": 4
+  "questions": 32,
+  "essays": 4,
+  "wizari": 22
  },
  {
   "id": "bahth:23",
@@ -495,7 +517,8 @@
    "أشهر الفخاخ"
   ],
   "cards": 10,
-  "questions": 12,
-  "essays": 4
+  "questions": 33,
+  "essays": 4,
+  "wizari": 21
  }
 ]

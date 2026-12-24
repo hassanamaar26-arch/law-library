@@ -20,8 +20,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 3,
-  "questions": 10,
-  "essays": 6
+  "questions": 30,
+  "essays": 6,
+  "wizari": 20
  },
  {
   "id": "sharikat:2",
@@ -41,8 +42,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 4,
-  "questions": 10,
-  "essays": 5
+  "questions": 30,
+  "essays": 5,
+  "wizari": 20
  },
  {
   "id": "sharikat:3",
@@ -61,8 +63,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 4,
-  "questions": 11,
-  "essays": 8
+  "questions": 31,
+  "essays": 8,
+  "wizari": 20
  },
  {
   "id": "sharikat:4",
@@ -82,8 +85,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 3,
-  "questions": 11,
-  "essays": 8
+  "questions": 32,
+  "essays": 8,
+  "wizari": 21
  },
  {
   "id": "sharikat:5",
@@ -102,8 +106,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 4,
-  "questions": 10,
-  "essays": 5
+  "questions": 30,
+  "essays": 5,
+  "wizari": 20
  },
  {
   "id": "sharikat:6",
@@ -125,8 +130,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 3,
-  "questions": 10,
-  "essays": 7
+  "questions": 30,
+  "essays": 7,
+  "wizari": 20
  },
  {
   "id": "sharikat:7",
@@ -146,8 +152,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 3,
-  "questions": 11,
-  "essays": 6
+  "questions": 31,
+  "essays": 6,
+  "wizari": 20
  },
  {
   "id": "sharikat:8",
@@ -168,8 +175,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 4,
-  "questions": 11,
-  "essays": 8
+  "questions": 31,
+  "essays": 8,
+  "wizari": 20
  },
  {
   "id": "sharikat:9",
@@ -188,8 +196,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 3,
-  "questions": 10,
-  "essays": 8
+  "questions": 30,
+  "essays": 8,
+  "wizari": 20
  },
  {
   "id": "sharikat:10",
@@ -208,8 +217,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 3,
-  "questions": 10,
-  "essays": 8
+  "questions": 30,
+  "essays": 8,
+  "wizari": 20
  },
  {
   "id": "sharikat:11",
@@ -228,8 +238,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 4,
-  "questions": 11,
-  "essays": 8
+  "questions": 32,
+  "essays": 8,
+  "wizari": 21
  },
  {
   "id": "sharikat:12",
@@ -248,8 +259,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 3,
-  "questions": 10,
-  "essays": 6
+  "questions": 30,
+  "essays": 6,
+  "wizari": 20
  },
  {
   "id": "sharikat:13",
@@ -268,8 +280,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 3,
-  "questions": 12,
-  "essays": 8
+  "questions": 32,
+  "essays": 8,
+  "wizari": 20
  },
  {
   "id": "sharikat:14",
@@ -289,8 +302,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 3,
-  "questions": 10,
-  "essays": 7
+  "questions": 30,
+  "essays": 7,
+  "wizari": 20
  },
  {
   "id": "sharikat:15",
@@ -312,8 +326,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 3,
-  "questions": 12,
-  "essays": 8
+  "questions": 34,
+  "essays": 8,
+  "wizari": 22
  },
  {
   "id": "sharikat:16",
@@ -332,8 +347,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 3,
-  "questions": 10,
-  "essays": 7
+  "questions": 30,
+  "essays": 7,
+  "wizari": 20
  },
  {
   "id": "sharikat:17",
@@ -360,8 +376,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 3,
-  "questions": 12,
-  "essays": 8
+  "questions": 35,
+  "essays": 8,
+  "wizari": 23
  },
  {
   "id": "sharikat:18",
@@ -380,8 +397,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 3,
-  "questions": 12,
-  "essays": 8
+  "questions": 35,
+  "essays": 8,
+  "wizari": 23
  },
  {
   "id": "sharikat:19",
@@ -401,8 +419,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 3,
-  "questions": 12,
-  "essays": 8
+  "questions": 33,
+  "essays": 8,
+  "wizari": 21
  },
  {
   "id": "sharikat:20",
@@ -423,8 +442,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 3,
-  "questions": 10,
-  "essays": 6
+  "questions": 30,
+  "essays": 6,
+  "wizari": 20
  },
  {
   "id": "sharikat:21",
@@ -443,8 +463,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 3,
-  "questions": 12,
-  "essays": 9
+  "questions": 35,
+  "essays": 9,
+  "wizari": 23
  },
  {
   "id": "sharikat:22",
@@ -465,8 +486,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 3,
-  "questions": 12,
-  "essays": 7
+  "questions": 35,
+  "essays": 7,
+  "wizari": 23
  },
  {
   "id": "sharikat:23",
@@ -485,8 +507,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 4,
-  "questions": 12,
-  "essays": 8
+  "questions": 35,
+  "essays": 8,
+  "wizari": 23
  },
  {
   "id": "sharikat:24",
@@ -514,8 +537,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 3,
-  "questions": 12,
-  "essays": 8
+  "questions": 32,
+  "essays": 8,
+  "wizari": 20
  },
  {
   "id": "sharikat:25",
@@ -534,8 +558,9 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 4,
-  "questions": 11,
-  "essays": 8
+  "questions": 32,
+  "essays": 8,
+  "wizari": 21
  },
  {
   "id": "sharikat:26",
@@ -556,7 +581,8 @@
    "فخاخ وطرق حفظ"
   ],
   "cards": 2,
-  "questions": 12,
-  "essays": 0
+  "questions": 32,
+  "essays": 0,
+  "wizari": 20
  }
 ]

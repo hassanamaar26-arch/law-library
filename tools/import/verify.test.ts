@@ -55,7 +55,7 @@ describe('content import', () => {
       expect(data[s.id]!.questions.filter((q) => q.wizari), s.id).toEqual(fromSource);
       for (const q of fromSource) expect(q.id.startsWith(`${s.id}:${q.lesson}:w`) && q.options.length === 5).toBe(true);
     }
-    const WIZARI: Record<string, number> = { uqud: 1291, uqubat: 788, ithbat: 710, murafaat: 1211, usul: 1109, qada: 978, umada: 567 };
+    const WIZARI: Record<string, number> = { uqud: 1291, uqubat: 788, ithbat: 710, murafaat: 1211, usul: 1109, qada: 978, umada: 567, sharikat: 541 };
     for (const [id, n] of Object.entries(WIZARI)) expect(data[id]!.questions.filter((q) => q.wizari), id).toHaveLength(n);
   });
 

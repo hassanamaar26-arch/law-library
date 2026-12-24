@@ -25,8 +25,9 @@
    "خريطة الذاكرة"
   ],
   "cards": 6,
-  "questions": 10,
-  "essays": 10
+  "questions": 39,
+  "essays": 10,
+  "wizari": 29
  },
  {
   "id": "qada:2",
@@ -57,8 +58,9 @@
    "خريطة الذاكرة"
   ],
   "cards": 8,
-  "questions": 8,
-  "essays": 10
+  "questions": 37,
+  "essays": 10,
+  "wizari": 29
  },
  {
   "id": "qada:3",
@@ -83,8 +85,9 @@
    "خريطة الذاكرة"
   ],
   "cards": 7,
-  "questions": 9,
-  "essays": 10
+  "questions": 38,
+  "essays": 10,
+  "wizari": 29
  },
  {
   "id": "qada:4",
@@ -108,8 +111,9 @@
    "خريطة الذاكرة"
   ],
   "cards": 8,
-  "questions": 8,
-  "essays": 10
+  "questions": 35,
+  "essays": 10,
+  "wizari": 27
  },
  {
   "id": "qada:5",
@@ -137,8 +141,9 @@
    "خريطة الذاكرة"
   ],
   "cards": 4,
-  "questions": 10,
-  "essays": 9
+  "questions": 39,
+  "essays": 9,
+  "wizari": 29
  },
  {
   "id": "qada:6",
@@ -165,8 +170,9 @@
    "خريطة الذاكرة"
   ],
   "cards": 4,
-  "questions": 9,
-  "essays": 10
+  "questions": 34,
+  "essays": 10,
+  "wizari": 25
  },
  {
   "id": "qada:7",
@@ -193,8 +199,9 @@
    "خريطة الذاكرة"
   ],
   "cards": 5,
-  "questions": 9,
-  "essays": 10
+  "questions": 36,
+  "essays": 10,
+  "wizari": 27
  },
  {
   "id": "qada:8",
@@ -221,8 +228,9 @@
    "خريطة الذاكرة"
   ],
   "cards": 6,
-  "questions": 9,
-  "essays": 11
+  "questions": 37,
+  "essays": 11,
+  "wizari": 28
  },
  {
   "id": "qada:9",
@@ -246,8 +254,9 @@
    "خريطة الذاكرة"
   ],
   "cards": 10,
-  "questions": 10,
-  "essays": 11
+  "questions": 38,
+  "essays": 11,
+  "wizari": 28
  },
  {
   "id": "qada:10",
@@ -271,8 +280,9 @@
    "خريطة الذاكرة"
   ],
   "cards": 8,
-  "questions": 9,
-  "essays": 11
+  "questions": 35,
+  "essays": 11,
+  "wizari": 26
  },
  {
   "id": "qada:11",
@@ -298,8 +308,9 @@
    "خريطة الذاكرة"
   ],
   "cards": 9,
-  "questions": 10,
-  "essays": 11
+  "questions": 38,
+  "essays": 11,
+  "wizari": 28
  },
  {
   "id": "qada:12",
@@ -326,8 +337,9 @@
    "خريطة الذاكرة"
   ],
   "cards": 11,
-  "questions": 10,
-  "essays": 11
+  "questions": 40,
+  "essays": 11,
+  "wizari": 30
  },
  {
   "id": "qada:13",
@@ -357,8 +369,9 @@
    "خريطة الذاكرة"
   ],
   "cards": 8,
-  "questions": 10,
-  "essays": 10
+  "questions": 38,
+  "essays": 10,
+  "wizari": 28
  },
  {
   "id": "qada:14",
@@ -382,8 +395,9 @@
    "خريطة الذاكرة"
   ],
   "cards": 9,
-  "questions": 9,
-  "essays": 10
+  "questions": 36,
+  "essays": 10,
+  "wizari": 27
  },
  {
   "id": "qada:15",
@@ -409,8 +423,9 @@
    "خريطة الذاكرة"
   ],
   "cards": 13,
-  "questions": 10,
-  "essays": 11
+  "questions": 40,
+  "essays": 11,
+  "wizari": 30
  },
  {
   "id": "qada:16",
@@ -438,8 +453,9 @@
    "خريطة الذاكرة"
   ],
   "cards": 13,
-  "questions": 9,
-  "essays": 11
+  "questions": 38,
+  "essays": 11,
+  "wizari": 29
  },
  {
   "id": "qada:17",
@@ -464,8 +480,9 @@
    "خريطة الذاكرة"
   ],
   "cards": 9,
-  "questions": 9,
-  "essays": 10
+  "questions": 35,
+  "essays": 10,
+  "wizari": 26
  },
  {
   "id": "qada:18",
@@ -486,8 +503,9 @@
    "خريطة الذاكرة"
   ],
   "cards": 11,
-  "questions": 10,
-  "essays": 11
+  "questions": 38,
+  "essays": 11,
+  "wizari": 28
  },
  {
   "id": "qada:19",
@@ -515,8 +533,9 @@
    "خريطة الذاكرة"
   ],
   "cards": 16,
-  "questions": 10,
-  "essays": 11
+  "questions": 38,
+  "essays": 11,
+  "wizari": 28
  },
  {
   "id": "qada:20",
@@ -538,8 +557,9 @@
    "خريطة الذاكرة"
   ],
   "cards": 10,
-  "questions": 9,
-  "essays": 11
+  "questions": 36,
+  "essays": 11,
+  "wizari": 27
  },
  {
   "id": "qada:21",
@@ -562,8 +582,9 @@
    "خريطة الذاكرة"
   ],
   "cards": 11,
-  "questions": 9,
-  "essays": 11
+  "questions": 36,
+  "essays": 11,
+  "wizari": 27
  },
  {
   "id": "qada:22",
@@ -587,8 +608,9 @@
    "خريطة الذاكرة"
   ],
   "cards": 6,
-  "questions": 9,
-  "essays": 9
+  "questions": 34,
+  "essays": 9,
+  "wizari": 25
  },
  {
   "id": "qada:23",
@@ -612,8 +634,9 @@
    "خريطة الذاكرة"
   ],
   "cards": 4,
-  "questions": 9,
-  "essays": 9
+  "questions": 33,
+  "essays": 9,
+  "wizari": 24
  },
  {
   "id": "qada:24",
@@ -636,8 +659,9 @@
    "خريطة الذاكرة"
   ],
   "cards": 9,
-  "questions": 8,
-  "essays": 11
+  "questions": 34,
+  "essays": 11,
+  "wizari": 26
  },
  {
   "id": "qada:25",
@@ -665,8 +689,9 @@
    "خريطة الذاكرة"
   ],
   "cards": 6,
-  "questions": 9,
-  "essays": 10
+  "questions": 36,
+  "essays": 10,
+  "wizari": 27
  },
  {
   "id": "qada:26",
@@ -687,8 +712,9 @@
    "خريطة الذاكرة"
   ],
   "cards": 7,
-  "questions": 9,
-  "essays": 11
+  "questions": 39,
+  "essays": 11,
+  "wizari": 30
  },
  {
   "id": "qada:27",
@@ -714,8 +740,9 @@
    "خريطة الذاكرة"
   ],
   "cards": 10,
-  "questions": 9,
-  "essays": 11
+  "questions": 38,
+  "essays": 11,
+  "wizari": 29
  },
  {
   "id": "qada:28",
@@ -741,8 +768,9 @@
    "خريطة الذاكرة"
   ],
   "cards": 8,
-  "questions": 9,
-  "essays": 12
+  "questions": 36,
+  "essays": 12,
+  "wizari": 27
  },
  {
   "id": "qada:29",
@@ -770,8 +798,9 @@
    "خريطة الذاكرة"
   ],
   "cards": 9,
-  "questions": 10,
-  "essays": 15
+  "questions": 39,
+  "essays": 15,
+  "wizari": 29
  },
  {
   "id": "qada:30",
@@ -799,8 +828,9 @@
    "خريطة الذاكرة"
   ],
   "cards": 12,
-  "questions": 10,
-  "essays": 15
+  "questions": 39,
+  "essays": 15,
+  "wizari": 29
  },
  {
   "id": "qada:31",
@@ -829,8 +859,9 @@
    "خريطة الذاكرة"
   ],
   "cards": 14,
-  "questions": 10,
-  "essays": 13
+  "questions": 40,
+  "essays": 13,
+  "wizari": 30
  },
  {
   "id": "qada:32",
@@ -850,8 +881,9 @@
    "خريطة الذاكرة"
   ],
   "cards": 9,
-  "questions": 9,
-  "essays": 9
+  "questions": 37,
+  "essays": 9,
+  "wizari": 28
  },
  {
   "id": "qada:33",
@@ -875,8 +907,9 @@
    "خريطة الذاكرة"
   ],
   "cards": 10,
-  "questions": 9,
-  "essays": 9
+  "questions": 37,
+  "essays": 9,
+  "wizari": 28
  },
  {
   "id": "qada:34",
@@ -900,8 +933,9 @@
    "خريطة الذاكرة"
   ],
   "cards": 11,
-  "questions": 10,
-  "essays": 11
+  "questions": 42,
+  "essays": 11,
+  "wizari": 32
  },
  {
   "id": "qada:35",
@@ -922,8 +956,9 @@
    "خريطة الذاكرة"
   ],
   "cards": 8,
-  "questions": 10,
-  "essays": 9
+  "questions": 39,
+  "essays": 9,
+  "wizari": 29
  },
  {
   "id": "qada:36",
@@ -943,7 +978,8 @@
   ],
   "cards": 0,
   "questions": 0,
-  "essays": 0
+  "essays": 0,
+  "wizari": 0
  },
  {
   "id": "qada:37",
@@ -962,7 +998,8 @@
   ],
   "cards": 0,
   "questions": 0,
-  "essays": 0
+  "essays": 0,
+  "wizari": 0
  },
  {
   "id": "qada:38",
@@ -982,7 +1019,8 @@
   ],
   "cards": 0,
   "questions": 0,
-  "essays": 0
+  "essays": 0,
+  "wizari": 0
  },
  {
   "id": "qada:39",
@@ -1008,7 +1046,8 @@
   ],
   "cards": 0,
   "questions": 0,
-  "essays": 0
+  "essays": 0,
+  "wizari": 0
  },
  {
   "id": "qada:40",
@@ -1034,7 +1073,8 @@
   ],
   "cards": 0,
   "questions": 0,
-  "essays": 0
+  "essays": 0,
+  "wizari": 0
  },
  {
   "id": "qada:41",
@@ -1054,6 +1094,7 @@
   ],
   "cards": 0,
   "questions": 0,
-  "essays": 0
+  "essays": 0,
+  "wizari": 0
  }
 ]

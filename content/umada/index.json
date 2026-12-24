@@ -21,8 +21,9 @@
    "🗺️ خريطة ذاكرة"
   ],
   "cards": 8,
-  "questions": 10,
-  "essays": 8
+  "questions": 31,
+  "essays": 8,
+  "wizari": 21
  },
  {
   "id": "umada:2",
@@ -45,8 +46,9 @@
    "🗺️ خريطة ذاكرة"
   ],
   "cards": 5,
-  "questions": 10,
-  "essays": 6
+  "questions": 30,
+  "essays": 6,
+  "wizari": 20
  },
  {
   "id": "umada:3",
@@ -68,8 +70,9 @@
    "🗺️ خريطة ذاكرة"
   ],
   "cards": 4,
-  "questions": 10,
-  "essays": 8
+  "questions": 30,
+  "essays": 8,
+  "wizari": 20
  },
  {
   "id": "umada:4",
@@ -92,8 +95,9 @@
    "🗺️ خريطة ذاكرة"
   ],
   "cards": 9,
-  "questions": 10,
-  "essays": 9
+  "questions": 33,
+  "essays": 9,
+  "wizari": 23
  },
  {
   "id": "umada:5",
@@ -116,8 +120,9 @@
    "🗺️ خريطة ذاكرة"
   ],
   "cards": 7,
-  "questions": 10,
-  "essays": 9
+  "questions": 32,
+  "essays": 9,
+  "wizari": 22
  },
  {
   "id": "umada:6",
@@ -142,8 +147,9 @@
    "🗺️ خريطة ذاكرة جامعة — الفصل الأول: مبدأ المشروعية"
   ],
   "cards": 7,
-  "questions": 10,
-  "essays": 9
+  "questions": 34,
+  "essays": 9,
+  "wizari": 24
  },
  {
   "id": "umada:7",
@@ -169,8 +175,9 @@
    "🗺️ خريطة ذاكرة"
   ],
   "cards": 6,
-  "questions": 10,
-  "essays": 10
+  "questions": 33,
+  "essays": 10,
+  "wizari": 23
  },
  {
   "id": "umada:8",
@@ -194,8 +201,9 @@
    "🗺️ خريطة ذاكرة"
   ],
   "cards": 7,
-  "questions": 10,
-  "essays": 9
+  "questions": 34,
+  "essays": 9,
+  "wizari": 24
  },
  {
   "id": "umada:9",
@@ -219,8 +227,9 @@
    "🗺️ خريطة ذاكرة"
   ],
   "cards": 7,
-  "questions": 10,
-  "essays": 7
+  "questions": 31,
+  "essays": 7,
+  "wizari": 21
  },
  {
   "id": "umada:10",
@@ -246,8 +255,9 @@
    "🗺️ خريطة ذاكرة جامعة — الفصل الثاني: نطاق خضوع الإدارة للمشروعية"
   ],
   "cards": 7,
-  "questions": 10,
-  "essays": 9
+  "questions": 35,
+  "essays": 9,
+  "wizari": 25
  },
  {
   "id": "umada:11",
@@ -271,8 +281,9 @@
    "🗺️ خريطة ذاكرة"
   ],
   "cards": 9,
-  "questions": 10,
-  "essays": 9
+  "questions": 32,
+  "essays": 9,
+  "wizari": 22
  },
  {
   "id": "umada:12",
@@ -297,8 +308,9 @@
    "🗺️ خريطة ذاكرة"
   ],
   "cards": 5,
-  "questions": 10,
-  "essays": 9
+  "questions": 33,
+  "essays": 9,
+  "wizari": 23
  },
  {
   "id": "umada:13",
@@ -322,8 +334,9 @@
    "🗺️ خريطة ذاكرة"
   ],
   "cards": 9,
-  "questions": 10,
-  "essays": 10
+  "questions": 34,
+  "essays": 10,
+  "wizari": 24
  },
  {
   "id": "umada:14",
@@ -346,8 +359,9 @@
    "🗺️ خريطة ذاكرة"
   ],
   "cards": 10,
-  "questions": 10,
-  "essays": 9
+  "questions": 36,
+  "essays": 9,
+  "wizari": 26
  },
  {
   "id": "umada:15",
@@ -371,8 +385,9 @@
    "🗺️ خريطة ذاكرة"
   ],
   "cards": 11,
-  "questions": 10,
-  "essays": 10
+  "questions": 41,
+  "essays": 10,
+  "wizari": 31
  },
  {
   "id": "umada:16",
@@ -396,8 +411,9 @@
    "🗺️ خريطة ذاكرة جامعة — الفصل الثالث: وسائل مراقبة المشروعية"
   ],
   "cards": 8,
-  "questions": 10,
-  "essays": 10
+  "questions": 35,
+  "essays": 10,
+  "wizari": 25
  },
  {
   "id": "umada:17",
@@ -422,8 +438,9 @@
    "🗺️ خريطة ذاكرة"
   ],
   "cards": 8,
-  "questions": 10,
-  "essays": 8
+  "questions": 31,
+  "essays": 8,
+  "wizari": 21
  },
  {
   "id": "umada:18",
@@ -445,8 +462,9 @@
    "🗺️ خريطة ذاكرة"
   ],
   "cards": 8,
-  "questions": 10,
-  "essays": 9
+  "questions": 31,
+  "essays": 9,
+  "wizari": 21
  },
  {
   "id": "umada:19",
@@ -468,8 +486,9 @@
    "🗺️ خريطة ذاكرة"
   ],
   "cards": 9,
-  "questions": 10,
-  "essays": 10
+  "questions": 35,
+  "essays": 10,
+  "wizari": 25
  },
  {
   "id": "umada:20",
@@ -494,8 +513,9 @@
    "🗺️ خريطة ذاكرة"
   ],
   "cards": 10,
-  "questions": 10,
-  "essays": 10
+  "questions": 32,
+  "essays": 10,
+  "wizari": 22
  },
  {
   "id": "umada:21",
@@ -518,8 +538,9 @@
    "🗺️ خريطة ذاكرة"
   ],
   "cards": 12,
-  "questions": 12,
-  "essays": 10
+  "questions": 38,
+  "essays": 10,
+  "wizari": 26
  },
  {
   "id": "umada:22",
@@ -542,8 +563,9 @@
    "🗺️ خريطة جامعة لأسباب الإلغاء"
   ],
   "cards": 7,
-  "questions": 10,
-  "essays": 10
+  "questions": 33,
+  "essays": 10,
+  "wizari": 23
  },
  {
   "id": "umada:23",
@@ -567,8 +589,9 @@
    "🗺️ خريطة ذاكرة جامعة — الفصل الأول من الباب الثاني: دعوى الإلغاء"
   ],
   "cards": 10,
-  "questions": 10,
-  "essays": 12
+  "questions": 37,
+  "essays": 12,
+  "wizari": 27
  },
  {
   "id": "umada:24",
@@ -593,8 +616,9 @@
    "🗺️ خريطة ذاكرة جامعة — الفصل الثاني من الباب الثاني: دعوى التعويض"
   ],
   "cards": 13,
-  "questions": 10,
-  "essays": 14
+  "questions": 38,
+  "essays": 14,
+  "wizari": 28
  },
  {
   "id": "umada:25",
@@ -625,7 +649,8 @@
   ],
   "cards": 0,
   "questions": 0,
-  "essays": 0
+  "essays": 0,
+  "wizari": 0
  },
  {
   "id": "umada:26",
@@ -650,6 +675,7 @@
   ],
   "cards": 0,
   "questions": 0,
-  "essays": 0
+  "essays": 0,
+  "wizari": 0
  }
 ]

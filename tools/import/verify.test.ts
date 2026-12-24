@@ -34,7 +34,10 @@ describe('content import', () => {
   });
 
   it('umada (منهج لجنة العمداء, added Dec 2026): 26 lessons, 242 questions, 196 cards, 24 summary pictures', () => {
-    expect(subjects.find((s) => s.id === 'umada')!.counts).toMatchObject({ lessons: 26, questions: 242, cards: 196 });
+    const uc = subjects.find((s) => s.id === 'umada')!.counts;
+    expect(uc).toMatchObject({ lessons: 26, cards: 196 });
+    // 242 practice questions from the source app, plus the ministerial MCQs (M15).
+    expect(uc.questions - (uc.wizari ?? 0)).toBe(242);
     const pics = data.umada!.lessons.flatMap((l) => [...l.html.matchAll(/src="(img\/umada\/[^"]+)"/g)].map((m) => m[1]));
     expect(new Set(pics).size).toBe(24);
   });
@@ -52,7 +55,7 @@ describe('content import', () => {
       expect(data[s.id]!.questions.filter((q) => q.wizari), s.id).toEqual(fromSource);
       for (const q of fromSource) expect(q.id.startsWith(`${s.id}:${q.lesson}:w`) && q.options.length === 5).toBe(true);
     }
-    const WIZARI: Record<string, number> = { uqud: 1291, uqubat: 788, ithbat: 710, murafaat: 1211, usul: 1109, qada: 978 };
+    const WIZARI: Record<string, number> = { uqud: 1291, uqubat: 788, ithbat: 710, murafaat: 1211, usul: 1109, qada: 978, umada: 567 };
     for (const [id, n] of Object.entries(WIZARI)) expect(data[id]!.questions.filter((q) => q.wizari), id).toHaveLength(n);
   });
 

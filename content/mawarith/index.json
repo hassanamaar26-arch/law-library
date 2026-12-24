@@ -20,8 +20,9 @@
    "سابعاً: الحقوق المتعلقة بالتركة"
   ],
   "cards": 36,
-  "questions": 17,
-  "essays": 8
+  "questions": 44,
+  "essays": 8,
+  "wizari": 27
  },
  {
   "id": "mawarith:2",
@@ -40,8 +41,9 @@
    "ثالثاً: الحجب"
   ],
   "cards": 47,
-  "questions": 45,
-  "essays": 8
+  "questions": 74,
+  "essays": 8,
+  "wizari": 29
  },
  {
   "id": "mawarith:3",
@@ -61,8 +63,9 @@
    "خلاصة الفصل الأول"
   ],
   "cards": 62,
-  "questions": 51,
-  "essays": 9
+  "questions": 81,
+  "essays": 9,
+  "wizari": 30
  },
  {
   "id": "mawarith:4",
@@ -84,8 +87,9 @@
    "خلاصة الفصل الثاني"
   ],
   "cards": 29,
-  "questions": 32,
-  "essays": 7
+  "questions": 58,
+  "essays": 7,
+  "wizari": 26
  },
  {
   "id": "mawarith:5",
@@ -105,8 +109,9 @@
    "رابعاً: المال الذي يرثه أحد الزوجين من الآخر"
   ],
   "cards": 36,
-  "questions": 18,
-  "essays": 7
+  "questions": 41,
+  "essays": 7,
+  "wizari": 23
  },
  {
   "id": "mawarith:6",
@@ -125,8 +130,9 @@
    "ثالثاً: جدول مقارن جامع"
   ],
   "cards": 30,
-  "questions": 30,
-  "essays": 5
+  "questions": 52,
+  "essays": 5,
+  "wizari": 22
  },
  {
   "id": "mawarith:7",
@@ -145,8 +151,9 @@
    "ثالثاً: جدول المقارنة"
   ],
   "cards": 26,
-  "questions": 25,
-  "essays": 4
+  "questions": 47,
+  "essays": 4,
+  "wizari": 22
  },
  {
   "id": "mawarith:8",
@@ -167,8 +174,9 @@
    "خلاصة الفصل الثالث"
   ],
   "cards": 37,
-  "questions": 31,
-  "essays": 7
+  "questions": 56,
+  "essays": 7,
+  "wizari": 25
  },
  {
   "id": "mawarith:9",
@@ -186,8 +194,9 @@
    "ثانياً: ميراث الأب في الفقه الجعفري"
   ],
   "cards": 19,
-  "questions": 18,
-  "essays": 4
+  "questions": 39,
+  "essays": 4,
+  "wizari": 21
  },
  {
   "id": "mawarith:10",
@@ -207,8 +216,9 @@
    "رابعاً: المحجوب يحجب"
   ],
   "cards": 36,
-  "questions": 34,
-  "essays": 7
+  "questions": 57,
+  "essays": 7,
+  "wizari": 23
  },
  {
   "id": "mawarith:11",
@@ -226,8 +236,9 @@
    "ثانياً: الجد في الفقه الجعفري"
   ],
   "cards": 31,
-  "questions": 24,
-  "essays": 6
+  "questions": 47,
+  "essays": 6,
+  "wizari": 23
  },
  {
   "id": "mawarith:12",
@@ -245,8 +256,9 @@
    "ثانياً: الجدة في الفقه الجعفري"
   ],
   "cards": 32,
-  "questions": 33,
-  "essays": 4
+  "questions": 55,
+  "essays": 4,
+  "wizari": 22
  },
  {
   "id": "mawarith:13",
@@ -266,8 +278,9 @@
    "رابعاً: الأخت الشقيقة في القانون العراقي"
   ],
   "cards": 41,
-  "questions": 50,
-  "essays": 5
+  "questions": 73,
+  "essays": 5,
+  "wizari": 23
  },
  {
   "id": "mawarith:14",
@@ -286,8 +299,9 @@
    "ثالثاً: الأخت لأب في الفقه الجعفري"
   ],
   "cards": 24,
-  "questions": 22,
-  "essays": 5
+  "questions": 44,
+  "essays": 5,
+  "wizari": 22
  },
  {
   "id": "mawarith:15",
@@ -307,8 +321,9 @@
    "خلاصة الفصل الرابع"
   ],
   "cards": 46,
-  "questions": 37,
-  "essays": 5
+  "questions": 58,
+  "essays": 5,
+  "wizari": 21
  },
  {
   "id": "mawarith:16",
@@ -328,8 +343,9 @@
    "رابعاً: أمثلة العول"
   ],
   "cards": 19,
-  "questions": 24,
-  "essays": 4
+  "questions": 46,
+  "essays": 4,
+  "wizari": 22
  },
  {
   "id": "mawarith:17",
@@ -348,8 +364,9 @@
    "ثالثاً: الرد مع وجود أحد الزوجين"
   ],
   "cards": 36,
-  "questions": 33,
-  "essays": 6
+  "questions": 55,
+  "essays": 6,
+  "wizari": 22
  },
  {
   "id": "mawarith:18",
@@ -367,8 +384,9 @@
    "ثانياً: الأمثلة"
   ],
   "cards": 7,
-  "questions": 8,
-  "essays": 3
+  "questions": 29,
+  "essays": 3,
+  "wizari": 21
  },
  {
   "id": "mawarith:19",
@@ -388,8 +406,9 @@
    "التمرين الرابع (الفقه السني والقانون)"
   ],
   "cards": 18,
-  "questions": 17,
-  "essays": 3
+  "questions": 38,
+  "essays": 3,
+  "wizari": 21
  },
  {
   "id": "mawarith:20",
@@ -409,7 +428,8 @@
    "خلاصة الفصل الخامس"
   ],
   "cards": 13,
-  "questions": 23,
-  "essays": 3
+  "questions": 45,
+  "essays": 3,
+  "wizari": 22
  }
 ]
